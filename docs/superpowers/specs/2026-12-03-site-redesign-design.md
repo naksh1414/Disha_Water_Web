@@ -5,6 +5,7 @@ Site is read by business owners (B2B buyers) judging whether Disha can handle th
 
 ## Goals
 - Same 7 routes, same copy/sections/data, new modern visual layer.
+- New pages (owner allowed), B2B-focused, proposed: /industries (sectors served), /process (survey -> design -> install -> AMC), /faq, /quote (dedicated quote request form, reuses EmailJS). Copy drafted from existing site content only; no invented stats, clients or certifications. Owner reviews copy before publish.
 - Fast: per-route code split via Next, compressed local images (no Pexels hotlinks, no 367 kB JPG).
 - SEO basics: per-route title/meta, OG tags, favicon, robots.txt, sitemap.xml, LocalBusiness JSON-LD.
 - Cleaner code: remove duplicate Header/Button, collapse repeated route wrappers, lint+build stay green.
@@ -12,7 +13,7 @@ Site is read by business owners (B2B buyers) judging whether Disha can handle th
 - Conversion: "Request a quote" CTA in header/hero, click-to-call, WhatsApp button (number from owner).
 
 ## Non-goals
-New pages, new backend, copy rewrite, CMS.
+New backend, rewrite of existing copy, CMS.
 
 ## Anti-goals
 Losing any existing content; invented stats/claims; visual flash that slows the site.
