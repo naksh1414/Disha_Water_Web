@@ -3,36 +3,10 @@ import { Users, Target, Heart, Award } from "lucide-react";
 import Card from "@/components/Card";
 import PageHero from "@/components/PageHero";
 
-export const metadata: Metadata = { title: "About Us", description: "About Disha Water Treatments: our principles, values and team." };
+export const metadata: Metadata = { title: "About Us", description: "About Disha Water Treatments: our principles and values." };
 
 
 const About = () => {
-  const teamMembers = [
-    {
-      name: "RAHUL GARG",
-      role: "Director (Marketing & Planning)",
-      image:
-        "/images/stock/2182970.webp",
-      description:
-        "Has a marketing experience of about 12 Years in the field of Water and Waste Water Treatment ",
-    },
-    {
-      name: "VIKAS GARG",
-      role: "Director (Technical, Marketing & Operations)",
-      image:
-        "/images/stock/3184338.webp",
-      description:
-        "Has marketing experience of about 10 Years in diversified field with 05 Years in the field of  Water and Waste Water Treatment and also running a Construction Company.",
-    },
-    {
-      name: "NIKHIL GARG",
-      role: "Director (Technical & Operations)",
-      image:
-        "/images/stock/2182969.webp",
-      description:
-        "Working experience of about 6 Years with L&T in the field of planning, designing & execution of the Water & Waste Water Treatment System.",
-    },
-  ];
 
   const values = [
     {
@@ -148,47 +122,6 @@ const About = () => {
         </div>
       </section>
 
-      {/* Leadership Team */}
-      <section className="py-16 lg:py-24">
-        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
-          <div className="mb-16 text-center">
-            <h2 className="mb-4 text-3xl font-bold text-gray-900 md:text-4xl">
-              Meet Our Leadership Team
-            </h2>
-            <p className="max-w-3xl mx-auto text-xl text-gray-600">
-              Our experienced leaders bring decades of expertise in water
-              treatment, environmental engineering, and business operations.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-            {teamMembers.map((member, index) => (
-              <div
-                key={index}
-                className="overflow-hidden"
-              >
-                <Card hover className="overflow-hidden">
-                  <div className="overflow-hidden aspect-w-4 aspect-h-3">
-                    <img loading="lazy"
-                      src={member.image}
-                      alt={member.name}
-                      className="object-cover w-full h-64 transition-transform duration-500 transform hover:scale-110"
-                    />
-                  </div>
-                  <div className="p-6 text-center">
-                    <h3 className="mb-1 text-xl font-semibold text-gray-900">
-                      {member.name}
-                    </h3>
-                    <p className="mb-3 font-medium text-blue-600">
-                      {member.role}
-                    </p>
-                    <p className="text-gray-600">{member.description}</p>
-                  </div>
-                </Card>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Certifications & Awards */}
       {/* <section className="py-16 text-white lg:py-24 bg-gradient-to-r from-blue-600 to-teal-600">
