@@ -8,14 +8,14 @@ const offset: Record<Dir, { x: number; y: number }> = {
 
 export function Reveal({ children, delay = 0, className, direction = "up" }: { children: React.ReactNode; delay?: number; className?: string; direction?: Dir }) {
   const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
+  // same element on server and client: swapping tags leaves the server's opacity:0 style after hydration
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, ...offset[direction] }}
+      initial={reduce ? false : { opacity: 0, ...offset[direction] }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.6, delay }}
+      transition={{ duration: reduce ? 0 : 0.6, delay }}
     >
       {children}
     </motion.div>

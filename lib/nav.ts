@@ -1,6 +1,7 @@
 export const NAV = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about" },
+  { name: "Mission & Vision", href: "/mission-vision" },
   { name: "Services", href: "/services" },
   { name: "Products", href: "/products" },
   { name: "Industries", href: "/industries" },

@@ -23,15 +23,15 @@ export default function Process() {
       <section className="max-w-4xl px-4 py-20 mx-auto sm:px-6 lg:px-8">
         <ol className="space-y-6">
           {steps.map((s, i) => (
-            <Reveal key={s.title} delay={i * 0.08}>
-              <li className="flex gap-5 p-6 bg-white border rounded-2xl border-slate-200">
+            <li key={s.title}>
+              <Reveal delay={i * 0.08} className="flex gap-5 p-6 bg-white border rounded-2xl border-slate-200">
                 <span className="flex items-center justify-center w-12 h-12 text-lg font-bold text-white rounded-full shrink-0 bg-brand-700">{i + 1}</span>
                 <div>
                   <h2 className="text-xl font-semibold text-slate-900">{s.title}</h2>
                   <p className="mt-1 text-slate-600">{s.text}</p>
                 </div>
-              </li>
-            </Reveal>
+              </Reveal>
+            </li>
           ))}
         </ol>
         <div className="mt-12 text-center"><Button href="/quote" size="lg">Start with a Site Assessment</Button></div>

@@ -65,7 +65,7 @@ export default function Home() {
             </p>
             <div className="flex flex-col gap-3 pt-2 sm:flex-row">
               <Button href="/services" size="lg" icon={ArrowRight} iconPosition="right" className="!bg-accent-500 hover:!bg-accent-600 !text-slate-950">Discover Solutions</Button>
-              <Button href="/quote" size="lg" variant="outline" className="!bg-transparent !text-white !border-white/40 hover:!bg-white/10">Request a Quote</Button>
+              <Button href="/contact" size="lg" variant="outline" className="!bg-transparent !text-white !border-white/40 hover:!bg-white/10">Expert Consultation</Button>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-4">
@@ -81,6 +81,10 @@ export default function Home() {
       </section>
 
       <section className="border-b bg-slate-50 border-slate-200">
+        <div className="px-4 pt-12 mx-auto text-center max-w-7xl sm:px-6 lg:px-8">
+          <h2 className="text-2xl font-bold sm:text-3xl text-slate-900">Proven Track Record of Excellence</h2>
+          <p className="mt-2 text-slate-600">Numbers that speak for our commitment to quality and customer satisfaction</p>
+        </div>
         <dl className="grid grid-cols-2 gap-6 px-4 py-10 mx-auto max-w-7xl sm:px-6 lg:px-8 md:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label} className="text-center">
