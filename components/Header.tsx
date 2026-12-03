@@ -25,29 +25,29 @@ export default function Header() {
             </span>
           </Link>
 
-          <nav className="hidden gap-1 text-sm font-medium lg:flex" aria-label="Main">
+          <nav className="hidden gap-1 text-sm font-medium xl:flex" aria-label="Main">
             {NAV.map((i) => (
               <Link key={i.href} href={i.href} aria-current={active(i.href) ? "page" : undefined}
-                className={`px-3 py-2 rounded-full transition-colors ${active(i.href) ? "bg-brand-50 text-brand-700" : "text-slate-600 hover:text-brand-700 hover:bg-slate-50"}`}>
+                className={`px-3 py-2 whitespace-nowrap rounded-full transition-colors ${active(i.href) ? "bg-brand-50 text-brand-700" : "text-slate-600 hover:text-brand-700 hover:bg-slate-50"}`}>
                 {i.name}
               </Link>
             ))}
           </nav>
 
-          <div className="items-center hidden gap-3 lg:flex">
-            <a href={`tel:${SITE.phone[0].replace(/\s/g, "")}`} className="flex items-center gap-2 text-sm font-medium text-slate-700 hover:text-brand-700">
+          <div className="items-center hidden gap-3 xl:flex">
+            <a href={`tel:${SITE.phone[0].replace(/\s/g, "")}`} className="flex items-center gap-2 text-sm font-medium whitespace-nowrap text-slate-700 hover:text-brand-700">
               <Phone className="w-4 h-4" aria-hidden /> {SITE.phone[0]}
             </a>
-            <Link href="/quote" className="px-5 py-2.5 text-sm font-semibold text-white rounded-full bg-brand-700 hover:bg-brand-800">Request a Quote</Link>
+            <Link href="/quote" className="px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-white rounded-full bg-brand-700 hover:bg-brand-800">Request a Quote</Link>
           </div>
 
-          <button className="p-2 rounded-md lg:hidden hover:bg-slate-100" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Close menu" : "Open menu"}>
+          <button className="p-2 rounded-md xl:hidden hover:bg-slate-100" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Close menu" : "Open menu"}>
             {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
 
         {open && (
-          <nav id="mobile-nav" className="flex flex-col gap-1 pb-4 border-t border-slate-200 lg:hidden" aria-label="Mobile">
+          <nav id="mobile-nav" className="flex flex-col gap-1 pb-4 border-t border-slate-200 xl:hidden" aria-label="Mobile">
             {NAV.concat([{ name: "Contact", href: "/contact" }]).map((i) => (
               <Link key={i.href} href={i.href} onClick={() => setOpen(false)}
                 className={`px-4 py-2.5 rounded-lg text-sm font-medium ${active(i.href) ? "bg-brand-50 text-brand-700" : "text-slate-700 hover:bg-slate-50"}`}>

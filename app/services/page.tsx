@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import {
   Wrench,
   Activity,
@@ -29,10 +30,13 @@ import {
   Zap,
 } from "lucide-react";
 
-import Card from "../Common/Card";
-import Button from "../Common/Button";
-import { Link } from "react-router-dom";
-import Header from "../Common/Header";
+import Card from "@/components/Card";
+import PageHero from "@/components/PageHero";
+import Button from "@/components/Button";
+import Link from "next/link";
+
+export const metadata: Metadata = { title: "Services", description: "Water treatment plants, sewage treatment plants, purifiers, filtration and maintenance services." };
+
 const Services = () => {
   const mainServices = [
     {
@@ -222,27 +226,7 @@ const Services = () => {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative py-20 text-white bg-gradient-to-br from-blue-800 to-teal-700 lg:py-32">
-        <div className="absolute inset-0 bg-black bg-opacity-20"></div>
-        <div
-          className="absolute inset-0 opacity-30"
-          style={{
-            backgroundImage:
-              "url(https://images.pexels.com/photos/3768911/pexels-photo-3768911.jpeg?auto=compress&cs=tinysrgb&w=1920)",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-        ></div>
-        <div className="relative px-4 mx-auto text-center max-w-7xl sm:px-6 lg:px-8">
-          <Header>Our Services</Header>
-
-          <p className="max-w-3xl mx-auto text-xl leading-relaxed text-blue-100 md:text-2xl">
-            Comprehensive water treatment solutions designed to meet your
-            specific needs, from residential purifiers to large-scale industrial
-            systems.
-          </p>
-        </div>
-      </section>
+      <PageHero title={"Our Services"} subtitle={`Comprehensive water treatment solutions designed to meet your specific needs, from residential purifiers to large-scale industrial systems.`} />
 
       {/* Main Services */}
       <section className="py-16 lg:py-24">
@@ -371,23 +355,19 @@ const Services = () => {
             the perfect water treatment solution for your needs.
           </p>
           <div className="flex flex-col justify-center gap-4 sm:flex-row">
-            <Link to="/contact">
-              <Button
+            <Button href="/contact"
                 size="lg"
                 className="text-blue-600 bg-white hover:bg-gray-100"
               >
                 Get Free Quote
               </Button>
-            </Link>
-            <Link to="/previous-works">
-              <Button
+            <Button href="/previous-works"
                 variant="outline"
                 size="lg"
                 className="text-white border-white hover:bg-white hover:text-blue-600"
               >
                 View Our Work
               </Button>
-            </Link>
           </div>
         </div>
       </section>

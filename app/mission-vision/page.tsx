@@ -1,6 +1,10 @@
+import type { Metadata } from "next";
 import { Target, Eye, Lightbulb, Users, Globe, Leaf } from "lucide-react";
-import Card from "../Common/Card";
-import Header from "../Common/Header";
+import Card from "@/components/Card";
+import PageHero from "@/components/PageHero";
+
+export const metadata: Metadata = { title: "Mission & Vision", description: "Our mission, vision and values at Disha Water Treatments." };
+
 const MissionVision = () => {
   const goals = [
     {
@@ -41,25 +45,7 @@ const MissionVision = () => {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative py-20 text-white bg-gradient-to-br from-teal-800 via-blue-800 to-blue-900 lg:py-32">
-        <div className="absolute inset-0 bg-black bg-opacity-30"></div>
-        <div
-          className="absolute inset-0 opacity-20"
-          style={{
-            backgroundImage:
-              "url(https://images.pexels.com/photos/1714208/pexels-photo-1714208.jpeg?auto=compress&cs=tinysrgb&w=1920)",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-        ></div>
-        <div className="relative px-4 mx-auto text-center max-w-7xl sm:px-6 lg:px-8">
-          <Header>Our Mission & Vision</Header>
-          <p className="max-w-3xl mx-auto text-xl leading-relaxed text-blue-100 md:text-2xl">
-            Driven by purpose, guided by vision, and committed to creating a
-            world where clean water is accessible to all.
-          </p>
-        </div>
-      </section>
+      <PageHero title={"Our Mission & Vision"} subtitle={`Driven by purpose, guided by vision, and committed to creating a world where clean water is accessible to all.`} />
 
       {/* Mission & Vision Cards */}
       <section className="py-16 lg:py-24 bg-gray-50">
@@ -195,9 +181,9 @@ const MissionVision = () => {
       {/* <section className="py-16 text-white bg-gray-900 lg:py-24">
         <div className="px-4 mx-auto text-center max-w-7xl sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto">
-            <Header >
+            <h1 >
               Our Commitment to You
-            </Header>
+            </h1>
             <p className="mb-8 text-xl leading-relaxed text-gray-300">
               We pledge to deliver exceptional water treatment solutions that
               not only meet your immediate needs but also contribute to a
@@ -207,19 +193,19 @@ const MissionVision = () => {
             </p>
             <div className="grid grid-cols-1 gap-8 mt-12 md:grid-cols-3">
               <div className="text-center">
-                <Header>
+                <h1>
                   100%
-                </Header>
+                </h1>
                 <div className="text-gray-300">Quality Guarantee</div>
               </div>
               <div className="text-center">
-                <Header>
+                <h1>
                   24/7
-                </Header>
+                </h1>
                 <div className="text-gray-300">Customer Support</div>
               </div>
               <div className="text-center">
-                <Header>∞</Header>
+                <h1>∞</h1>
                 <div className="text-gray-300">Commitment to Excellence</div>
               </div>
             </div>

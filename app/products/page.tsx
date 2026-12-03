@@ -1,28 +1,25 @@
+import type { Metadata } from "next";
 import { CheckCircle } from "lucide-react";
-import Card from "../Common/Card";
-import Button from "../Common/Button";
-import { Link } from "react-router-dom";
-import Header from "../Common/Header";
-import BarScreen from "../../assets/Speco-Wastemaster-Screw-Screen.jpg";
-import Lamella from "../../assets/Lamella.jpg";
-import Filter from "../../assets/different-carbon-filters.webp";
-import Membrane from "../../assets/membrane.webp";
-import Dist from "../../assets/distillation.webp";
-import Softner from "../../assets/softner.webp";
-import Dion from "../../assets/deionizer.webp"
+import Card from "@/components/Card";
+import PageHero from "@/components/PageHero";
+import Button from "@/components/Button";
+import Link from "next/link";
+
+export const metadata: Metadata = { title: "Products", description: "Our range of water and sewage treatment products: screens, lamella, carbon filters, membranes, softeners and more." };
+
 const productRange = [
   {
     category: "BAR SCREEN",
     description:
       "Screens designed to filter out large solids from raw wastewater at the initial treatment stage.",
-    image: BarScreen,
+    image: "/images/Speco-Wastemaster-Screw-Screen.webp",
     items: ["Step Screen", "Hole Screen", "Screw Screen"],
   },
   {
     category: "CLARIFIERS",
     description:
       "Used for sedimentation of solids, separating them from water by gravity in water treatment processes.",
-    image: Lamella,
+    image: "/images/Lamella.webp",
     items: [
       "Clarifloculator",
       "Lamella",
@@ -36,7 +33,7 @@ const productRange = [
     category: "FILTERS",
     description:
       "Various filters for removing fine particles, turbidity, and organic contaminants from water.",
-    image: Filter,
+    image: "/images/different-carbon-filters.webp",
     items: [
       "Gravity",
       "Pressure Sand",
@@ -51,28 +48,28 @@ const productRange = [
     category: "MEMBRANE SEPARATION SYSTEMS",
     description:
       "Advanced membrane technologies for fine filtration and purification of water.",
-    image: Membrane,
+    image: "/images/membrane.webp",
     items: ["Micron", "Ultra filtration", "Reverse Osmosis"],
   },
   {
     category: "DESALINATION SYSTEMS",
     description:
       "Systems designed to remove salt and other minerals from brackish and sea water.",
-    image: Dist,
+    image: "/images/distillation.webp",
     items: ["Brackish & Sea Water"],
   },
   {
     category: "WATER SOFTENERS",
     description:
       "Treat hard water by removing calcium and magnesium using chemical and ion exchange methods.",
-    image: Softner,
+    image: "/images/softner.webp",
     items: ["Cold Lime", "Hot Lime/ Soda", "Base Exchanger"],
   },
   {
     category: "DEIONISERS",
     description:
       "Used to remove ionic impurities from water through ion exchange for ultra-pure applications.",
-    image: Dion,
+    image: "/images/deionizer.webp",
     items: [
       "Down Flow",
       "Up Flow",
@@ -90,16 +87,7 @@ const Products = () => {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative py-20 text-white bg-gradient-to-br from-blue-600 to-cyan-500 lg:py-32">
-        <div className="absolute inset-0 bg-black bg-opacity-20"></div>
-        <div className="relative px-4 mx-auto text-center max-w-7xl sm:px-6 lg:px-8">
-          <Header className="h-20">Our Product Range</Header>
-          <p className="max-w-3xl mx-auto text-xl leading-relaxed text-purple-100 md:text-2xl">
-            Our extensive product range covers all aspects of water and
-            wastewater treatment systems engineered for high performance.
-          </p>
-        </div>
-      </section>
+      <PageHero title={"Our Product Range"} subtitle={`Our extensive product range covers all aspects of water and wastewater treatment systems engineered for high performance.`} />
 
       {/* Product List */}
       <section className="py-16 bg-gray-50 lg:py-24">
@@ -119,7 +107,7 @@ const Products = () => {
                   hover
                   className="h-full p-6 space-y-4 bg-white shadow-lg rounded-2xl"
                 >
-                  <img
+                  <img loading="lazy"
                     src={product.image}
                     alt={product.category}
                     className="object-contain w-full rounded-lg h-60"
@@ -154,23 +142,19 @@ const Products = () => {
             system for your application.
           </p>
           <div className="flex flex-col justify-center gap-4 sm:flex-row">
-            <Link to="/contact">
-              <Button
+            <Button href="/contact"
                 size="lg"
                 className="text-blue-600 bg-white hover:bg-gray-100"
               >
                 Get Free Quote
               </Button>
-            </Link>
-            <Link to="/services">
-              <Button
+            <Button href="/services"
                 variant="outline"
                 size="lg"
                 className="text-white border-white hover:bg-white hover:text-cyan-800"
               >
                 View Services
               </Button>
-            </Link>
           </div>
         </div>
       </section>

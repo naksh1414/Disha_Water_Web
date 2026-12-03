@@ -1,8 +1,13 @@
+"use client";
 import { Calendar, MapPin, Users, Droplets } from 'lucide-react';
-import Card from '../Common/Card';
+import Card from "@/components/Card";
+import PageHero from "@/components/PageHero";
 import { useState } from 'react';
-import Header from '../Common/Header';
-const PreviousWorks = () => {
+export default function PreviousWorksView() {
+  return <Body />;
+}
+
+const Body = () => {
   const [activeFilter, setActiveFilter] = useState('all');
 
 const projects = [
@@ -139,26 +144,7 @@ const projects = [
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative py-20 text-white bg-gradient-to-br from-blue-800 to-teal-700 lg:py-32">
-        <div className="absolute inset-0 bg-black bg-opacity-20"></div>
-        <div 
-          className="absolute inset-0 opacity-30"
-          style={{
-            backgroundImage: 'url(https://images.pexels.com/photos/3768911/pexels-photo-3768911.jpeg?auto=compress&cs=tinysrgb&w=1920)',
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-          }}
-        ></div>
-        <div className="relative px-4 mx-auto text-center max-w-7xl sm:px-6 lg:px-8">
-          <Header>
-            Previous Works
-          </Header>
-          <p className="max-w-3xl mx-auto text-xl leading-relaxed text-blue-100 md:text-2xl">
-            Explore our portfolio of successful water treatment projects across 
-            municipal, industrial, commercial, and residential sectors.
-          </p>
-        </div>
-      </section>
+      <PageHero title={"Previous Works"} subtitle={`Explore our portfolio of successful water treatment projects across municipal, industrial, commercial, and residential sectors.`} />
 
       {/* Stats Section */}
       <section className="py-16 bg-gray-50">
@@ -202,7 +188,7 @@ const projects = [
             {filteredProjects.map((project) => (
               <Card key={project.id} hover className="overflow-hidden">
                 <div className="aspect-w-16 aspect-h-10">
-                  <img 
+                  <img loading="lazy" 
                     src={project.image} 
                     alt={project.title}
                     className="object-cover w-full h-48"
@@ -340,4 +326,3 @@ const projects = [
   );
 };
 
-export default PreviousWorks;

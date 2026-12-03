@@ -1,6 +1,10 @@
+import type { Metadata } from "next";
 import { Users, Target, Heart, Award } from "lucide-react";
-import Card from "../Common/Card";
-import Header from "../Common/Header";
+import Card from "@/components/Card";
+import PageHero from "@/components/PageHero";
+
+export const metadata: Metadata = { title: "About Us", description: "About Disha Water Treatments: our principles, values and team." };
+
 
 const About = () => {
   const teamMembers = [
@@ -8,7 +12,7 @@ const About = () => {
       name: "RAHUL GARG",
       role: "Director (Marketing & Planning)",
       image:
-        "https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=400",
+        "/images/stock/2182970.webp",
       description:
         "Has a marketing experience of about 12 Years in the field of Water and Waste Water Treatment ",
     },
@@ -16,7 +20,7 @@ const About = () => {
       name: "VIKAS GARG",
       role: "Director (Technical, Marketing & Operations)",
       image:
-        "https://images.pexels.com/photos/3184338/pexels-photo-3184338.jpeg?auto=compress&cs=tinysrgb&w=400",
+        "/images/stock/3184338.webp",
       description:
         "Has marketing experience of about 10 Years in diversified field with 05 Years in the field of  Water and Waste Water Treatment and also running a Construction Company.",
     },
@@ -24,7 +28,7 @@ const About = () => {
       name: "NIKHIL GARG",
       role: "Director (Technical & Operations)",
       image:
-        "https://images.pexels.com/photos/2182969/pexels-photo-2182969.jpeg?auto=compress&cs=tinysrgb&w=400",
+        "/images/stock/2182969.webp",
       description:
         "Working experience of about 6 Years with L&T in the field of planning, designing & execution of the Water & Waste Water Treatment System.",
     },
@@ -60,35 +64,13 @@ const About = () => {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative py-20 text-white bg-gradient-to-br from-blue-800 to-teal-700 lg:py-32">
-        <div className="absolute inset-0 bg-black bg-opacity-20"></div>
-        <div
-          className="absolute inset-0 opacity-30"
-          style={{
-            backgroundImage:
-              "url(https://images.pexels.com/photos/159533/lake-water-wave-mirroring-159533.jpeg?auto=compress&cs=tinysrgb&w=1920)",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-        ></div>
-        <div className="relative px-4 mx-auto text-center max-w-7xl sm:px-6 lg:px-8">
-          <Header className="mb-6 text-3xl font-bold md:text-4xl lg:text-5xl animate-slideInLeft">
-            About Disha Water Treatments
-          </Header>
-          <p className="max-w-3xl mx-auto text-xl leading-relaxed text-blue-100 md:text-2xl animate-slideInRight">
-            DWT believes in the 'I OWE YOU' principle and work hard to uphold it
-            while joining hands with you. One of the most important facts about
-            DWT is that about 95% of the buyers that have approached us and have
-            eventually turned into our permanent customers.
-          </p>
-        </div>
-      </section>
+      <PageHero title={"About Disha Water Treatments"} subtitle={`DWT believes in the 'I OWE YOU' principle and work hard to uphold it while joining hands with you. One of the most important facts about DWT is that about 95% of the buyers that have approached us and have eventually turned into our permanent customers.`} />
 
       {/* Company Story */}
       <section className="py-16 lg:py-24">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="grid items-center grid-cols-1 gap-12 lg:grid-cols-2">
-            <div className="animate-slideInLeft">
+            <div className="">
               <h2 className="mb-6 text-3xl font-bold text-gray-900 md:text-4xl">
                 Our Story
               </h2>
@@ -116,13 +98,13 @@ const About = () => {
                 </p>
               </div>
             </div>
-            <div className="relative animate-slideInRight">
-              <img
-                src="https://images.pexels.com/photos/2280571/pexels-photo-2280571.jpeg?auto=compress&cs=tinysrgb&w=800"
+            <div className="relative">
+              <img loading="lazy"
+                src="/images/stock/2280571.webp"
                 alt="Water treatment facility"
                 className="transition-transform duration-500 transform shadow-2xl rounded-xl hover:scale-105"
               />
-              <div className="absolute p-6 bg-white shadow-lg -bottom-6 -right-6 rounded-xl animate-bounce">
+              <div className="absolute p-6 bg-white shadow-lg -bottom-6 right-0 md:-right-6 rounded-xl motion-safe:animate-bounce">
                 <div className="text-3xl font-bold text-blue-600">
                   {" "}
                   {new Date().getFullYear() - 2005}+
@@ -137,7 +119,7 @@ const About = () => {
       {/* Our Values */}
       <section className="py-16 lg:py-24 bg-gray-50">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
-          <div className="mb-16 text-center animate-fadeInUp">
+          <div className="mb-16 text-center">
             <h2 className="mb-4 text-3xl font-bold text-gray-900 md:text-4xl">
               Our Core Values
             </h2>
@@ -149,7 +131,7 @@ const About = () => {
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
             {values.map((value, index) => (
               <div key={index} style={{ animationDelay: `${index * 0.1}s` }}>
-                <Card hover className="p-6 text-center h-72 animate-fadeInUp">
+                <Card hover className="p-6 text-center h-72">
                   <div className="flex items-center justify-center w-16 h-16 mx-auto mb-4 transition-transform duration-300 transform rounded-full bg-gradient-to-r from-blue-600 to-teal-600 hover:scale-110">
                     <value.icon className="w-8 h-8 text-white" />
                   </div>
@@ -169,7 +151,7 @@ const About = () => {
       {/* Leadership Team */}
       <section className="py-16 lg:py-24">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
-          <div className="mb-16 text-center animate-fadeInUp">
+          <div className="mb-16 text-center">
             <h2 className="mb-4 text-3xl font-bold text-gray-900 md:text-4xl">
               Meet Our Leadership Team
             </h2>
@@ -181,12 +163,12 @@ const About = () => {
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             {teamMembers.map((member, index) => (
               <div
-                style={{ animationDelay: `${index * 0.2}s` }}
-                className="overflow-hidden animate-fadeInUp"
+                key={index}
+                className="overflow-hidden"
               >
-                <Card key={index} hover className="overflow-hidden">
+                <Card hover className="overflow-hidden">
                   <div className="overflow-hidden aspect-w-4 aspect-h-3">
-                    <img
+                    <img loading="lazy"
                       src={member.image}
                       alt={member.name}
                       className="object-cover w-full h-64 transition-transform duration-500 transform hover:scale-110"
@@ -211,7 +193,7 @@ const About = () => {
       {/* Certifications & Awards */}
       {/* <section className="py-16 text-white lg:py-24 bg-gradient-to-r from-blue-600 to-teal-600">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
-          <div className="mb-16 text-center animate-fadeInUp">
+          <div className="mb-16 text-center">
             <h2 className="mb-4 text-3xl font-bold md:text-4xl">
               Certifications & Recognition
             </h2>
@@ -232,7 +214,7 @@ const About = () => {
             ].map((cert, index) => (
               <div
                 key={index}
-                className="text-center animate-fadeInUp"
+                className="text-center"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
                 <div className="flex items-center justify-center w-16 h-16 mx-auto mb-4 transition-transform duration-300 transform bg-white rounded-full bg-opacity-20 hover:scale-110">
