@@ -24,11 +24,11 @@ export default function Process() {
         <ol className="space-y-6">
           {steps.map((s, i) => (
             <li key={s.title}>
-              <Reveal delay={i * 0.08} className="flex gap-5 p-6 bg-white border rounded-2xl border-slate-200">
-                <span className="flex items-center justify-center w-12 h-12 text-lg font-bold text-white rounded-full shrink-0 bg-brand-700">{i + 1}</span>
+              <Reveal delay={i * 0.08} className="flex gap-5 p-6 bg-white border rounded-2xl border-zinc-200">
+                <span className="flex items-center justify-center w-12 h-12 text-lg font-semibold tracking-tight text-white rounded-full shrink-0 bg-brand-700">{i + 1}</span>
                 <div>
-                  <h2 className="text-xl font-semibold text-slate-900">{s.title}</h2>
-                  <p className="mt-1 text-slate-600">{s.text}</p>
+                  <h2 className="text-xl font-semibold text-ink">{s.title}</h2>
+                  <p className="mt-1 text-zinc-600">{s.text}</p>
                 </div>
               </Reveal>
             </li>

@@ -45,10 +45,10 @@ const About = () => {
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="grid items-center grid-cols-1 gap-12 lg:grid-cols-2">
             <div className="">
-              <h2 className="mb-6 text-3xl font-bold text-gray-900 md:text-4xl">
+              <h2 className="mb-6 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
                 Our Story
               </h2>
-              <div className="prose prose-lg text-gray-600">
+              <div className="prose prose-lg text-zinc-600">
                 <p className="mb-6">
                   Established in 2005, under the banner of “DISHA ENTERPRISES”
                   (now changed to DISHA WATER TREATMENTS PVT. LTD.) has become
@@ -76,14 +76,14 @@ const About = () => {
               <img loading="lazy"
                 src="/images/stock/2280571.webp"
                 alt="Water treatment facility"
-                className="transition-transform duration-500 transform shadow-2xl rounded-xl hover:scale-105"
+                className="transition-transform duration-500 transform shadow-sm rounded-2xl hover:scale-105"
               />
-              <div className="absolute p-6 bg-white shadow-lg -bottom-6 right-0 md:-right-6 rounded-xl motion-safe:animate-bounce">
-                <div className="text-3xl font-bold text-blue-600">
+              <div className="absolute p-6 bg-white shadow-sm -bottom-6 right-0 md:-right-6 rounded-2xl motion-safe:animate-bounce">
+                <div className="text-3xl font-semibold tracking-tight text-brand-600">
                   {" "}
                   {new Date().getFullYear() - 2005}+
                 </div>
-                <div className="text-gray-600">Years of Excellence</div>
+                <div className="text-zinc-600">Years of Excellence</div>
               </div>
             </div>
           </div>
@@ -91,13 +91,13 @@ const About = () => {
       </section>
 
       {/* Our Values */}
-      <section className="py-16 lg:py-24 bg-gray-50">
+      <section className="py-16 lg:py-24 bg-zinc-50">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
-          <div className="mb-16 text-center">
-            <h2 className="mb-4 text-3xl font-bold text-gray-900 md:text-4xl">
+          <div className="mb-12">
+            <h2 className="mb-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
               Our Core Values
             </h2>
-            <p className="max-w-3xl mx-auto text-xl text-gray-600">
+            <p className="max-w-2xl text-lg text-zinc-600">
               These fundamental principles guide everything we do and shape our
               approach to delivering exceptional water treatment solutions.
             </p>
@@ -106,13 +106,13 @@ const About = () => {
             {values.map((value, index) => (
               <div key={index} style={{ animationDelay: `${index * 0.1}s` }}>
                 <Card hover className="p-6 text-center h-72">
-                  <div className="flex items-center justify-center w-16 h-16 mx-auto mb-4 transition-transform duration-300 transform rounded-full bg-gradient-to-r from-blue-600 to-teal-600 hover:scale-110">
+                  <div className="flex items-center justify-center w-16 h-16 mx-auto mb-4 transition-transform duration-300 transform rounded-full hover:scale-110 bg-brand-600">
                     <value.icon className="w-8 h-8 text-white" />
                   </div>
-                  <h3 className="mb-3 text-xl font-semibold text-gray-900">
+                  <h3 className="mb-3 text-xl font-semibold text-ink">
                     {value.title}
                   </h3>
-                  <p className="leading-relaxed text-gray-600">
+                  <p className="leading-relaxed text-zinc-600">
                     {value.description}
                   </p>
                 </Card>
@@ -124,13 +124,13 @@ const About = () => {
 
 
       {/* Certifications & Awards */}
-      {/* <section className="py-16 text-white lg:py-24 bg-gradient-to-r from-blue-600 to-teal-600">
+      {/* <section className="py-16 text-white lg:py-24 bg-brand-600">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
-          <div className="mb-16 text-center">
-            <h2 className="mb-4 text-3xl font-bold md:text-4xl">
+          <div className="mb-12">
+            <h2 className="mb-4 text-3xl font-semibold tracking-tight md:text-4xl">
               Certifications & Recognition
             </h2>
-            <p className="max-w-3xl mx-auto text-xl text-blue-100">
+            <p className="max-w-3xl mx-auto text-xl text-brand-100">
               Our commitment to excellence has been recognized by industry
               leaders and regulatory bodies worldwide.
             </p>
@@ -150,11 +150,11 @@ const About = () => {
                 className="text-center"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
-                <div className="flex items-center justify-center w-16 h-16 mx-auto mb-4 transition-transform duration-300 transform bg-white rounded-full bg-opacity-20 hover:scale-110">
+                <div className="flex items-center justify-center w-16 h-16 mx-auto mb-4 transition-transform duration-300 transform bg-white rounded-full  hover:scale-110">
                   <Award className="w-8 h-8" />
                 </div>
                 <h3 className="mb-2 font-semibold">{cert.title}</h3>
-                <p className="text-sm text-blue-100">{cert.subtitle}</p>
+                <p className="text-sm text-brand-100">{cert.subtitle}</p>
               </div>
             ))}
           </div>

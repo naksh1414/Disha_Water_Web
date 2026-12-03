@@ -15,7 +15,7 @@ const projects = [
     id: 1,
     title: 'STP - Irrigation & Public Health',
     category: 'municipal',
-    image: '/images/stock/433198.webp',
+    image: '/images/stock/19281034.webp',
     description: 'Sewage Treatment Plant for public health and sanitation improvement.',
     client: 'Irrigation & Public Health',
     location: 'Dharamshala',
@@ -27,7 +27,7 @@ const projects = [
     id: 2,
     title: 'STP - Irrigation & Public Health',
     category: 'municipal',
-    image: '/images/stock/247851.webp',
+    image: '/images/stock/19517566.webp',
     description: 'Medium capacity STP project in Himachal Pradesh.',
     client: 'Irrigation & Public Health',
     location: 'Hamirpur (HP)',
@@ -39,7 +39,7 @@ const projects = [
     id: 3,
     title: 'STP - Cantonment Board',
     category: 'municipal',
-    image: '/images/stock/433198.webp',
+    image: '/images/stock/19281034.webp',
     description: 'Sewage treatment plant for defense residential area.',
     client: 'Cantonment Board',
     location: 'Meerut',
@@ -51,7 +51,7 @@ const projects = [
     id: 4,
     title: 'ETP - Nagar Nigam',
     category: 'municipal',
-    image: '/images/stock/247851.webp',
+    image: '/images/stock/19517566.webp',
     description: 'Effluent treatment plant handling large capacity waste.',
     client: 'Nagar Nigam',
     location: 'Aligarh',
@@ -75,7 +75,7 @@ const projects = [
     id: 6,
     title: 'WTP - Sahara India Financial Corporation',
     category: 'corporate',
-    image: '/images/stock/3768911.webp',
+    image: '/images/membrane.webp',
     description: 'Water treatment project for large financial corporation.',
     client: 'Sahara India Financial Corporation',
     location: 'Noida',
@@ -87,7 +87,7 @@ const projects = [
     id: 7,
     title: 'WTP - Shanti Gopal Hospital',
     category: 'commercial',
-    image: '/images/stock/1714208.webp',
+    image: '/images/stock/35627363.webp',
     description: 'Purification system for medical-grade water usage.',
     client: 'Shanti Gopal Hospital',
     location: 'Indirapuram, Ghaziabad',
@@ -111,7 +111,7 @@ const projects = [
     id: 9,
     title: 'Water Distribution - UP Irrigation Department',
     category: 'municipal',
-    image: '/images/stock/247851.webp',
+    image: '/images/stock/19517566.webp',
     description: '5km pumping and water distribution network for irrigation.',
     client: 'UP Irrigation Department',
     location: 'Mahoba',
@@ -147,13 +147,13 @@ const projects = [
       <PageHero title={"Previous Works"} subtitle={`Explore our portfolio of successful water treatment projects across municipal, industrial, commercial, and residential sectors.`} />
 
       {/* Stats Section */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-zinc-50">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
             {stats.map((stat, index) => (
               <div key={index} className="text-center">
-                <div className="mb-2 text-3xl font-bold text-blue-600 md:text-4xl">{stat.number}</div>
-                <div className="text-gray-600">{stat.label}</div>
+                <div className="mb-2 text-3xl font-semibold tracking-tight text-brand-600 md:text-4xl">{stat.number}</div>
+                <div className="text-zinc-600">{stat.label}</div>
               </div>
             ))}
           </div>
@@ -161,7 +161,7 @@ const projects = [
       </section>
 
       {/* Filter Tabs */}
-      <section className="py-8 bg-white border-b border-gray-200">
+      <section className="py-8 bg-white border-b border-zinc-200">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="flex flex-wrap justify-center gap-4">
             {categories.map((category) => (
@@ -170,8 +170,8 @@ const projects = [
                 onClick={() => setActiveFilter(category.id)}
                 className={`px-6 py-3 rounded-lg font-medium transition-all duration-200 ${
                   activeFilter === category.id
-                    ? 'bg-blue-600 text-white shadow-lg'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                    ? 'bg-brand-600 text-white shadow-lg'
+                    : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
                 }`}
               >
                 {category.name}
@@ -197,50 +197,50 @@ const projects = [
                 <div className="p-6">
                   <div className="flex items-center justify-between mb-3">
                     <span className={`px-3 py-1 rounded-full text-xs font-medium ${
-                      project.category === 'municipal' ? 'bg-blue-100 text-blue-800' :
+                      project.category === 'municipal' ? 'bg-brand-100 text-brand-800' :
                       project.category === 'industrial' ? 'bg-green-100 text-green-800' :
-                      project.category === 'commercial' ? 'bg-purple-100 text-purple-800' :
-                      'bg-yellow-100 text-yellow-800'
+                      project.category === 'commercial' ? 'bg-zinc-100 text-zinc-800' :
+                      'bg-zinc-100 text-zinc-800'
                     }`}>
                       {project.category.charAt(0).toUpperCase() + project.category.slice(1)}
                     </span>
-                    <div className="flex items-center text-sm text-gray-500">
+                    <div className="flex items-center text-sm text-zinc-500">
                       <Calendar className="w-4 h-4 mr-1" />
                       {project.date}
                     </div>
                   </div>
                   
-                  <h3 className="mb-2 text-xl font-semibold text-gray-900">{project.title}</h3>
-                  <p className="mb-4 text-sm leading-relaxed text-gray-600">{project.description}</p>
+                  <h3 className="mb-2 text-xl font-semibold text-ink">{project.title}</h3>
+                  <p className="mb-4 text-sm leading-relaxed text-zinc-600">{project.description}</p>
                   
                   <div className="mb-4 space-y-2">
-                    <div className="flex items-center text-sm text-gray-500">
+                    <div className="flex items-center text-sm text-zinc-500">
                       <Users className="flex-shrink-0 w-4 h-4 mr-2" />
                       <span>{project.client}</span>
                     </div>
-                    <div className="flex items-center text-sm text-gray-500">
+                    <div className="flex items-center text-sm text-zinc-500">
                       <MapPin className="flex-shrink-0 w-4 h-4 mr-2" />
                       <span>{project.location}</span>
                     </div>
-                    <div className="flex items-center text-sm text-gray-500">
+                    <div className="flex items-center text-sm text-zinc-500">
                       <Droplets className="flex-shrink-0 w-4 h-4 mr-2" />
                       <span>{project.capacity}</span>
                     </div>
                   </div>
                   
                   <div>
-                    <h4 className="mb-2 text-sm font-medium text-gray-900">Key Features:</h4>
+                    <h4 className="mb-2 text-sm font-medium text-ink">Key Features:</h4>
                     <div className="flex flex-wrap gap-1">
                       {project.features.slice(0, 3).map((feature, index) => (
                         <span 
                           key={index}
-                          className="px-2 py-1 text-xs text-blue-700 rounded bg-blue-50"
+                          className="px-2 py-1 text-xs text-brand-700 rounded bg-brand-50"
                         >
                           {feature}
                         </span>
                       ))}
                       {project.features.length > 3 && (
-                        <span className="px-2 py-1 text-xs text-gray-600 bg-gray-100 rounded">
+                        <span className="px-2 py-1 text-xs text-zinc-600 bg-zinc-100 rounded">
                           +{project.features.length - 3} more
                         </span>
                       )}
@@ -254,13 +254,13 @@ const projects = [
       </section>
 
       {/* Testimonials */}
-      <section className="py-16 lg:py-24 bg-gray-50">
+      <section className="py-16 lg:py-24 bg-zinc-50">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
-          <div className="mb-16 text-center">
-            <h2 className="mb-4 text-3xl font-bold text-gray-900 md:text-4xl">
+          <div className="mb-12">
+            <h2 className="mb-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
               What Our Clients Say
             </h2>
-            <p className="max-w-3xl mx-auto text-xl text-gray-600">
+            <p className="max-w-2xl text-lg text-zinc-600">
               Don't just take our word for it - hear from satisfied clients who have 
               experienced the quality of our water treatment solutions.
             </p>
@@ -268,55 +268,55 @@ const projects = [
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             <Card className="p-6">
               <div className="mb-4">
-                <div className="flex mb-2 text-yellow-400">
+                <div className="flex mb-2 text-zinc-400">
                   {[...Array(5)].map((_, i) => (
                     <span key={i}>★</span>
                   ))}
                 </div>
-                <p className="italic text-gray-600">
+                <p className="italic text-zinc-600">
                   "AquaPure Solutions delivered exactly what they promised. The water treatment 
                   plant has been operating flawlessly for over a year now."
                 </p>
               </div>
               <div className="pt-4 border-t">
-                <div className="font-medium text-gray-900">John Martinez</div>
-                <div className="text-sm text-gray-500">City Manager, Springfield</div>
+                <div className="font-medium text-ink">John Martinez</div>
+                <div className="text-sm text-zinc-500">City Manager, Springfield</div>
               </div>
             </Card>
             
             <Card className="p-6">
               <div className="mb-4">
-                <div className="flex mb-2 text-yellow-400">
+                <div className="flex mb-2 text-zinc-400">
                   {[...Array(5)].map((_, i) => (
                     <span key={i}>★</span>
                   ))}
                 </div>
-                <p className="italic text-gray-600">
+                <p className="italic text-zinc-600">
                   "Professional service from start to finish. Their team was knowledgeable 
                   and the installation was completed on time and within budget."
                 </p>
               </div>
               <div className="pt-4 border-t">
-                <div className="font-medium text-gray-900">Sarah Chen</div>
-                <div className="text-sm text-gray-500">Operations Manager, TechCorp</div>
+                <div className="font-medium text-ink">Sarah Chen</div>
+                <div className="text-sm text-zinc-500">Operations Manager, TechCorp</div>
               </div>
             </Card>
             
             <Card className="p-6">
               <div className="mb-4">
-                <div className="flex mb-2 text-yellow-400">
+                <div className="flex mb-2 text-zinc-400">
                   {[...Array(5)].map((_, i) => (
                     <span key={i}>★</span>
                   ))}
                 </div>
-                <p className="italic text-gray-600">
+                <p className="italic text-zinc-600">
                   "The water quality improvement has been remarkable. Our residents are 
                   extremely satisfied with the new purification system."
                 </p>
               </div>
               <div className="pt-4 border-t">
-                <div className="font-medium text-gray-900">Michael Johnson</div>
-                <div className="text-sm text-gray-500">Property Manager, Green Valley</div>
+                <div className="font-medium text-ink">Michael Johnson</div>
+                <div className="text-sm text-zinc-500">Property Manager, Green Valley</div>
               </div>
             </Card>
           </div>

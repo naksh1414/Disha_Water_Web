@@ -27,9 +27,9 @@ export default function Industries() {
           {sectors.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.08}>
               <Card hover className="h-full p-8">
-                <span className="inline-flex p-3 rounded-xl bg-brand-50 text-brand-700"><s.icon className="w-6 h-6" aria-hidden /></span>
-                <h2 className="mt-5 text-2xl font-semibold text-slate-900">{s.title}</h2>
-                <p className="mt-2 leading-relaxed text-slate-600">{s.text}</p>
+                <span className="inline-flex p-3 rounded-2xl bg-brand-50 text-brand-700"><s.icon className="w-6 h-6" aria-hidden /></span>
+                <h2 className="mt-5 text-2xl font-semibold text-ink">{s.title}</h2>
+                <p className="mt-2 leading-relaxed text-zinc-600">{s.text}</p>
               </Card>
             </Reveal>
           ))}

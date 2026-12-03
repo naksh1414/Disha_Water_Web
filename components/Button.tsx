@@ -15,13 +15,13 @@ type Props = {
 };
 
 const base =
-  "inline-flex items-center justify-center gap-2 font-semibold rounded-full transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed";
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium rounded-full transition-[transform,background-color,border-color,color] duration-200 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed";
 const variants = {
-  primary: "bg-brand-700 text-white shadow-sm hover:bg-brand-800 hover:shadow-md",
-  secondary: "bg-slate-900 text-white hover:bg-slate-700",
-  outline: "border border-slate-300 text-slate-800 hover:border-brand-700 hover:text-brand-700 bg-white",
+  primary: "bg-ink text-white hover:bg-brand-700",
+  secondary: "bg-brand-600 text-white hover:bg-brand-700",
+  outline: "border border-zinc-300 text-zinc-900 bg-transparent hover:border-zinc-900",
 };
-const sizes = { sm: "px-4 py-2 text-sm", md: "px-6 py-3 text-sm", lg: "px-8 py-4 text-base" };
+const sizes = { sm: "px-4 py-2 text-sm", md: "px-6 py-3 text-sm", lg: "px-7 py-3.5 text-base" };
 
 export default function Button({
   children, href, onClick, type = "button", variant = "primary", size = "md",

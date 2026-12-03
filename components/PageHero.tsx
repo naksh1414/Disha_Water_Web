@@ -1,11 +1,18 @@
-export default function PageHero({ title, subtitle, eyebrow }: { title: string; subtitle?: string; eyebrow?: string }) {
+import Image from "next/image";
+
+export default function PageHero({ title, subtitle, image }: { title: string; subtitle?: string; eyebrow?: string; image?: string }) {
   return (
-    <section className="relative overflow-hidden text-white bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700">
-      <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_80%_20%,#22d3ee,transparent_45%)]" aria-hidden />
-      <div className="relative px-4 py-20 mx-auto max-w-7xl sm:px-6 lg:px-8 lg:py-28">
-        {eyebrow && <p className="mb-3 text-sm font-semibold tracking-widest uppercase text-accent-400">{eyebrow}</p>}
-        <h1 className="max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">{title}</h1>
-        {subtitle && <p className="max-w-2xl mt-5 text-lg text-blue-100">{subtitle}</p>}
+    <section className="border-b border-zinc-200 bg-white">
+      <div className="grid items-end gap-10 px-4 pt-16 pb-14 mx-auto max-w-7xl sm:px-6 lg:px-8 lg:grid-cols-12 lg:pt-24 lg:pb-16">
+        <div className={image ? "lg:col-span-7" : "lg:col-span-9"}>
+          <h1 className="text-4xl font-semibold tracking-tight text-ink sm:text-5xl lg:text-6xl lg:leading-[1.05]">{title}</h1>
+          {subtitle && <p className="max-w-2xl mt-6 text-lg leading-relaxed text-zinc-600">{subtitle}</p>}
+        </div>
+        {image && (
+          <div className="relative hidden overflow-hidden rounded-2xl lg:col-span-5 lg:block aspect-[4/3]">
+            <Image src={image} alt="" fill priority sizes="40vw" className="object-cover" />
+          </div>
+        )}
       </div>
     </section>
   );
