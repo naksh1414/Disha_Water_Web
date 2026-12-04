@@ -1,11 +1,50 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { Menu, X, Droplets } from "lucide-react";
-import { NAV, ALL_LINKS } from "@/lib/nav";
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown, Menu, X, Droplets } from "lucide-react";
+import { NAV_GROUPS, ALL_LINKS } from "@/lib/nav";
 import { SITE } from "@/lib/site";
 import Button from "./Button";
+
+type Item = { name: string; href: string };
+
+// Opens on click or keyboard; closes on outside click, Escape, or choosing a link.
+function Dropdown({ name, items, isActive, pathname }: { name: string; items: Item[]; isActive: boolean; pathname: string }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const out = (e: MouseEvent) => !ref.current?.contains(e.target as Node) && setOpen(false);
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("mousedown", out);
+    document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("mousedown", out); document.removeEventListener("keydown", esc); };
+  }, [open]);
+  return (
+    <div ref={ref} className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}
+        className={`flex items-center gap-1 py-3 text-base font-medium whitespace-nowrap transition-colors hover:text-brand-600 ${isActive ? "font-semibold text-brand-600" : ""}`}>
+        {name}
+        <ChevronDown aria-hidden className={`size-4 transition-transform ${open ? "rotate-180" : ""}`} />
+      </button>
+      {open && (
+        <div className="absolute left-1/2 top-full z-50 w-56 -translate-x-1/2 pt-1">
+          <ul className="p-2 bg-white border shadow-lg rounded-2xl border-slate-200 shadow-ink/10">
+            {items.map((i) => (
+              <li key={i.href}>
+                <Link href={i.href} onClick={() => setOpen(false)} aria-current={pathname.startsWith(i.href) ? "page" : undefined}
+                  className="block px-3 py-2 text-[15px] font-medium rounded-xl hover:bg-brand-50 hover:text-brand-600 aria-[current=page]:text-brand-600 aria-[current=page]:font-semibold">
+                  {i.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -22,11 +61,14 @@ export default function Header() {
             <span className="font-heading text-lg font-extrabold leading-none tracking-tight">{SITE.short}</span>
           </Link>
 
-          <nav className="hidden gap-7 lg:flex" aria-label="Main">
-            {NAV.map((i) => (
-              <Link key={i.href} href={i.href} aria-current={active(i.href) ? "page" : undefined} className={link}>{i.name}</Link>
-            ))}
-            <Link href="/contact" aria-current={active("/contact") ? "page" : undefined} className={link}>Contact</Link>
+          <nav className="hidden gap-8 lg:flex" aria-label="Main">
+            {NAV_GROUPS.map((g) =>
+              g.items ? (
+                <Dropdown key={g.name} name={g.name} items={g.items} pathname={pathname} isActive={g.items.some((i) => active(i.href))} />
+              ) : (
+                <Link key={g.name} href={g.href!} aria-current={active(g.href!) ? "page" : undefined} className={link}>{g.name}</Link>
+              ),
+            )}
           </nav>
 
           <div className="hidden lg:block"><Button href="/quote">Request a Quote</Button></div>
