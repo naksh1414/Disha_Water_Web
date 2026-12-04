@@ -20,7 +20,7 @@ export default function Process() {
   return (
     <>
       <PageHero eyebrow="Process" title="How we work" subtitle="A clear path from your first call to a running system." />
-      <section className="max-w-4xl px-4 py-20 mx-auto sm:px-6 lg:px-8">
+      <section className="max-w-4xl px-5 py-20 mx-auto">
         <ol className="space-y-6">
           {steps.map((s, i) => (
             <li key={s.title}>

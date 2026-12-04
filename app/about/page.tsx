@@ -42,7 +42,7 @@ const About = () => {
 
       {/* Company Story */}
       <section className="py-16 lg:py-24">
-        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
+        <div className="px-5">
           <div className="grid items-center grid-cols-1 gap-12 lg:grid-cols-2">
             <div className="">
               <h2 className="mb-6 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
@@ -92,7 +92,7 @@ const About = () => {
 
       {/* Our Values */}
       <section className="py-16 lg:py-24 bg-slate-50">
-        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
+        <div className="px-5">
           <div className="mb-12">
             <h2 className="mb-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
               Our Core Values
@@ -125,7 +125,7 @@ const About = () => {
 
       {/* Certifications & Awards */}
       {/* <section className="py-16 text-white lg:py-24 bg-brand-600">
-        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
+        <div className="px-5">
           <div className="mb-12">
             <h2 className="mb-4 text-3xl font-semibold tracking-tight md:text-4xl">
               Certifications & Recognition

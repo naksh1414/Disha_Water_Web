@@ -28,7 +28,7 @@ export default function FAQ() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <PageHero eyebrow="FAQ" title="Frequently asked questions" subtitle="Quick answers before you get in touch." />
-      <section className="max-w-3xl px-4 py-20 mx-auto sm:px-6 lg:px-8">
+      <section className="max-w-3xl px-5 py-20 mx-auto">
         <div className="space-y-3">
           {faqs.map((f) => (
             <details key={f.q} className="p-5 bg-white border group rounded-2xl border-slate-200 open:shadow-sm">

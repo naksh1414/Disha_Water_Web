@@ -45,7 +45,7 @@ const Contact = () => {
 
       {/* Contact Form & Info */}
       <section className="py-16 lg:py-24">
-        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
+        <div className="px-5">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
             {/* Contact Form */}
             <EnquiryForm />
@@ -115,7 +115,7 @@ const Contact = () => {
 
       {/* FAQ Section */}
       <section className="py-16 lg:py-24 bg-slate-50">
-        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
+        <div className="px-5">
           <div className="mb-12">
             <h2 className="mb-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
               Frequently Asked Questions

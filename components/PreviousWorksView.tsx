@@ -148,7 +148,7 @@ const projects = [
 
       {/* Stats Section */}
       <section className="py-16 bg-slate-50">
-        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
+        <div className="px-5">
           <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
             {stats.map((stat, index) => (
               <div key={index} className="text-center">
@@ -162,7 +162,7 @@ const projects = [
 
       {/* Filter Tabs */}
       <section className="py-8 bg-white border-b border-slate-200">
-        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
+        <div className="px-5">
           <div className="flex flex-wrap justify-center gap-4">
             {categories.map((category) => (
               <button
@@ -183,7 +183,7 @@ const projects = [
 
       {/* Projects Grid */}
       <section className="py-16 lg:py-24">
-        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
+        <div className="px-5">
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
             {filteredProjects.map((project) => (
               <Card key={project.id} hover className="overflow-hidden">
@@ -255,7 +255,7 @@ const projects = [
 
       {/* Testimonials */}
       <section className="py-16 lg:py-24 bg-slate-50">
-        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
+        <div className="px-5">
           <div className="mb-12">
             <h2 className="mb-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
               What Our Clients Say

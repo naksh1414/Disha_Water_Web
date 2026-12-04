@@ -230,7 +230,7 @@ const Services = () => {
 
       {/* Main Services */}
       <section className="py-16 lg:py-24">
-        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
+        <div className="px-5">
           <div className="mb-12">
             <h2 className="mb-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
               Core Services
@@ -257,7 +257,7 @@ const Services = () => {
 
       {/* Additional Services */}
       <section className="py-16 lg:py-20 bg-slate-50">
-        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
+        <div className="px-5">
           <div className="mb-12">
             <h2 className="mb-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
               Additional Services
@@ -283,7 +283,7 @@ const Services = () => {
 
       {/* Process Section */}
       <section className="py-16 lg:py-20">
-        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
+        <div className="px-5">
           <div className="mb-12">
             <h2 className="mb-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
               Our Process
@@ -329,8 +329,8 @@ const Services = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 text-white lg:py-24 bg-gradient-to-br from-brand-800 to-brand-500">
-        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
+      <section className="py-16 text-white lg:py-24 bg-band">
+        <div className="px-5">
           <h2 className="mb-4 text-3xl font-semibold tracking-tight md:text-4xl">
             Ready to Get Started?
           </h2>

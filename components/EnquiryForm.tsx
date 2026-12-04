@@ -14,7 +14,7 @@ const services = [
     "Other",
 ];
 
-export default function EnquiryForm({ title = "Send Us a Message" }: { title?: string }) {
+export default function EnquiryForm({ title = "Send Us a Message", bare = false }: { title?: string; bare?: boolean }) {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -68,7 +68,7 @@ export default function EnquiryForm({ title = "Send Us a Message" }: { title?: s
 
 
   return (
-    <Card className="p-8">
+    <Card className={bare ? "p-0 border-0 rounded-none" : "p-8"}>
               <h2 className="mb-6 text-2xl font-semibold tracking-tight text-ink">
                 {title}
               </h2>

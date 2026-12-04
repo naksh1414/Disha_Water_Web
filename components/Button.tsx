@@ -15,15 +15,15 @@ type Props = {
 };
 
 const base =
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap font-semibold rounded-full transition-[transform,box-shadow,background-color,border-color,color] duration-200 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed";
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border font-semibold transition-[color,background-color,border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-12px_rgba(20,33,61,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 active:translate-y-px disabled:pointer-events-none disabled:opacity-50";
 const variants = {
-  primary: "text-white bg-gradient-to-r from-brand-600 to-accent-500 shadow-lg shadow-brand-600/25 hover:shadow-xl hover:shadow-brand-600/30 hover:-translate-y-0.5",
-  secondary: "bg-brand-900 text-white hover:bg-brand-800",
-  outline: "border-2 border-brand-200 text-brand-700 bg-white hover:border-brand-500 hover:bg-brand-50",
-  light: "bg-white text-brand-800 shadow-lg shadow-black/10 hover:-translate-y-0.5 hover:bg-brand-50",
-  glass: "border border-white/30 bg-white/10 text-white backdrop-blur hover:bg-white/20",
+  primary: "border-brand-600 bg-brand-600 text-white hover:bg-ink hover:border-ink",
+  secondary: "border-ink bg-ink text-white hover:bg-brand-700 hover:border-brand-700",
+  outline: "border-slate-300 bg-transparent text-ink hover:border-ink",
+  light: "border-white bg-white text-ink hover:bg-brand-50",
+  glass: "border-white/40 bg-transparent text-white hover:bg-white/10",
 };
-const sizes = { sm: "px-4 py-2 text-sm", md: "px-6 py-3 text-sm", lg: "px-8 py-4 text-base" };
+const sizes = { sm: "h-9 px-3.5 text-sm", md: "h-11 px-5 text-sm", lg: "h-12 px-7 text-base" };
 
 export default function Button({
   children, href, onClick, type = "button", variant = "primary", size = "md",

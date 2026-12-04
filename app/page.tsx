@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import { ArrowRight, ArrowUpRight, CheckCircle, Users, Award, Zap, Shield, Waves } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle, Users, Award, Zap, Shield, Waves, Droplets, Factory, Phone } from "lucide-react";
 import Button from "@/components/Button";
-import Wave from "@/components/Wave";
+import EnquiryForm from "@/components/EnquiryForm";
 import { Reveal } from "@/components/Reveal";
 import { SITE } from "@/lib/site";
 
@@ -20,9 +21,9 @@ const features = [
 ];
 
 const services = [
-  { title: "Industrial Water Treatment", description: "Comprehensive water treatment plants for industrial and municipal applications with cutting-edge technology.", image: "/images/stock/19517566.webp" },
-  { title: "Advanced Sewage Treatment", description: "State-of-the-art sewage treatment systems ensuring environmental compliance and sustainability.", image: "/images/stock/19281034.webp" },
-  { title: "Premium Water Purifiers", description: "High-performance home and office purification systems with genuine replacement components.", image: "/images/stock/416528.webp" },
+  { icon: Factory, title: "Industrial Water Treatment", description: "Comprehensive water treatment plants for industrial and municipal applications with cutting-edge technology.", tone: "bg-[#e1eafa] hover:bg-[#d3e0f6]", mark: "text-band" },
+  { icon: Waves, title: "Advanced Sewage Treatment", description: "State-of-the-art sewage treatment systems ensuring environmental compliance and sustainability.", tone: "bg-[#d9f2f5] hover:bg-[#c5eaef]", mark: "text-aqua" },
+  { icon: Droplets, title: "Premium Water Purifiers", description: "High-performance home and office purification systems with genuine replacement components.", tone: "bg-[#fff1bf] hover:bg-[#ffe99a]", mark: "text-ink" },
 ];
 
 const stats = [
@@ -41,137 +42,174 @@ const pillars = [
 
 const assurances = ["Free Site Assessment", "Lifetime Support Guarantee", "24/7 Emergency Service"];
 
+const tiles = [
+  { icon: Factory, label: "Water treatment", tone: "bg-band text-white", area: "col-start-1 row-start-1" },
+  { icon: Waves, label: "Sewage treatment", tone: "bg-aqua text-white", area: "col-start-1 row-start-2" },
+  { icon: Droplets, label: "Purifiers and filtration", tone: "bg-sun text-ink", area: "col-start-2 row-span-2 row-start-1" },
+];
+
+const headline = "Clean water for homes, industry and cities.";
+const wrap = "mx-auto max-w-6xl px-5 py-8 md:py-12";
+
 export default function Home() {
   return (
     <>
-      <section className="relative overflow-hidden text-white bg-gradient-to-br from-brand-950 via-brand-800 to-brand-600">
-        <div className="absolute rounded-full -top-32 -right-24 w-[32rem] h-[32rem] bg-accent-400/30 blur-3xl" aria-hidden />
-        <div className="absolute w-96 h-96 rounded-full -bottom-32 -left-24 bg-brand-400/25 blur-3xl" aria-hidden />
-        <div className="relative grid items-center gap-14 px-4 pt-16 pb-28 mx-auto max-w-7xl sm:px-6 lg:px-8 lg:grid-cols-12 lg:pt-24 lg:pb-36">
-          <div className="lg:col-span-6">
-            <h1 className="text-5xl font-extrabold tracking-tight sm:text-6xl lg:leading-[1.05]">
-              Transforming Water.
-              <span className="block text-transparent bg-gradient-to-r from-accent-300 to-white bg-clip-text">Sustaining Life.</span>
+      <section className="drift relative bg-[linear-gradient(115deg,#f7f9fc_35%,#eaf1fd_70%,#d6e9f8_100%)]">
+        <div className="mx-auto grid min-h-[min(100dvh-4.5rem,40rem)] max-w-6xl items-center gap-12 px-5 py-8 md:py-12 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <p className="anim-rise mb-5 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-sm font-semibold">
+              <span aria-hidden className="size-2 rounded-full bg-[#6cc24a]" />
+              ISO Certified Quality
+            </p>
+            <h1 className="text-[2.5rem] leading-[1.02] font-extrabold tracking-[-0.04em] text-balance sm:text-5xl md:text-6xl">
+              {headline.split(" ").map((w, i) => (
+                <span key={i}>
+                  <span className="anim-rise inline-block" style={{ "--d": `${120 + i * 70}ms` } as CSSProperties}>{w}</span>{" "}
+                </span>
+              ))}
             </h1>
-            <p className="max-w-md mt-6 text-lg leading-relaxed text-brand-100">
+            <p style={{ "--d": "600ms" } as CSSProperties} className="anim-rise mt-6 max-w-[40ch] text-lg leading-relaxed text-slate-600">
               Engineering excellence with ISO-certified solutions, expert teams and a commitment to environmental sustainability.
             </p>
-            <div className="flex flex-col gap-3 mt-9 sm:flex-row">
-              <Button href="/quote" size="lg" variant="light" icon={ArrowRight} iconPosition="right">Request a Quote</Button>
-              <Button href="/previous-works" size="lg" variant="glass">View Our Work</Button>
+            <div style={{ "--d": "720ms" } as CSSProperties} className="anim-rise mt-9 flex flex-wrap gap-3">
+              <Button href="/quote" size="lg">Request a Quote</Button>
+              <Button href="/previous-works" size="lg" variant="outline" className="!border-brand-600 !text-brand-600 hover:!bg-brand-50">View Our Work</Button>
             </div>
           </div>
-          <div className="relative lg:col-span-6">
-            <div className="relative aspect-[5/4] overflow-hidden rounded-[2rem] border border-white/25 shadow-2xl shadow-black/40">
-              <Image src="/images/stock/35627363.webp" alt="Aerial view of a water treatment plant with circular tanks" fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-            </div>
-            <div className="absolute flex items-center gap-3 px-5 py-4 text-brand-900 bg-white shadow-xl -bottom-6 -left-4 sm:-left-8 rounded-2xl shadow-black/20">
-              <span className="grid w-11 h-11 text-white rounded-xl place-items-center bg-gradient-to-br from-brand-600 to-accent-500"><CheckCircle className="w-5 h-5" aria-hidden /></span>
-              <div><p className="text-2xl font-extrabold leading-none tabular-nums">500+</p><p className="mt-1 text-xs font-medium text-slate-500">Projects Delivered</p></div>
-            </div>
-            <div className="absolute flex items-center gap-3 px-5 py-4 text-brand-900 bg-white shadow-xl -top-5 -right-2 sm:-right-5 rounded-2xl shadow-black/20">
-              <span className="grid w-11 h-11 text-white rounded-xl place-items-center bg-gradient-to-br from-brand-600 to-accent-500"><Shield className="w-5 h-5" aria-hidden /></span>
-              <div><p className="text-lg font-extrabold leading-none">ISO</p><p className="mt-1 text-xs font-medium text-slate-500">Certified Quality</p></div>
-            </div>
-          </div>
-        </div>
-        <Wave className="absolute bottom-0 text-[#f3f8ff]" />
-      </section>
-
-      <section className="px-4 pb-20 mx-auto max-w-7xl sm:px-6 lg:px-8">
-        <div className="p-8 bg-white border shadow-xl rounded-[2rem] border-brand-100 shadow-brand-900/5 sm:p-12">
-          <div className="max-w-2xl">
-            <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl text-brand-900">Proven Track Record of Excellence</h2>
-            <p className="mt-2 text-slate-600">Numbers that speak for our commitment to quality and customer satisfaction</p>
-          </div>
-          <dl className="grid grid-cols-2 mt-10 gap-6 md:grid-cols-4">
-            {stats.map((s) => (
-              <div key={s.label} className="p-6 rounded-2xl bg-gradient-to-br from-brand-50 to-white border border-brand-100">
-                <dd className="text-4xl font-extrabold tracking-tight sm:text-5xl text-brand-700 tabular-nums">{s.number}</dd>
-                <dt className="mt-2 text-sm font-medium text-slate-600">{s.label}</dt>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      <section className="px-4 pb-24 mx-auto max-w-7xl sm:px-6 lg:px-8">
-        <Reveal className="max-w-2xl mb-12">
-          <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl text-brand-900">Why Choose Disha Water Treatments?</h2>
-          <p className="mt-4 text-lg text-slate-600">Combining cutting-edge technology with decades of expertise to deliver exceptional water solutions that exceed industry standards.</p>
-        </Reveal>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
-          {features.map((f, i) => (
-            <Reveal key={f.title} delay={i * 0.06} className={i === 0 ? "lg:col-span-3" : i === 1 ? "lg:col-span-3" : "lg:col-span-3"}>
-              <div className={`h-full p-8 rounded-3xl border transition-shadow hover:shadow-xl ${i === 0 ? "text-white border-transparent bg-gradient-to-br from-brand-700 to-brand-500 shadow-lg shadow-brand-600/20" : "bg-white border-brand-100 hover:shadow-brand-600/10"}`}>
-                <span className={`grid w-14 h-14 rounded-2xl place-items-center ${i === 0 ? "bg-white/20 text-white" : "bg-gradient-to-br from-brand-600 to-accent-500 text-white"}`}><f.icon className="w-7 h-7" aria-hidden /></span>
-                <h3 className={`mt-6 text-2xl font-bold tracking-tight ${i === 0 ? "" : "text-brand-900"}`}>{f.title}</h3>
-                <p className={`mt-2 leading-relaxed ${i === 0 ? "text-brand-100" : "text-slate-600"}`}>{f.description}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <section className="px-4 pb-24 mx-auto max-w-7xl sm:px-6 lg:px-8">
-        <Reveal className="max-w-2xl mb-10">
-          <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl text-brand-900">Our Premium Service Portfolio</h2>
-          <p className="mt-4 text-lg text-slate-600">From residential purifiers to industrial-scale treatment plants, we deliver comprehensive water solutions tailored to your needs.</p>
-        </Reveal>
-        <div className="grid gap-5 lg:grid-cols-5 lg:grid-rows-2 lg:h-[36rem]">
-          {services.map((s, i) => (
-            <Link key={s.title} href="/services" className={`group relative overflow-hidden rounded-3xl bg-brand-100 min-h-[16rem] shadow-lg shadow-brand-900/10 ${i === 0 ? "lg:col-span-3 lg:row-span-2" : "lg:col-span-2"}`}>
-              <Image src={s.image} alt={s.title} fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-950/90 via-brand-900/30 to-transparent" aria-hidden />
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-7 text-white">
-                <div>
-                  <h3 className="text-xl font-bold tracking-tight sm:text-2xl">{s.title}</h3>
-                  <p className="max-w-md mt-1.5 text-sm text-brand-100">{s.description}</p>
-                </div>
-                <span className="grid w-11 h-11 text-white rounded-full shrink-0 place-items-center bg-gradient-to-br from-brand-500 to-accent-500 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"><ArrowUpRight className="w-5 h-5" aria-hidden /><span className="sr-only">Learn more about {s.title}</span></span>
-              </div>
+          <div className="grid gap-3 sm:gap-4 lg:ml-auto lg:w-full lg:max-w-[28rem]">
+            <ul aria-hidden className="grid grid-cols-2 grid-rows-2 gap-3 sm:gap-4">
+              {tiles.map((t, i) => (
+                <li key={t.label} className={`anim-pop ${t.area}`} style={{ "--d": `${350 + i * 130}ms` } as CSSProperties}>
+                  <div className={`bob flex h-full flex-col justify-between rounded-3xl p-5 sm:p-6 ${t.tone} ${t.area.includes("row-span-2") ? "min-h-72" : "min-h-36 sm:min-h-44"}`} style={{ "--d": `${-i * 1.7}s` } as CSSProperties}>
+                    <t.icon className="size-14 sm:size-20" strokeWidth={1.5} />
+                    <span className="text-base font-bold tracking-[-0.01em] sm:text-lg">{t.label}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <Link href="/previous-works" style={{ "--d": "750ms" } as CSSProperties} className="anim-pop group flex items-center gap-4 rounded-3xl border border-slate-200 bg-white/80 p-3 pr-5 transition-colors hover:border-ink/40">
+              <span className="relative w-16 h-16 overflow-hidden shrink-0 rounded-xl">
+                <Image src="/images/stock/35627363.webp" alt="" fill sizes="64px" className="object-cover" />
+              </span>
+              <span className="flex-1 min-w-0">
+                <span className="block text-xs font-semibold tracking-wide uppercase text-brand-600">Our work</span>
+                <span className="block text-lg font-bold truncate tracking-[-0.01em]">500+ projects delivered</span>
+              </span>
+              <ArrowUpRight aria-hidden className="size-5 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </Link>
-          ))}
+          </div>
         </div>
-        <div className="mt-10 text-center"><Button href="/services" size="lg" variant="outline" icon={ArrowRight} iconPosition="right">Explore All Services</Button></div>
       </section>
 
-      <section className="relative text-white bg-gradient-to-br from-brand-900 to-brand-700">
-        <div className="absolute w-96 h-96 rounded-full -top-24 right-0 bg-accent-400/20 blur-3xl" aria-hidden />
-        <div className="relative grid items-center gap-12 px-4 py-24 mx-auto max-w-7xl sm:px-6 lg:px-8 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">What you get with Disha</h2>
-            <div className="grid gap-4 mt-10 sm:grid-cols-2">
+      <section aria-label="Track record" className={wrap}>
+        <Reveal>
+          <h2 className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Proven Track Record of Excellence</h2>
+          <p className="mt-3 max-w-[48ch] text-base text-ink/75 md:text-lg">Numbers that speak for our commitment to quality and customer satisfaction</p>
+        </Reveal>
+        <dl className="grid grid-cols-2 py-6 mt-8 border-y border-slate-200 gap-y-5 sm:grid-cols-4 sm:divide-x sm:divide-slate-200">
+          {stats.map((t) => (
+            <div key={t.label} className="px-4 text-center">
+              <dd className="text-2xl font-bold tracking-[-0.02em] sm:text-3xl tabular-nums">{t.number}</dd>
+              <dt className="mt-1 text-sm text-slate-600">{t.label}</dt>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section aria-labelledby="services-heading" className={wrap}>
+        <Reveal>
+          <h2 id="services-heading" className="text-3xl font-bold tracking-[-0.03em] text-balance md:text-4xl">Our Premium Service Portfolio</h2>
+          <p className="mt-3 max-w-[48ch] text-base text-ink/75 md:text-lg">From residential purifiers to industrial-scale treatment plants, we deliver comprehensive water solutions tailored to your needs.</p>
+        </Reveal>
+        <ul className="grid gap-4 mt-12 md:grid-cols-3 md:gap-5">
+          {services.map((a) => (
+            <li key={a.title}>
+              <Link href="/services" className={`group flex h-full min-h-52 flex-col rounded-3xl p-7 transition-[background-color,transform] duration-300 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:min-h-72 ${a.tone}`}>
+                <a.icon className={`size-14 ${a.mark}`} strokeWidth={1.5} aria-hidden />
+                <span className="flex items-center justify-between gap-4 pt-10 mt-auto text-2xl font-bold tracking-[-0.02em]">
+                  {a.title}
+                  <ArrowUpRight aria-hidden className="size-6 transition-transform duration-300 shrink-0 group-hover:-translate-y-1 group-hover:translate-x-1" />
+                </span>
+                <span className="mt-3 block max-w-[34ch] text-ink/80">{a.description}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="why-heading" className={wrap}>
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-5">
+          <Reveal>
+            <div className="flex flex-col h-full p-8 rounded-3xl bg-lav md:p-10">
+              <h2 id="why-heading" className="text-3xl font-bold tracking-[-0.03em] text-balance md:text-4xl">Why Choose Disha Water Treatments?</h2>
+              <p className="mt-3 max-w-[48ch] text-base text-ink/75 md:text-lg">Combining cutting-edge technology with decades of expertise to deliver exceptional water solutions that exceed industry standards.</p>
+              <Button href="/quote" size="lg" className="mt-10 self-start lg:mt-auto">Request a Quote</Button>
+            </div>
+          </Reveal>
+          <ul className="grid gap-4 lg:gap-5">
+            {features.map((f, i) => (
+              <li key={f.title}>
+                <Reveal delay={i * 0.08}>
+                  <div className="flex items-center gap-5 p-6 bg-white border rounded-3xl border-slate-200 md:p-7">
+                    <span aria-hidden className="flex items-center justify-center size-16 shrink-0 rounded-2xl bg-brand-50 text-brand-600"><f.icon className="size-8" strokeWidth={1.75} /></span>
+                    <div>
+                      <h3 className="text-xl font-bold tracking-[-0.01em]">{f.title}</h3>
+                      <p className="mt-1.5 max-w-[46ch] text-slate-600">{f.description}</p>
+                    </div>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="pillars-heading" className={wrap}>
+        <div className="grid overflow-hidden rounded-[2rem] border border-slate-200 bg-white lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+          <div className="p-8 md:p-12">
+            <h2 id="pillars-heading" className="text-3xl font-bold tracking-[-0.03em] text-balance md:text-4xl">What you get with Disha</h2>
+            <div className="grid gap-x-8 gap-y-8 mt-10 sm:grid-cols-2">
               {pillars.map((p) => (
-                <div key={p.title} className="p-6 border rounded-2xl border-white/15 bg-white/10 backdrop-blur">
-                  <p.icon className="w-7 h-7 text-accent-300" aria-hidden />
-                  <h3 className="mt-4 text-lg font-bold">{p.title}</h3>
-                  <p className="mt-1 text-sm text-brand-100">{p.desc}</p>
+                <div key={p.title} className="flex gap-4">
+                  <span aria-hidden className="flex items-center justify-center size-12 shrink-0 rounded-xl bg-[#d9f2f5] text-aqua"><p.icon className="size-6" /></span>
+                  <div>
+                    <h3 className="text-lg font-bold">{p.title}</h3>
+                    <p className="mt-1 text-slate-600">{p.desc}</p>
+                  </div>
                 </div>
               ))}
             </div>
           </div>
-          <div className="relative lg:col-span-5 aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/20 shadow-2xl shadow-black/30">
+          <div className="relative min-h-64 lg:min-h-0">
             <Image src="/images/membrane.webp" alt="Membrane filtration skid inside a treatment plant" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
           </div>
         </div>
       </section>
 
-      <section className="px-4 py-24 mx-auto max-w-7xl sm:px-6 lg:px-8">
-        <Reveal className="relative px-6 py-16 overflow-hidden text-white sm:px-14 lg:py-20 rounded-[2rem] bg-gradient-to-br from-brand-600 via-brand-500 to-accent-500 shadow-2xl shadow-brand-600/25">
-          <div className="absolute w-80 h-80 rounded-full -right-16 -top-24 bg-white/15 blur-2xl" aria-hidden />
-          <h2 className="relative max-w-2xl text-3xl font-extrabold tracking-tight sm:text-5xl sm:leading-[1.08]">Ready to Transform Your Water Systems?</h2>
-          <p className="relative max-w-xl mt-5 text-lg text-brand-50">Connect with our water treatment experts today and discover how Disha Water Treatment can revolutionize your water infrastructure with sustainable, cutting-edge solutions.</p>
-          <div className="relative flex flex-col gap-3 mt-9 sm:flex-row">
-            <Button href="/quote" size="lg" variant="light" icon={ArrowRight} iconPosition="right">Schedule Consultation</Button>
-            <Button href="/previous-works" size="lg" variant="glass">View Our Portfolio</Button>
-          </div>
-          <ul className="relative flex flex-wrap mt-12 gap-x-8 gap-y-3 text-brand-50">
-            {assurances.map((a) => (
-              <li key={a} className="flex items-center gap-2 font-medium"><CheckCircle className="w-5 h-5" aria-hidden />{a}</li>
-            ))}
-          </ul>
-        </Reveal>
+      <section id="contact" aria-labelledby="contact-heading" className={wrap}>
+        <div className="grid overflow-hidden rounded-[2rem] border border-slate-200 bg-white lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <Reveal>
+            <div className="flex flex-col h-full p-8 bg-lav md:p-12">
+              <h2 id="contact-heading" className="text-3xl font-bold tracking-[-0.03em] text-balance md:text-4xl">Ready to Transform Your Water Systems?</h2>
+              <p className="mt-3 max-w-[48ch] text-base text-ink/75 md:text-lg">Connect with our water treatment experts today and discover how Disha Water Treatment can revolutionize your water infrastructure with sustainable, cutting-edge solutions.</p>
+              <ul className="grid gap-2 mt-6">
+                {assurances.map((a) => (
+                  <li key={a} className="flex items-center gap-2 font-medium"><CheckCircle className="size-5 text-brand-600" aria-hidden />{a}</li>
+                ))}
+              </ul>
+              <a href={`tel:${SITE.phone[0].replace(/\s/g, "")}`} className="flex items-center gap-4 p-4 mt-10 transition-shadow bg-white shadow-sm group rounded-2xl hover:shadow-md lg:mt-auto">
+                <span aria-hidden className="flex items-center justify-center size-12 shrink-0 rounded-xl bg-[#d9f2f5] text-aqua"><Phone className="size-6" /></span>
+                <span>
+                  <span className="block font-semibold">{SITE.phone[0]}</span>
+                  <span className="block text-sm text-slate-600">Prefer to talk? Call us.</span>
+                </span>
+              </a>
+            </div>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <div className="p-8 md:p-12"><EnquiryForm title="Schedule Consultation" bare /></div>
+          </Reveal>
+        </div>
       </section>
     </>
   );

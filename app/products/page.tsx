@@ -91,7 +91,7 @@ const Products = () => {
 
       {/* Product List */}
       <section className="py-16 bg-slate-50 lg:py-24">
-        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
+        <div className="px-5">
           <div className="mb-12">
             <p className="max-w-2xl text-lg text-slate-600">
               Explore our complete set of products, each engineered for
@@ -132,8 +132,8 @@ const Products = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 text-white lg:py-24 bg-gradient-to-br from-brand-800 to-brand-500">
-        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
+      <section className="py-16 text-white lg:py-24 bg-band">
+        <div className="px-5">
           <h2 className="mb-4 text-3xl font-semibold tracking-tight md:text-4xl">
             Need Help Choosing the Right Product?
           </h2>

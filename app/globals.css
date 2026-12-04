@@ -2,11 +2,23 @@
 @tailwind components;
 @tailwind utilities;
 
-html { scroll-behavior: smooth; }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+@layer base {
+  html { scroll-behavior: smooth; }
+  h1, h2, h3, h4 { font-family: var(--font-bricolage), var(--font-figtree), ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.02em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: theme("colors.brand.600"); color: #fff; }
+  :focus-visible { outline: 2px solid theme("colors.brand.600"); outline-offset: 2px; }
 }
 
-:focus-visible { outline: 2px solid theme("colors.accent.500"); outline-offset: 2px; }
+/* Motion, all off under reduced motion. --d sets each element's start delay. */
+@keyframes rise { from { opacity: 0; transform: translateY(20px); } }
+@keyframes pop { from { opacity: 0; transform: translateY(24px) scale(0.9); } }
+@keyframes bob { 50% { translate: 0 -10px; } }
+@keyframes drift { to { background-position: 100% 50%; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .anim-rise { animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: var(--d, 0ms); }
+  .anim-pop { animation: pop 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: var(--d, 0ms); }
+  .bob { animation: bob 6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+  .drift { background-size: 200% 200%; animation: drift 16s ease-in-out infinite alternate; }
+}
