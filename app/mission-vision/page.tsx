@@ -48,7 +48,7 @@ const MissionVision = () => {
       <PageHero title={"Our Mission & Vision"} subtitle={`Driven by purpose, guided by vision, and committed to creating a world where clean water is accessible to all.`} />
 
       {/* Mission & Vision Cards */}
-      <section className="py-16 lg:py-24 bg-slate-50">
+      <section className="bg-slate-50 py-12 md:py-16">
         <div className="mx-auto max-w-6xl px-5">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
             {/* Mission */}
@@ -118,7 +118,7 @@ const MissionVision = () => {
       </section>
 
       {/* Strategic Goals */}
-      <section className="py-16 lg:py-24">
+      <section className="py-12 md:py-16">
         <div className="mx-auto max-w-6xl px-5">
           <div className="mb-12">
             <h2 className="mb-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
@@ -148,7 +148,7 @@ const MissionVision = () => {
       </section>
 
       {/* Core Principles */}
-      <section className="py-16 text-white lg:py-24 bg-band">
+      <section className="text-white bg-band py-12 md:py-16">
         <div className="mx-auto max-w-6xl px-5">
           <div className="mb-12">
             <h2 className="mb-4 text-3xl font-semibold tracking-tight md:text-4xl">
@@ -178,7 +178,7 @@ const MissionVision = () => {
       </section>
 
       {/* Commitment Statement */}
-      {/* <section className="py-16 text-white bg-slate-900 lg:py-24">
+      {/* <section className="text-white bg-slate-900 py-12 md:py-16">
         <div className="mx-auto max-w-6xl px-5">
           <div className="max-w-4xl mx-auto">
             <h1 >

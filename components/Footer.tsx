@@ -8,7 +8,7 @@ const link = "w-fit text-slate-600 transition-colors hover:text-brand-600";
 
 export default function Footer() {
   return (
-    <footer className="mt-8 bg-white">
+    <footer className="bg-white">
       <div aria-hidden className="drift h-1 bg-gradient-to-r from-brand-600 via-aqua to-sun" />
       <div className="grid gap-10 px-5 pt-14 pb-8 mx-auto max-w-6xl md:grid-cols-[6fr_3fr_3fr] md:pt-16">
         <div>

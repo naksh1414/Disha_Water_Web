@@ -44,7 +44,7 @@ const Contact = () => {
       <PageHero title={"Contact Us"} subtitle={`Ready to discuss your water treatment needs? Get in touch with our expert team for a free consultation and personalized solution.`} />
 
       {/* Contact Form & Info */}
-      <section className="py-16 lg:py-24">
+      <section className="py-12 md:py-16">
         <div className="mx-auto max-w-6xl px-5">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
             {/* Contact Form */}
@@ -114,7 +114,7 @@ const Contact = () => {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-16 lg:py-24 bg-slate-50">
+      <section className="bg-slate-50 py-12 md:py-16">
         <div className="mx-auto max-w-6xl px-5">
           <div className="mb-12">
             <h2 className="mb-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl">

@@ -147,7 +147,7 @@ const projects = [
       <PageHero title={"Previous Works"} subtitle={`Explore our portfolio of successful water treatment projects across municipal, industrial, commercial, and residential sectors.`} />
 
       {/* Stats Section */}
-      <section className="py-16 bg-slate-50">
+      <section className="bg-slate-50 py-12 md:py-16">
         <div className="mx-auto max-w-6xl px-5">
           <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
             {stats.map((stat, index) => (
@@ -161,7 +161,7 @@ const projects = [
       </section>
 
       {/* Filter Tabs */}
-      <section className="py-8 bg-white border-b border-slate-200">
+      <section className="bg-white border-b border-slate-200 py-6">
         <div className="mx-auto max-w-6xl px-5">
           <div className="flex flex-wrap justify-center gap-4">
             {categories.map((category) => (
@@ -182,7 +182,7 @@ const projects = [
       </section>
 
       {/* Projects Grid */}
-      <section className="py-16 lg:py-24">
+      <section className="py-12 md:py-16">
         <div className="mx-auto max-w-6xl px-5">
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
             {filteredProjects.map((project) => (
@@ -254,7 +254,7 @@ const projects = [
       </section>
 
       {/* Testimonials */}
-      <section className="py-16 lg:py-24 bg-slate-50">
+      <section className="bg-slate-50 py-12 md:py-16">
         <div className="mx-auto max-w-6xl px-5">
           <div className="mb-12">
             <h2 className="mb-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl">

@@ -236,7 +236,7 @@ const Services = () => {
       <PageHero title={"Our Services"} subtitle={`Comprehensive water treatment solutions designed to meet your specific needs, from residential purifiers to large-scale industrial systems.`} />
 
       {/* Main Services */}
-      <section className="py-16 lg:py-24">
+      <section className="py-12 md:py-16">
         <div className="mx-auto max-w-6xl px-5">
           <div className="mb-12">
             <h2 className="mb-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
@@ -270,7 +270,7 @@ const Services = () => {
       </section>
 
       {/* Additional Services */}
-      <section className="py-16 lg:py-20 bg-slate-50">
+      <section className="bg-slate-50 py-12 md:py-16">
         <div className="mx-auto max-w-6xl px-5">
           <div className="mb-12">
             <h2 className="mb-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
@@ -296,7 +296,7 @@ const Services = () => {
       </section>
 
       {/* Process Section */}
-      <section className="py-16 lg:py-20">
+      <section className="py-12 md:py-16">
         <div className="mx-auto max-w-6xl px-5">
           <div className="mb-12">
             <h2 className="mb-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
@@ -343,7 +343,7 @@ const Services = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 text-white lg:py-24 bg-band">
+      <section className="text-white bg-band py-12 md:py-16">
         <div className="mx-auto max-w-6xl px-5">
           <h2 className="mb-4 text-3xl font-semibold tracking-tight md:text-4xl">
             Ready to Get Started?

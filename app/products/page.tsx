@@ -121,7 +121,7 @@ const Products = () => {
         </ul>
       </nav>
 
-      <section className="px-5 py-12 mx-auto max-w-6xl md:py-16">
+      <section className="px-5 mx-auto max-w-6xl py-12 md:py-16">
         <p className="max-w-2xl mb-10 text-lg text-slate-600">
           Explore our complete set of products, each engineered for efficiency, durability, and environmental compliance.
         </p>
@@ -149,7 +149,7 @@ const Products = () => {
         </div>
       </section>
 
-      <section className="px-5 pb-16 mx-auto max-w-6xl md:pb-20">
+      <section className="px-5 mx-auto max-w-6xl py-12 md:py-16">
         <div className="flex flex-col gap-8 p-8 rounded-[2rem] bg-lav md:p-12 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <h2 className="text-3xl font-bold tracking-[-0.03em] text-balance md:text-4xl">Need Help Choosing the Right Product?</h2>

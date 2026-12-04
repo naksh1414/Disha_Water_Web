@@ -22,7 +22,7 @@ export default function Industries() {
   return (
     <>
       <PageHero eyebrow="Industries" title="Solutions for every sector" subtitle="From homes to industrial plants, we design, supply and maintain water treatment systems matched to your needs." />
-      <section className="mx-auto max-w-6xl px-5 py-20">
+      <section className="mx-auto max-w-6xl px-5 py-12 md:py-16">
         <div className="grid gap-6 sm:grid-cols-2">
           {sectors.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.08}>

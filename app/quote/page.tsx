@@ -14,7 +14,7 @@ export default function Quote() {
   return (
     <>
       <PageHero eyebrow="Quote" title="Request a quote" subtitle="Tell us about your requirement and we will respond within 24 hours." />
-      <section className="grid gap-10 px-5 py-16 mx-auto max-w-6xl lg:grid-cols-3">
+      <section className="grid gap-10 px-5 mx-auto max-w-6xl lg:grid-cols-3 py-12 md:py-16">
         <div className="lg:col-span-2"><EnquiryForm title="Tell us what you need" /></div>
         <aside className="p-8 space-y-4 text-slate-700 bg-slate-50 rounded-2xl h-fit">
           <h2 className="text-xl font-semibold text-ink">Prefer to talk?</h2>

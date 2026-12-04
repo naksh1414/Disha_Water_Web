@@ -49,13 +49,13 @@ const tiles = [
 ];
 
 const headline = "Clean water for homes, industry and cities.";
-const wrap = "mx-auto max-w-6xl px-5 py-8 md:py-12";
+const wrap = "mx-auto max-w-6xl px-5 py-12 md:py-16";
 
 export default function Home() {
   return (
     <>
       <section className="drift relative bg-[linear-gradient(115deg,#f7f9fc_35%,#eaf1fd_70%,#d6e9f8_100%)]">
-        <div className="mx-auto grid min-h-[min(100dvh-4.5rem,40rem)] max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-12 px-5 py-8 md:py-12 lg:grid-cols-2 lg:gap-16">
+        <div className="mx-auto grid min-h-[min(100dvh-4.5rem,40rem)] max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-12 px-5 py-12 md:py-16 lg:grid-cols-2 lg:gap-16">
           <div>
             <p className="anim-rise mb-5 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-sm font-semibold">
               <span aria-hidden className="size-2 rounded-full bg-[#6cc24a]" />
