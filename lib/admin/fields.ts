@@ -1,0 +1,39 @@
+import type { FieldSpec } from "@/components/admin/ResourceForm";
+import { PROJECT_CATEGORIES } from "@/lib/content/schemas";
+
+const order: FieldSpec = { name: "order", label: "Position", type: "number", help: "Smaller numbers appear first." };
+const published: FieldSpec = { name: "published", label: "Visibility", type: "checkbox" };
+
+export const productFields: FieldSpec[] = [
+  { name: "category", label: "Product name", type: "text" },
+  { name: "description", label: "Description", type: "textarea" },
+  { name: "image", label: "Photo", type: "image" },
+  { name: "items", label: "Types and variants", type: "list", placeholder: "Variant", addLabel: "Add variant" },
+  order,
+  published,
+];
+export const productDefaults = { category: "", description: "", image: "", items: [], order: 0, published: true };
+
+export const projectFields: FieldSpec[] = [
+  { name: "title", label: "Project title", type: "text" },
+  { name: "category", label: "Sector", type: "select", options: PROJECT_CATEGORIES.map((c) => ({ value: c, label: c.charAt(0).toUpperCase() + c.slice(1) })) },
+  { name: "status", label: "Status", type: "select", options: [{ value: "Completed", label: "Completed" }, { value: "Ongoing", label: "Ongoing" }] },
+  { name: "description", label: "Description", type: "textarea" },
+  { name: "client", label: "Client", type: "text" },
+  { name: "location", label: "Location", type: "text" },
+  { name: "capacity", label: "Capacity", type: "text", help: "For example 2.5 MLD or 700 KLD." },
+  { name: "features", label: "Key features", type: "list", placeholder: "Feature", addLabel: "Add feature" },
+  { name: "image", label: "Photo", type: "image" },
+  order,
+  published,
+];
+export const projectDefaults = { title: "", category: "municipal", status: "Completed", description: "", client: "", location: "", capacity: "", features: [], image: "", order: 0, published: true };
+
+export const testimonialFields: FieldSpec[] = [
+  { name: "name", label: "Name", type: "text" },
+  { name: "role", label: "Role and company", type: "text" },
+  { name: "quote", label: "Quote", type: "textarea", max: 600, help: "Up to 600 characters. Only real quotes from real clients." },
+  order,
+  published,
+];
+export const testimonialDefaults = { name: "", role: "", quote: "", order: 0, published: true };

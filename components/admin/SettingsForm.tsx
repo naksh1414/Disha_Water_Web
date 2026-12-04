@@ -1,0 +1,64 @@
+"use client";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import ListEditor from "./ListEditor";
+import { inputCls, Panel } from "./ui";
+import Button from "@/components/Button";
+import type { SettingsInput } from "@/lib/content/schemas";
+
+type Stats = SettingsInput["homeStats"];
+
+function StatsEditor({ title, text, value, onChange }: { title: string; text: string; value: Stats; onChange: (v: Stats) => void }) {
+  return (
+    <Panel>
+      <h2 className="text-xl font-bold">{title}</h2>
+      <p className="mt-1 text-sm text-slate-500">{text}</p>
+      <div className="mt-5 grid gap-4 sm:grid-cols-2">
+        {value.map((s, i) => (
+          <div key={i} className="grid grid-cols-[7rem_1fr] gap-2">
+            <input aria-label={`Number ${i + 1}`} value={s.number} maxLength={20} onChange={(e) => onChange(value.map((x, j) => (j === i ? { ...x, number: e.target.value } : x)))} className={`${inputCls} font-bold`} />
+            <input aria-label={`Label ${i + 1}`} value={s.label} maxLength={150} onChange={(e) => onChange(value.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)))} className={inputCls} />
+          </div>
+        ))}
+      </div>
+    </Panel>
+  );
+}
+
+export default function SettingsForm({ initial }: { initial: SettingsInput }) {
+  const router = useRouter();
+  const [v, setV] = useState(initial);
+  const [error, setError] = useState("");
+  const [saved, setSaved] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const set = <K extends keyof SettingsInput>(k: K, val: SettingsInput[K]) => { setV((s) => ({ ...s, [k]: val })); setSaved(false); };
+
+  async function save(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setError("");
+    const res = await fetch("/api/admin/settings", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...v, phones: v.phones.filter(Boolean), hours: v.hours.filter(Boolean) }) });
+    if (res.ok) { setSaved(true); router.refresh(); }
+    else setError(((await res.json().catch(() => null)) as { error?: string } | null)?.error ?? "Something went wrong.");
+    setBusy(false);
+  }
+
+  return (
+    <form onSubmit={save} className="space-y-6">
+      <StatsEditor title="Home page numbers" text="The four figures under the hero on the home page." value={v.homeStats} onChange={(x) => set("homeStats", x)} />
+      <StatsEditor title="Previous Works numbers" text="The four figures at the top of the Previous Works page." value={v.worksStats} onChange={(x) => set("worksStats", x)} />
+      <Panel className="space-y-6">
+        <h2 className="text-xl font-bold">Contact details</h2>
+        <div><p className="mb-2 text-sm font-semibold">Phone numbers</p><ListEditor value={v.phones} onChange={(x) => set("phones", x)} placeholder="Phone" addLabel="Add number" /></div>
+        <div><label htmlFor="email" className="mb-2 block text-sm font-semibold">Email</label><input id="email" type="email" value={v.email} maxLength={150} onChange={(e) => set("email", e.target.value)} className={inputCls} /></div>
+        <div><label htmlFor="address" className="mb-2 block text-sm font-semibold">Address</label><input id="address" value={v.address} maxLength={150} onChange={(e) => set("address", e.target.value)} className={inputCls} /></div>
+        <div><p className="mb-2 text-sm font-semibold">Business hours</p><ListEditor value={v.hours} onChange={(x) => set("hours", x)} placeholder="Hours" addLabel="Add line" /></div>
+      </Panel>
+      {error && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
+      <div className="flex items-center gap-4">
+        <Button type="submit" size="lg" disabled={busy}>{busy ? "Saving..." : "Save changes"}</Button>
+        {saved && <p role="status" className="text-sm font-medium text-green-700">Saved. The website is updated.</p>}
+      </div>
+    </form>
+  );
+}
