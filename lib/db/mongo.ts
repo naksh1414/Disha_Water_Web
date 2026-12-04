@@ -23,7 +23,7 @@ async function connect(): Promise<Db> {
   if (!name) throw new Error("MONGODB_DB is not set");
   // maxPoolSize: each serverless instance keeps few connections, so many instances do not exhaust Atlas.
   if (g._dwtFailedAt && Date.now() - g._dwtFailedAt < COOLDOWN_MS && !g._dwtMongo) throw new Error("Database unavailable (recent connection failure)");
-  g._dwtMongo ??= MongoClient.connect(uri, { maxPoolSize: 10, serverSelectionTimeoutMS: 2500 }).catch((e) => {
+  g._dwtMongo ??= MongoClient.connect(uri, { maxPoolSize: 10, serverSelectionTimeoutMS: 6000 }).catch((e) => {
     g._dwtMongo = undefined;
     g._dwtFailedAt = Date.now();
     throw e;
