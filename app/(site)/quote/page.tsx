@@ -47,7 +47,7 @@ export default async function Quote() {
             </div>
           </Reveal>
           <Reveal delay={0.08}>
-            <div className="p-8 md:p-12"><EnquiryForm title="Request a Quote" bare /></div>
+            <div className="p-8 md:p-12"><EnquiryForm title="Request a Quote" bare source="quote" /></div>
           </Reveal>
         </div>
       </section>

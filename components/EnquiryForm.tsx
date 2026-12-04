@@ -14,7 +14,7 @@ const services = [
     "Other",
 ];
 
-export default function EnquiryForm({ title = "Send Us a Message", bare = false }: { title?: string; bare?: boolean }) {
+export default function EnquiryForm({ title = "Send Us a Message", bare = false, source = "contact" }: { title?: string; bare?: boolean; source?: "contact" | "quote" | "home" }) {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -45,7 +45,7 @@ export default function EnquiryForm({ title = "Send Us a Message", bare = false 
     setSubmitStatus("idle");
 
     try {
-      await sendEnquiry(formData);
+      await sendEnquiry({ ...formData, source });
       setSubmitStatus("success");
       setFormData({
         name: "",

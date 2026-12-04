@@ -204,7 +204,7 @@ export default async function Home() {
             </div>
           </Reveal>
           <Reveal delay={0.08}>
-            <div className="p-8 md:p-12"><EnquiryForm title="Schedule Consultation" bare /></div>
+            <div className="p-8 md:p-12"><EnquiryForm title="Schedule Consultation" bare source="home" /></div>
           </Reveal>
         </div>
       </section>
