@@ -4,8 +4,9 @@ import { CheckCircle, Phone, Mail } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import EnquiryForm from "@/components/EnquiryForm";
 import { Reveal } from "@/components/Reveal";
-import { SITE } from "@/lib/site";
+import { getSettings } from "@/lib/content/store";
 
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Request a Quote",
   description: "Request a quote or free site assessment for water or sewage treatment from Disha Water Treatments.",
@@ -13,7 +14,8 @@ export const metadata: Metadata = {
 
 const assurances = ["Free Site Assessment", "Lifetime Support Guarantee", "24/7 Emergency Service"];
 
-export default function Quote() {
+export default async function Quote() {
+  const settings = await getSettings();
   return (
     <>
       <PageHero title="Request a quote" subtitle="Tell us about your requirement and we will respond within 24 hours." />
@@ -31,15 +33,15 @@ export default function Quote() {
               </ul>
               <div className="mt-10 grid gap-3 lg:mt-auto">
                 <p className="font-semibold">Prefer to talk?</p>
-                {SITE.phone.map((p) => (
+                {settings.phones.map((p) => (
                   <a key={p} href={`tel:${p.replace(/\s/g, "")}`} className="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-sm transition-shadow hover:shadow-md">
                     <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#d9f2f5] text-aqua"><Phone className="size-5" /></span>
                     <span className="font-semibold">{p}</span>
                   </a>
                 ))}
-                <a href={`mailto:${SITE.email}`} className="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-sm transition-shadow hover:shadow-md">
+                <a href={`mailto:${settings.email}`} className="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-sm transition-shadow hover:shadow-md">
                   <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#e1eafa] text-band"><Mail className="size-5" /></span>
-                  <span className="min-w-0 break-words font-semibold">{SITE.email}</span>
+                  <span className="min-w-0 break-words font-semibold">{settings.email}</span>
                 </a>
               </div>
             </div>

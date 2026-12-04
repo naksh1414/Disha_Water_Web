@@ -2,90 +2,16 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
+import { getProducts } from "@/lib/content/store";
+import type { Product } from "@/lib/content/schemas";
 import Button from "@/components/Button";
 
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Products", description: "Our range of water and sewage treatment products: screens, lamella, carbon filters, membranes, softeners and more." };
-
-const productRange = [
-  {
-    category: "BAR SCREEN",
-    description:
-      "Screens designed to filter out large solids from raw wastewater at the initial treatment stage.",
-    image: "/images/Speco-Wastemaster-Screw-Screen.webp",
-    items: ["Step Screen", "Hole Screen", "Screw Screen"],
-  },
-  {
-    category: "CLARIFIERS",
-    description:
-      "Used for sedimentation of solids, separating them from water by gravity in water treatment processes.",
-    image: "/images/Lamella.webp",
-    items: [
-      "Clarifloculator",
-      "Lamella",
-      "Reactivator",
-      "High rate Solid Contact",
-      "Precipitators",
-      "Multidirectional Flow Clarifier",
-    ],
-  },
-  {
-    category: "FILTERS",
-    description:
-      "Various filters for removing fine particles, turbidity, and organic contaminants from water.",
-    image: "/images/different-carbon-filters.webp",
-    items: [
-      "Gravity",
-      "Pressure Sand",
-      "Upflow",
-      "Activated Carbon",
-      "Continuous cleaning filter",
-      "Monovalve",
-      "Auto Valveless Gravity Filter",
-    ],
-  },
-  {
-    category: "MEMBRANE SEPARATION SYSTEMS",
-    description:
-      "Advanced membrane technologies for fine filtration and purification of water.",
-    image: "/images/membrane.webp",
-    items: ["Micron", "Ultra filtration", "Reverse Osmosis"],
-  },
-  {
-    category: "DESALINATION SYSTEMS",
-    description:
-      "Systems designed to remove salt and other minerals from brackish and sea water.",
-    image: "/images/distillation.webp",
-    items: ["Brackish & Sea Water"],
-  },
-  {
-    category: "WATER SOFTENERS",
-    description:
-      "Treat hard water by removing calcium and magnesium using chemical and ion exchange methods.",
-    image: "/images/softner.webp",
-    items: ["Cold Lime", "Hot Lime/ Soda", "Base Exchanger"],
-  },
-  {
-    category: "DEIONISERS",
-    description:
-      "Used to remove ionic impurities from water through ion exchange for ultra-pure applications.",
-    image: "/images/deionizer.webp",
-    items: [
-      "Down Flow",
-      "Up Flow",
-      "Counter flow",
-      "Split flow",
-      "Two Bed",
-      "Three Bed",
-      "Four Bed",
-      "Mixed Bed",
-    ],
-  },
-];
 
 const tones = ["bg-[#e1eafa]", "bg-[#d9f2f5]", "bg-[#fff1bf]", "bg-lav"];
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
-type Product = (typeof productRange)[number];
 
 function Chips({ items }: { items: string[] }) {
   return (
@@ -100,13 +26,22 @@ function Chips({ items }: { items: string[] }) {
 function Photo({ product, tone, className }: { product: Product; tone: string; className: string }) {
   return (
     <div className={`relative ${tone} ${className}`}>
-      <Image src={product.image} alt={product.category} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-contain p-6 mix-blend-multiply" />
+      {product.image && <Image src={product.image} alt={product.category} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-contain p-6 mix-blend-multiply" />}
     </div>
   );
 }
 
-const Products = () => {
+const Products = async () => {
+  const productRange = await getProducts();
   const [featured, ...rest] = productRange;
+  if (!featured) {
+    return (
+      <div>
+        <PageHero title={"Our Product Range"} subtitle={`Our extensive product range covers all aspects of water and wastewater treatment systems engineered for high performance.`} />
+        <section className="mx-auto max-w-6xl px-5 py-12 md:py-16"><p className="rounded-3xl border border-slate-200 bg-white p-8 text-slate-600">Our product list is being updated. Please contact us for details.</p></section>
+      </div>
+    );
+  }
   return (
     <div>
       <PageHero title={"Our Product Range"} subtitle={`Our extensive product range covers all aspects of water and wastewater treatment systems engineered for high performance.`} />

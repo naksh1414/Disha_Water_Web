@@ -7,7 +7,9 @@ import Button from "@/components/Button";
 import EnquiryForm from "@/components/EnquiryForm";
 import { Reveal } from "@/components/Reveal";
 import { SITE } from "@/lib/site";
+import { getSettings } from "@/lib/content/store";
 
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: { absolute: `${SITE.name} - Water Treatment & Purification Experts` },
   description: SITE.description,
@@ -24,13 +26,6 @@ const services = [
   { icon: Factory, title: "Industrial Water Treatment", description: "Comprehensive water treatment plants for industrial and municipal applications with cutting-edge technology.", tone: "bg-[#e1eafa] hover:bg-[#d3e0f6]", mark: "text-band" },
   { icon: Waves, title: "Advanced Sewage Treatment", description: "State-of-the-art sewage treatment systems ensuring environmental compliance and sustainability.", tone: "bg-[#d9f2f5] hover:bg-[#c5eaef]", mark: "text-aqua" },
   { icon: Droplets, title: "Premium Water Purifiers", description: "High-performance home and office purification systems with genuine replacement components.", tone: "bg-[#fff1bf] hover:bg-[#ffe99a]", mark: "text-ink" },
-];
-
-const stats = [
-  { number: "500+", label: "Projects Delivered" },
-  { number: "15+", label: "Years Excellence" },
-  { number: "50+", label: "Expert Team" },
-  { number: "24/7", label: "Support Promise" },
 ];
 
 const pillars = [
@@ -51,7 +46,9 @@ const tiles = [
 const headline = "Clean water for homes, industry and cities.";
 const wrap = "mx-auto max-w-6xl px-5 py-12 md:py-16";
 
-export default function Home() {
+export default async function Home() {
+  const settings = await getSettings();
+  const stats = settings.homeStats;
   return (
     <>
       <section className="drift relative bg-[linear-gradient(115deg,#f7f9fc_35%,#eaf1fd_70%,#d6e9f8_100%)]">
@@ -197,10 +194,10 @@ export default function Home() {
                   <li key={a} className="flex items-center gap-2 font-medium"><CheckCircle className="size-5 text-brand-600" aria-hidden />{a}</li>
                 ))}
               </ul>
-              <a href={`tel:${SITE.phone[0].replace(/\s/g, "")}`} className="flex items-center gap-4 p-4 mt-10 transition-shadow bg-white shadow-sm group rounded-2xl hover:shadow-md lg:mt-auto">
+              <a href={`tel:${settings.phones[0].replace(/\s/g, "")}`} className="flex items-center gap-4 p-4 mt-10 transition-shadow bg-white shadow-sm group rounded-2xl hover:shadow-md lg:mt-auto">
                 <span aria-hidden className="flex items-center justify-center size-12 shrink-0 rounded-xl bg-[#d9f2f5] text-aqua"><Phone className="size-6" /></span>
                 <span>
-                  <span className="block font-semibold">{SITE.phone[0]}</span>
+                  <span className="block font-semibold">{settings.phones[0]}</span>
                   <span className="block text-sm text-slate-600">Prefer to talk? Call us.</span>
                 </span>
               </a>

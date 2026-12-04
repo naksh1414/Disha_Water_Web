@@ -2,11 +2,13 @@ import Link from "next/link";
 import { Droplets, Phone, Mail, MapPin } from "lucide-react";
 import { ALL_LINKS } from "@/lib/nav";
 import { SITE } from "@/lib/site";
+import { getSettings } from "@/lib/content/store";
 
 const services = ["Water Treatment Plants", "Sewage Treatment Plants", "Water Purifiers", "Filtration Systems", "Maintenance & Support"];
 const link = "w-fit text-slate-600 transition-colors hover:text-brand-600";
 
-export default function Footer() {
+export default async function Footer() {
+  const settings = await getSettings();
   return (
     <footer className="bg-white">
       <div aria-hidden className="drift h-1 bg-gradient-to-r from-brand-600 via-aqua to-sun" />
@@ -18,11 +20,11 @@ export default function Footer() {
           </Link>
           <p className="mt-6 max-w-[26ch] font-heading text-2xl font-bold leading-snug tracking-[-0.02em] text-balance">Clean water for homes, industry and cities.</p>
           <div className="mt-6 space-y-2.5 text-sm text-slate-600">
-            {SITE.phone.map((p) => (
+            {settings.phones.map((p) => (
               <a key={p} href={`tel:${p.replace(/\s/g, "")}`} className="flex items-center gap-3 hover:text-brand-600"><Phone className="size-4 text-brand-600" aria-hidden />{p}</a>
             ))}
-            <a href={`mailto:${SITE.email}`} className="flex items-center gap-3 hover:text-brand-600"><Mail className="size-4 text-brand-600" aria-hidden />{SITE.email}</a>
-            <p className="flex items-start gap-3"><MapPin className="size-4 mt-0.5 text-brand-600 shrink-0" aria-hidden />{SITE.address}</p>
+            <a href={`mailto:${settings.email}`} className="flex items-center gap-3 hover:text-brand-600"><Mail className="size-4 text-brand-600" aria-hidden />{settings.email}</a>
+            <p className="flex items-start gap-3"><MapPin className="size-4 mt-0.5 text-brand-600 shrink-0" aria-hidden />{settings.address}</p>
           </div>
         </div>
         <nav aria-label="Footer" className="grid content-start gap-3">

@@ -3,8 +3,9 @@ import type { Metadata } from "next";
 import { Plus, Phone } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import Button from "@/components/Button";
-import { SITE } from "@/lib/site";
+import { getSettings } from "@/lib/content/store";
 
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "FAQ",
   description: "Frequently asked questions about Disha Water Treatments' services, support and contact.",
@@ -25,7 +26,8 @@ const jsonLd = {
   mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
 
-export default function FAQ() {
+export default async function FAQ() {
+  const settings = await getSettings();
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -37,9 +39,9 @@ export default function FAQ() {
             <div className="rounded-3xl bg-lav p-7">
               <h2 className="text-2xl font-bold tracking-[-0.02em]">Still have a question?</h2>
               <p className="mt-2 text-ink/75">Our team replies within 24 hours.</p>
-              <a href={`tel:${SITE.phone[0].replace(/\s/g, "")}`} className="mt-6 flex items-center gap-3 rounded-2xl bg-white p-4 font-semibold shadow-sm hover:shadow-md">
+              <a href={`tel:${settings.phones[0].replace(/\s/g, "")}`} className="mt-6 flex items-center gap-3 rounded-2xl bg-white p-4 font-semibold shadow-sm hover:shadow-md">
                 <span aria-hidden className="grid size-11 place-items-center rounded-xl bg-[#d9f2f5] text-aqua"><Phone className="size-5" /></span>
-                {SITE.phone[0]}
+                {settings.phones[0]}
               </a>
               <Button href="/contact" variant="outline" className="mt-3 w-full">Contact us</Button>
             </div>

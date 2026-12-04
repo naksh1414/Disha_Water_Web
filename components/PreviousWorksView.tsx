@@ -1,328 +1,97 @@
 "use client";
-import { Calendar, MapPin, Users, Droplets } from 'lucide-react';
-import Card from "@/components/Card";
+import Image from "next/image";
+import { useMemo, useState } from "react";
+import { MapPin, Users, Droplets } from "lucide-react";
 import PageHero from "@/components/PageHero";
-import { useState } from 'react';
-export default function PreviousWorksView() {
-  return <Body />;
-}
+import CtaPanel from "@/components/CtaPanel";
+import type { Project, SettingsInput, Testimonial } from "@/lib/content/schemas";
 
-const Body = () => {
-  const [activeFilter, setActiveFilter] = useState('all');
+const label = (c: string) => c.charAt(0).toUpperCase() + c.slice(1);
 
-const projects = [
-  {
-    id: 1,
-    title: 'STP - Irrigation & Public Health',
-    category: 'municipal',
-    image: '/images/stock/19281034.webp',
-    description: 'Sewage Treatment Plant for public health and sanitation improvement.',
-    client: 'Irrigation & Public Health',
-    location: 'Dharamshala',
-    date: 'Ongoing',
-    capacity: '2.5 MLD',
-    features: ['Sewage treatment', 'Public sector', 'Municipal utility']
-  },
-  {
-    id: 2,
-    title: 'STP - Irrigation & Public Health',
-    category: 'municipal',
-    image: '/images/stock/19517566.webp',
-    description: 'Medium capacity STP project in Himachal Pradesh.',
-    client: 'Irrigation & Public Health',
-    location: 'Hamirpur (HP)',
-    date: 'Ongoing',
-    capacity: '600 KLD',
-    features: ['Municipal STP', 'Medium scale', 'Public health']
-  },
-  {
-    id: 3,
-    title: 'STP - Cantonment Board',
-    category: 'municipal',
-    image: '/images/stock/19281034.webp',
-    description: 'Sewage treatment plant for defense residential area.',
-    client: 'Cantonment Board',
-    location: 'Meerut',
-    date: 'Ongoing',
-    capacity: '700 KLD',
-    features: ['Defense housing', 'Sewage purification', 'Effluent processing']
-  },
-  {
-    id: 4,
-    title: 'ETP - Nagar Nigam',
-    category: 'municipal',
-    image: '/images/stock/19517566.webp',
-    description: 'Effluent treatment plant handling large capacity waste.',
-    client: 'Nagar Nigam',
-    location: 'Aligarh',
-    date: 'Completed',
-    capacity: '800 KLD',
-    features: ['Effluent treatment', 'Urban waste', 'High capacity']
-  },
-  {
-    id: 5,
-    title: 'WTP - DAV Public School',
-    category: 'educational',
-    image: '/images/stock/416528.webp',
-    description: 'Water treatment system installed for school campuses.',
-    client: 'DAV Public School',
-    location: 'Noida',
-    date: 'Completed',
-    capacity: 'N/A',
-    features: ['Safe drinking water', 'Educational institute', 'Water purification']
-  },
-  {
-    id: 6,
-    title: 'WTP - Sahara India Financial Corporation',
-    category: 'corporate',
-    image: '/images/membrane.webp',
-    description: 'Water treatment project for large financial corporation.',
-    client: 'Sahara India Financial Corporation',
-    location: 'Noida',
-    date: 'Completed',
-    capacity: 'N/A',
-    features: ['Corporate utility', 'Clean water supply', 'Office water needs']
-  },
-  {
-    id: 7,
-    title: 'WTP - Shanti Gopal Hospital',
-    category: 'commercial',
-    image: '/images/stock/35627363.webp',
-    description: 'Purification system for medical-grade water usage.',
-    client: 'Shanti Gopal Hospital',
-    location: 'Indirapuram, Ghaziabad',
-    date: 'Completed',
-    capacity: 'N/A',
-    features: ['Medical standards', 'Ultra-pure water', 'Hospital compliance']
-  },
-  {
-    id: 8,
-    title: 'WTP - Ashok Memorial Public School',
-    category: 'educational',
-    image: '/images/stock/416528.webp',
-    description: 'Water treatment plant installed for academic safety.',
-    client: 'Ashok Memorial Public School',
-    location: 'Faridabad',
-    date: 'Completed',
-    capacity: 'N/A',
-    features: ['School safety', 'Clean water', 'Drinking water solution']
-  },
-  {
-    id: 9,
-    title: 'Water Distribution - UP Irrigation Department',
-    category: 'municipal',
-    image: '/images/stock/19517566.webp',
-    description: '5km pumping and water distribution network for irrigation.',
-    client: 'UP Irrigation Department',
-    location: 'Mahoba',
-    date: 'Completed',
-    capacity: 'N/A',
-    features: ['Water network', 'Agriculture support', 'State infrastructure']
-  }
-];
-
-
-  const categories = [
-    { id: 'all', name: 'All Projects' },
-    { id: 'municipal', name: 'Municipal' },
-    { id: 'industrial', name: 'Industrial' },
-    { id: 'commercial', name: 'Commercial' },
-    { id: 'residential', name: 'Residential' }
-  ];
-
-  const filteredProjects = activeFilter === 'all' 
-    ? projects 
-    : projects.filter(project => project.category === activeFilter);
-
-  const stats = [
-    { number: '500+', label: 'Projects Completed' },
-    { number: '50M+', label: 'Gallons Processed Daily' },
-    { number: '15+', label: 'Years Experience' },
-    { number: '100%', label: 'Client Satisfaction' }
-  ];
+export default function PreviousWorksView({ projects, stats, testimonials }: { projects: Project[]; stats: SettingsInput["worksStats"]; testimonials: Testimonial[] }) {
+  const [active, setActive] = useState("all");
+  const categories = useMemo(() => ["all", ...Array.from(new Set(projects.map((p) => p.category)))], [projects]);
+  const shown = active === "all" ? projects : projects.filter((p) => p.category === active);
 
   return (
-    <div>
-      {/* Hero Section */}
-      <PageHero title={"Previous Works"} subtitle={`Explore our portfolio of successful water treatment projects across municipal, industrial, commercial, and residential sectors.`} />
+    <>
+      <PageHero title="Previous Works" subtitle="Explore our portfolio of successful water treatment projects across municipal, industrial, commercial, and residential sectors." />
 
-      {/* Stats Section */}
-      <section className="bg-slate-50 py-12 md:py-16">
-        <div className="mx-auto max-w-6xl px-5">
-          <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
-            {stats.map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="mb-2 text-3xl font-semibold tracking-tight text-brand-600 md:text-4xl">{stat.number}</div>
-                <div className="text-slate-600">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
+      <section aria-label="Track record" className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+        <dl className="grid grid-cols-2 gap-y-5 border-y border-slate-200 py-6 sm:grid-cols-4 sm:divide-x sm:divide-slate-200">
+          {stats.map((s) => (
+            <div key={s.label} className="px-4 text-center">
+              <dd className="text-2xl font-bold tracking-[-0.02em] tabular-nums sm:text-3xl">{s.number}</dd>
+              <dt className="mt-1 text-sm text-slate-600">{s.label}</dt>
+            </div>
+          ))}
+        </dl>
       </section>
 
-      {/* Filter Tabs */}
-      <section className="bg-white border-b border-slate-200 py-6">
-        <div className="mx-auto max-w-6xl px-5">
-          <div className="flex flex-wrap justify-center gap-4">
-            {categories.map((category) => (
-              <button
-                key={category.id}
-                onClick={() => setActiveFilter(category.id)}
-                className={`px-6 py-3 rounded-lg font-medium transition-all duration-200 ${
-                  activeFilter === category.id
-                    ? 'bg-brand-600 text-white shadow-lg'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                }`}
-              >
-                {category.name}
+      <section aria-label="Projects" className="mx-auto max-w-6xl px-5 pb-12 md:pb-16">
+        <ul className="flex flex-wrap gap-2" aria-label="Filter projects">
+          {categories.map((c) => (
+            <li key={c}>
+              <button type="button" onClick={() => setActive(c)} aria-pressed={active === c}
+                className={`rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${active === c ? "border-brand-600 bg-brand-600 text-white" : "border-slate-200 bg-white hover:border-brand-600 hover:text-brand-600"}`}>
+                {c === "all" ? "All Projects" : label(c)}
               </button>
+            </li>
+          ))}
+        </ul>
+
+        {shown.length === 0 ? (
+          <p className="mt-10 rounded-3xl border border-slate-200 bg-white p-8 text-slate-600">No projects to show yet.</p>
+        ) : (
+          <ul className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+            {shown.map((p) => (
+              <li key={p.id}>
+                <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white">
+                  <div className="relative aspect-[16/10] bg-brand-50">
+                    {p.image && <Image src={p.image} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover" />}
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <div className="flex items-center justify-between gap-3 text-xs font-semibold">
+                      <span className="rounded-full bg-brand-50 px-3 py-1 text-brand-700">{label(p.category)}</span>
+                      <span className="text-slate-500">{p.status}</span>
+                    </div>
+                    <h3 className="mt-4 text-xl font-bold tracking-[-0.01em]">{p.title}</h3>
+                    <p className="mt-2 text-slate-600">{p.description}</p>
+                    <ul className="mt-4 space-y-1.5 text-sm text-slate-600">
+                      {p.client && <li className="flex items-center gap-2"><Users className="size-4 shrink-0" aria-hidden />{p.client}</li>}
+                      {p.location && <li className="flex items-center gap-2"><MapPin className="size-4 shrink-0" aria-hidden />{p.location}</li>}
+                      {p.capacity && <li className="flex items-center gap-2"><Droplets className="size-4 shrink-0" aria-hidden />{p.capacity}</li>}
+                    </ul>
+                    {p.features.length > 0 && (
+                      <ul className="mt-5 flex flex-wrap gap-1.5">
+                        {p.features.map((f) => <li key={f} className="rounded bg-slate-100 px-2 py-1 text-xs text-slate-700">{f}</li>)}
+                      </ul>
+                    )}
+                  </div>
+                </article>
+              </li>
             ))}
-          </div>
-        </div>
+          </ul>
+        )}
       </section>
 
-      {/* Projects Grid */}
-      <section className="py-12 md:py-16">
-        <div className="mx-auto max-w-6xl px-5">
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {filteredProjects.map((project) => (
-              <Card key={project.id} hover className="overflow-hidden">
-                <div className="aspect-w-16 aspect-h-10">
-                  <img loading="lazy" 
-                    src={project.image} 
-                    alt={project.title}
-                    className="object-cover w-full h-48"
-                  />
-                </div>
-                <div className="p-6">
-                  <div className="flex items-center justify-between mb-3">
-                    <span className={`px-3 py-1 rounded-full text-xs font-medium ${
-                      project.category === 'municipal' ? 'bg-brand-100 text-brand-800' :
-                      project.category === 'industrial' ? 'bg-green-100 text-green-800' :
-                      project.category === 'commercial' ? 'bg-slate-100 text-slate-800' :
-                      'bg-slate-100 text-slate-800'
-                    }`}>
-                      {project.category.charAt(0).toUpperCase() + project.category.slice(1)}
-                    </span>
-                    <div className="flex items-center text-sm text-slate-500">
-                      <Calendar className="w-4 h-4 mr-1" />
-                      {project.date}
-                    </div>
-                  </div>
-                  
-                  <h3 className="mb-2 text-xl font-semibold text-ink">{project.title}</h3>
-                  <p className="mb-4 text-sm leading-relaxed text-slate-600">{project.description}</p>
-                  
-                  <div className="mb-4 space-y-2">
-                    <div className="flex items-center text-sm text-slate-500">
-                      <Users className="flex-shrink-0 w-4 h-4 mr-2" />
-                      <span>{project.client}</span>
-                    </div>
-                    <div className="flex items-center text-sm text-slate-500">
-                      <MapPin className="flex-shrink-0 w-4 h-4 mr-2" />
-                      <span>{project.location}</span>
-                    </div>
-                    <div className="flex items-center text-sm text-slate-500">
-                      <Droplets className="flex-shrink-0 w-4 h-4 mr-2" />
-                      <span>{project.capacity}</span>
-                    </div>
-                  </div>
-                  
-                  <div>
-                    <h4 className="mb-2 text-sm font-medium text-ink">Key Features:</h4>
-                    <div className="flex flex-wrap gap-1">
-                      {project.features.slice(0, 3).map((feature, index) => (
-                        <span 
-                          key={index}
-                          className="px-2 py-1 text-xs text-brand-700 rounded bg-brand-50"
-                        >
-                          {feature}
-                        </span>
-                      ))}
-                      {project.features.length > 3 && (
-                        <span className="px-2 py-1 text-xs text-slate-600 bg-slate-100 rounded">
-                          +{project.features.length - 3} more
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </Card>
+      {testimonials.length > 0 && (
+        <section aria-labelledby="say-h" className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+          <h2 id="say-h" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">What Our Clients Say</h2>
+          <p className="mt-3 max-w-[52ch] text-lg text-ink/75">Don&apos;t just take our word for it - hear from satisfied clients who have experienced the quality of our water treatment solutions.</p>
+          <ul className="mt-10 grid gap-4 md:grid-cols-3 md:gap-5">
+            {testimonials.map((t) => (
+              <li key={t.id} className="flex flex-col rounded-3xl border border-slate-200 bg-white p-6">
+                <p className="flex-1 leading-relaxed text-slate-700">&ldquo;{t.quote}&rdquo;</p>
+                <p className="mt-5 border-t border-slate-200 pt-4 font-semibold">{t.name}</p>
+                {t.role && <p className="text-sm text-slate-500">{t.role}</p>}
+              </li>
             ))}
-          </div>
-        </div>
-      </section>
+          </ul>
+        </section>
+      )}
 
-      {/* Testimonials */}
-      <section className="bg-slate-50 py-12 md:py-16">
-        <div className="mx-auto max-w-6xl px-5">
-          <div className="mb-12">
-            <h2 className="mb-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
-              What Our Clients Say
-            </h2>
-            <p className="max-w-2xl text-lg text-slate-600">
-              Don't just take our word for it - hear from satisfied clients who have 
-              experienced the quality of our water treatment solutions.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-            <Card className="p-6">
-              <div className="mb-4">
-                <div className="flex mb-2 text-slate-400">
-                  {[...Array(5)].map((_, i) => (
-                    <span key={i}>★</span>
-                  ))}
-                </div>
-                <p className="italic text-slate-600">
-                  "AquaPure Solutions delivered exactly what they promised. The water treatment 
-                  plant has been operating flawlessly for over a year now."
-                </p>
-              </div>
-              <div className="pt-4 border-t">
-                <div className="font-medium text-ink">John Martinez</div>
-                <div className="text-sm text-slate-500">City Manager, Springfield</div>
-              </div>
-            </Card>
-            
-            <Card className="p-6">
-              <div className="mb-4">
-                <div className="flex mb-2 text-slate-400">
-                  {[...Array(5)].map((_, i) => (
-                    <span key={i}>★</span>
-                  ))}
-                </div>
-                <p className="italic text-slate-600">
-                  "Professional service from start to finish. Their team was knowledgeable 
-                  and the installation was completed on time and within budget."
-                </p>
-              </div>
-              <div className="pt-4 border-t">
-                <div className="font-medium text-ink">Sarah Chen</div>
-                <div className="text-sm text-slate-500">Operations Manager, TechCorp</div>
-              </div>
-            </Card>
-            
-            <Card className="p-6">
-              <div className="mb-4">
-                <div className="flex mb-2 text-slate-400">
-                  {[...Array(5)].map((_, i) => (
-                    <span key={i}>★</span>
-                  ))}
-                </div>
-                <p className="italic text-slate-600">
-                  "The water quality improvement has been remarkable. Our residents are 
-                  extremely satisfied with the new purification system."
-                </p>
-              </div>
-              <div className="pt-4 border-t">
-                <div className="font-medium text-ink">Michael Johnson</div>
-                <div className="text-sm text-slate-500">Property Manager, Green Valley</div>
-              </div>
-            </Card>
-          </div>
-        </div>
-      </section>
-    </div>
+      <CtaPanel />
+    </>
   );
-};
-
+}

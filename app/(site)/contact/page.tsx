@@ -3,14 +3,17 @@ import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import EnquiryForm from "@/components/EnquiryForm";
 import PageHero from "@/components/PageHero";
 
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Contact Us", description: "Contact Disha Water Treatments, Sector 80 Noida, for water treatment enquiries." };
 
 import { Reveal } from "@/components/Reveal";
-const contactInfo = [
-  { icon: Phone, title: "Phone", details: ["+91 9899170571", "+91 9873355052"], description: "24/7 Emergency Support Available", tone: "bg-[#e1eafa] text-band" },
-  { icon: Mail, title: "Email", details: ["rahulgarg365@yahoo.co.in"], description: "We respond within 24 hours", tone: "bg-[#d9f2f5] text-aqua" },
-  { icon: MapPin, title: "Office", details: ["A – 4/5, Sector – 80, Phase – II", "Noida – 201305 (U.P.) (INDIA)"], description: "Monday - Friday: 8AM - 6PM", tone: "bg-[#fff1bf] text-ink" },
-  { icon: Clock, title: "Business Hours", details: ["Mon - Fri: 9:00 AM - 6:00 PM", "Sat: 9:00 AM - 5:00 PM"], description: "Emergency service available 24/7", tone: "bg-[#fbe3ee] text-[#d61f8a]" },
+import type { SettingsInput } from "@/lib/content/schemas";
+import { getSettings } from "@/lib/content/store";
+const contactInfoFor = (st: SettingsInput) => [
+  { icon: Phone, title: "Phone", details: st.phones, description: "24/7 Emergency Support Available", tone: "bg-[#e1eafa] text-band" },
+  { icon: Mail, title: "Email", details: [st.email], description: "We respond within 24 hours", tone: "bg-[#d9f2f5] text-aqua" },
+  { icon: MapPin, title: "Office", details: [st.address], description: "Monday - Friday: 8AM - 6PM", tone: "bg-[#fff1bf] text-ink" },
+  { icon: Clock, title: "Business Hours", details: st.hours, description: "Emergency service available 24/7", tone: "bg-[#fbe3ee] text-[#d61f8a]" },
 ];
 
 const faqs = [
@@ -20,7 +23,8 @@ const faqs = [
   { question: "Do you offer financing options?", answer: "Yes, we provide flexible financing options for both residential and commercial customers. Contact us to discuss payment plans that fit your budget." },
 ];
 
-export default function Contact() {
+export default async function Contact() {
+  const contactInfo = contactInfoFor(await getSettings());
   return (
     <>
       <PageHero title="Contact Us" subtitle="Ready to discuss your water treatment needs? Get in touch with our expert team for a free consultation and personalized solution." />
