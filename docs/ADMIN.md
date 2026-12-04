@@ -33,3 +33,13 @@ Sign in at `/admin`. One admin only. Manage: Products, Previous works, Testimoni
 - Audit log: append-only hash chain; the Audit page shows "Log intact" or the first broken entry.
 - Uploads: JPEG, PNG, WebP only, 5 MB, type checked from the file bytes. Vercel limits request bodies to 4.5 MB. Self-hosting with `UPLOAD_DIR` and no Blob token needs a reverse proxy that serves `/uploads` from that folder.
 - A password change ends every other signed-in session. Login is limited per IP+email and per email alone.
+
+## Admin address (admin.dishawater.com)
+
+The admin is served from its own host with clean URLs: `https://admin.dishawater.com/login`. `/admin/...` on `www.dishawater.com` redirects there; the public site is not reachable on the admin host. Localhost and `*.vercel.app` previews still use `/admin/login`.
+
+1. Vercel: Project, Settings, Domains, add `admin.dishawater.com` (same project as the website).
+2. DNS: add the record Vercel shows (usually a CNAME `admin` pointing to `cname.vercel-dns.com`).
+3. Optional env `ADMIN_HOST` to use a different host name. Redeploy.
+
+Local test: open `http://admin.localhost:3000/` (browsers resolve `*.localhost`).
