@@ -28,13 +28,13 @@ export async function createSessionToken(adminId: string): Promise<string> {
     .sign(secretKey());
 }
 
-export async function readSessionToken(token: string | undefined): Promise<{ adminId: string } | null> {
+export async function readSessionToken(token: string | undefined): Promise<{ adminId: string; issuedAt: number } | null> {
   if (!token) return null;
   // Outside the try: a missing secret must fail loudly, not look like a signed-out user.
   const key = secretKey();
   try {
     const { payload } = await jwtVerify(token, key, { algorithms: ["HS256"] });
-    return typeof payload.sub === "string" && payload.sub ? { adminId: payload.sub } : null;
+    return typeof payload.sub === "string" && payload.sub ? { adminId: payload.sub, issuedAt: payload.iat ?? 0 } : null;
   } catch {
     return null;
   }

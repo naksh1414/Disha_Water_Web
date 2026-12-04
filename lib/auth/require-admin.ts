@@ -10,7 +10,9 @@ export async function resolve(token: string | undefined): Promise<AdminSession |
   const session = await readSessionToken(token);
   if (!session) return null;
   const admin = await findAdminById(session.adminId);
-  return admin ? { adminId: admin.id, email: admin.email } : null;
+  // A password change ends every session issued before it (a stolen cookie stops working).
+  if (!admin || session.issuedAt < admin.passwordChangedAt) return null;
+  return { adminId: admin.id, email: admin.email };
 }
 
 export const cookieFrom = (request: Request, name = SESSION_COOKIE): string | undefined =>

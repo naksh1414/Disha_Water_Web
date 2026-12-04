@@ -7,7 +7,9 @@ afterEach(() => { delete process.env.SESSION_SECRET; });
 
 describe("session token", () => {
   it("round trips the admin id", async () => {
-    expect(await readSessionToken(await createSessionToken("abc123"))).toEqual({ adminId: "abc123" });
+    const got = await readSessionToken(await createSessionToken("abc123"));
+    expect(got?.adminId).toBe("abc123");
+    expect(got?.issuedAt).toBeGreaterThan(1_700_000_000);
   });
   it("rejects missing, garbage and tampered tokens", async () => {
     expect(await readSessionToken(undefined)).toBeNull();

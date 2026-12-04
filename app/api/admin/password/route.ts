@@ -1,4 +1,6 @@
+import { NextResponse } from "next/server";
 import { z } from "zod";
+import { createSessionToken, SESSION_COOKIE, sessionCookieOptions } from "@/lib/auth/session";
 import { findAdminById, setPasswordHash } from "@/lib/auth/admin-repo";
 import { hashPassword, passwordPolicy, verifyPassword } from "@/lib/auth/password";
 import { requireAdmin } from "@/lib/auth/require-admin";
@@ -22,5 +24,8 @@ export async function POST(request: Request): Promise<Response> {
   if (!admin || !(await verifyPassword(parsed.data.current, admin.passwordHash))) return Response.json({ error: "Current password is wrong." }, { status: 400 });
   await setPasswordHash(admin.id, await hashPassword(parsed.data.next));
   await audit(request, { adminId: admin.id, email: admin.email }, "password_changed");
-  return Response.json({ ok: true });
+  // This browser stays signed in with a fresh session; older ones are now invalid.
+  const res = NextResponse.json({ ok: true });
+  res.cookies.set(SESSION_COOKIE, await createSessionToken(admin.id), sessionCookieOptions);
+  return res;
 }

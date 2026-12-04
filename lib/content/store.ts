@@ -1,5 +1,5 @@
 import { ObjectId } from "mongodb";
-import { getDb, hasDb } from "@/lib/db/mongo";
+import { getDb, hasDb, noteDbFailure } from "@/lib/db/mongo";
 import { defaultProducts, defaultProjects, defaultSettings } from "./defaults";
 import { productSchema, projectSchema, settingsSchema, testimonialSchema, type Product, type Project, type SettingsInput, type Testimonial, type WithId } from "./schemas";
 import type { ZodType } from "zod";
@@ -31,6 +31,7 @@ async function readPublished<T>(kind: Kind): Promise<WithId<T>[]> {
     if (docs.length === 0 && !(await db.collection("meta").findOne({ _id: `seeded:${kind}` as never }))) return fallback();
     return docs.map((d) => withId<T>(d as never));
   } catch (e) {
+    noteDbFailure();
     console.error(`content: ${kind} read failed, using built-in content:`, e instanceof Error ? e.message : "unknown error");
     return fallback();
   }
@@ -47,13 +48,26 @@ export async function getSettings(): Promise<SettingsInput> {
     const parsed = settingsSchema.safeParse(doc ?? {});
     return doc && parsed.success ? parsed.data : defaultSettings;
   } catch (e) {
+    noteDbFailure();
     console.error("content: settings read failed, using built-in values:", e instanceof Error ? e.message : "unknown error");
     return defaultSettings;
   }
 }
 
+// A collection the admin has not touched yet shows the built-in rows on the site. Copy them into the database
+// the first time the admin looks at or changes it, so what the admin sees is what the site shows.
+async function ensureSeeded(kind: Kind): Promise<void> {
+  const db = await getDb();
+  const marker = { _id: `seeded:${kind}` as never };
+  if (await db.collection("meta").findOne(marker)) return;
+  const rows = KINDS[kind].defaults;
+  if ((await db.collection(kind).countDocuments()) === 0 && rows.length) await db.collection(kind).insertMany(rows.map((r) => ({ ...r, createdAt: new Date() })));
+  await db.collection("meta").updateOne(marker, { $set: { at: new Date() } }, { upsert: true });
+}
+
 // ---- admin side: includes unpublished rows, throws on DB errors ----
 export async function listAll<T>(kind: Kind): Promise<WithId<T>[]> {
+  await ensureSeeded(kind);
   const docs = await (await getDb()).collection(kind).find({}).sort({ order: 1, _id: 1 }).toArray();
   return docs.map((d) => withId<T>(d as never));
 }
@@ -66,6 +80,7 @@ export async function getOne<T>(kind: Kind, id: string): Promise<WithId<T> | nul
 }
 
 export async function createOne(kind: Kind, data: Record<string, unknown>): Promise<string> {
+  await ensureSeeded(kind);
   const db = await getDb();
   const { insertedId } = await db.collection(kind).insertOne({ ...data, createdAt: new Date() });
   // The admin now owns this collection: stop falling back to the built-in rows.

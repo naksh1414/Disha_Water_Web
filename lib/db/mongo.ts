@@ -1,10 +1,20 @@
 import { MongoClient, type Db } from "mongodb";
 
 // On globalThis so Next dev hot reload reuses one client instead of leaking connections.
-const g = globalThis as typeof globalThis & { _dwtMongo?: Promise<MongoClient>; _dwtIndexes?: Promise<void> };
+const g = globalThis as typeof globalThis & { _dwtMongo?: Promise<MongoClient>; _dwtIndexes?: Promise<void>; _dwtFailedAt?: number };
+
+// After a failed connect, fail fast for a while so an outage costs one slow request, not one per call.
+const COOLDOWN_MS = 30_000;
 
 // Public pages call this first so a site without a database skips straight to built-in content.
 export const hasDb = (): boolean => !!process.env.MONGODB_URI && !!process.env.MONGODB_DB;
+
+// Call when an operation on an already-connected client fails (server went away): drop the client and start the cooldown.
+export function noteDbFailure(): void {
+  g._dwtMongo = undefined;
+  g._dwtIndexes = undefined;
+  g._dwtFailedAt = Date.now();
+}
 
 async function connect(): Promise<Db> {
   const uri = process.env.MONGODB_URI;
@@ -12,8 +22,10 @@ async function connect(): Promise<Db> {
   const name = process.env.MONGODB_DB;
   if (!name) throw new Error("MONGODB_DB is not set");
   // maxPoolSize: each serverless instance keeps few connections, so many instances do not exhaust Atlas.
-  g._dwtMongo ??= MongoClient.connect(uri, { maxPoolSize: 10, serverSelectionTimeoutMS: 4000 }).catch((e) => {
+  if (g._dwtFailedAt && Date.now() - g._dwtFailedAt < COOLDOWN_MS && !g._dwtMongo) throw new Error("Database unavailable (recent connection failure)");
+  g._dwtMongo ??= MongoClient.connect(uri, { maxPoolSize: 10, serverSelectionTimeoutMS: 2500 }).catch((e) => {
     g._dwtMongo = undefined;
+    g._dwtFailedAt = Date.now();
     throw e;
   });
   return (await g._dwtMongo).db(name);

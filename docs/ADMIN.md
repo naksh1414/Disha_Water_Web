@@ -31,4 +31,5 @@ Sign in at `/admin`. One admin only. Manage: Products, Previous works, Testimoni
 - Session cookie `dwt_admin` (httpOnly, sameSite lax, 7 days). Every `/api/admin/*` route re-checks the session in the database; writes also refuse cross-origin requests.
 - Login: 5 attempts per 15 minutes per IP and email. Passwords hashed with bcrypt (cost 12), 10 to 72 characters.
 - Audit log: append-only hash chain; the Audit page shows "Log intact" or the first broken entry.
-- Uploads: JPEG, PNG, WebP only, 5 MB, type checked from the file bytes. Vercel limits request bodies to 4.5 MB.
+- Uploads: JPEG, PNG, WebP only, 5 MB, type checked from the file bytes. Vercel limits request bodies to 4.5 MB. Self-hosting with `UPLOAD_DIR` and no Blob token needs a reverse proxy that serves `/uploads` from that folder.
+- A password change ends every other signed-in session. Login is limited per IP+email and per email alone.

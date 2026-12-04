@@ -24,8 +24,9 @@ export async function POST(request: Request): Promise<Response> {
 
   // Every attempt counts and the check runs before the password is compared. Fails closed: no limiter, no login.
   try {
-    const { allowed } = await hit(`login:${clientIp(request.headers)}:${email}`, 5, FIFTEEN_MINUTES);
-    if (!allowed) return Response.json({ error: "Too many attempts. Try again in 15 minutes." }, { status: 429 });
+    // Per IP+email, and per email alone: forwarded-for headers are client-controlled when self-hosted without a proxy.
+    const [byIp, byEmail] = await Promise.all([hit(`login:${clientIp(request.headers)}:${email}`, 5, FIFTEEN_MINUTES), hit(`login-email:${email}`, 20, FIFTEEN_MINUTES)]);
+    if (!byIp.allowed || !byEmail.allowed) return Response.json({ error: "Too many attempts. Try again in 15 minutes." }, { status: 429 });
   } catch {
     console.error("admin login: rate limit check failed");
     return Response.json({ error: "Sign in is unavailable. Try again shortly." }, { status: 503 });
