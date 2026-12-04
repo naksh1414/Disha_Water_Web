@@ -1,18 +1,22 @@
-const services = { name: "Services", href: "/services" };
-const products = { name: "Products", href: "/products" };
-const industries = { name: "Industries", href: "/industries" };
-const process = { name: "Process", href: "/process" };
-const works = { name: "Previous Works", href: "/previous-works" };
-const about = { name: "About", href: "/about" };
-const mission = { name: "Mission & Vision", href: "/mission-vision" };
-const faq = { name: "FAQ", href: "/faq" };
+import { Waves, Package, Factory, ListChecks, Building2, Target, HelpCircle, type LucideIcon } from "lucide-react";
 
-// desktop header: a group has `items`, a plain link has `href`
-export const NAV_GROUPS: { name: string; href?: string; items?: { name: string; href: string }[] }[] = [
+const services = { name: "Services", href: "/services", icon: Waves, desc: "Design, supply, installation and maintenance" };
+const products = { name: "Products", href: "/products", icon: Package, desc: "Screens, clarifiers, filters, membranes, softeners" };
+const industries = { name: "Industries", href: "/industries", icon: Factory, desc: "Residential, commercial, industrial, municipal" };
+const process = { name: "Process", href: "/process", icon: ListChecks, desc: "From site assessment to support" };
+const works = { name: "Previous Works", href: "/previous-works" };
+const about = { name: "About", href: "/about", icon: Building2, desc: "Our story and values" };
+const mission = { name: "Mission & Vision", href: "/mission-vision", icon: Target, desc: "Our purpose and direction" };
+const faq = { name: "FAQ", href: "/faq", icon: HelpCircle, desc: "Quick answers to common questions" };
+
+export type NavItem = { name: string; href: string; icon?: LucideIcon; desc?: string };
+
+// desktop header: groups open one shared panel that lists every group with its options
+export const NAV_GROUPS: { name: string; items: NavItem[] }[] = [
   { name: "Solutions", items: [services, products, industries, process] },
-  works,
   { name: "Company", items: [about, mission, faq] },
 ];
+export const NAV_LINK: NavItem = works;
 
 export const ALL_LINKS = [
   { name: "Home", href: "/" },

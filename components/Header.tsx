@@ -3,15 +3,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, X, Droplets } from "lucide-react";
-import { NAV_GROUPS } from "@/lib/nav";
+import { NAV_GROUPS, NAV_LINK } from "@/lib/nav";
 import { SITE } from "@/lib/site";
 import Button from "./Button";
 
-type Item = { name: string; href: string };
-
-// Opens on click or keyboard; closes on outside click, Escape, or choosing a link.
-function Dropdown({ name, items, isActive, pathname }: { name: string; items: Item[]; isActive: boolean; pathname: string }) {
+// One shared panel: opening either group shows every group with its options side by side.
+// Opens on hover, click or keyboard; closes on outside click, Escape, or choosing a link.
+function MegaMenu({ pathname }: { pathname: string }) {
   const [open, setOpen] = useState(false);
+  const [focus, setFocus] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
@@ -21,25 +21,42 @@ function Dropdown({ name, items, isActive, pathname }: { name: string; items: It
     document.addEventListener("keydown", esc);
     return () => { document.removeEventListener("mousedown", out); document.removeEventListener("keydown", esc); };
   }, [open]);
+  const on = (href: string) => pathname.startsWith(href);
   return (
-    <div ref={ref} className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
-      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}
-        className={`flex items-center gap-1 py-3 text-base font-medium whitespace-nowrap transition-colors hover:text-brand-600 ${isActive ? "font-semibold text-brand-600" : ""}`}>
-        {name}
-        <ChevronDown aria-hidden className={`size-4 transition-transform ${open ? "rotate-180" : ""}`} />
-      </button>
+    <div ref={ref} className="relative" onMouseLeave={() => setOpen(false)}>
+      <div className="flex gap-8">
+        {NAV_GROUPS.map((g, i) => (
+          <button key={g.name} type="button" aria-expanded={open} aria-controls="mega-panel"
+            onMouseEnter={() => { setFocus(i); setOpen(true); }} onClick={() => { setFocus(i); setOpen(!open || focus !== i); }}
+            className={`flex items-center gap-1 py-3 text-base font-medium whitespace-nowrap transition-colors hover:text-brand-600 ${open && focus === i ? "text-brand-600" : ""} ${g.items.some((x) => on(x.href)) ? "font-semibold text-brand-600" : ""}`}>
+            {g.name}
+            <ChevronDown aria-hidden className={`size-4 transition-transform ${open && focus === i ? "rotate-180" : ""}`} />
+          </button>
+        ))}
+      </div>
       {open && (
-        <div className="absolute left-1/2 top-full z-50 w-56 -translate-x-1/2 pt-1">
-          <ul className="p-2 bg-white border shadow-lg rounded-2xl border-slate-200 shadow-ink/10">
-            {items.map((i) => (
-              <li key={i.href}>
-                <Link href={i.href} onClick={() => setOpen(false)} aria-current={pathname.startsWith(i.href) ? "page" : undefined}
-                  className="block px-3 py-2 text-[15px] font-medium rounded-xl hover:bg-brand-50 hover:text-brand-600 aria-[current=page]:text-brand-600 aria-[current=page]:font-semibold">
-                  {i.name}
-                </Link>
-              </li>
+        <div id="mega-panel" className="absolute left-1/2 top-full z-50 w-[46rem] -translate-x-[40%] pt-2">
+          <div className="grid grid-cols-[1.5fr_1fr] gap-2 p-3 bg-white border shadow-xl rounded-3xl border-slate-200 shadow-ink/10">
+            {NAV_GROUPS.map((g, i) => (
+              <div key={g.name} className={`rounded-2xl p-3 ${i === focus ? "bg-brand-50/60" : ""}`}>
+                <p className="px-3 pb-2 text-xs font-bold tracking-wide uppercase text-slate-500">{g.name}</p>
+                <ul>
+                  {g.items.map((it) => (
+                    <li key={it.href}>
+                      <Link href={it.href} onClick={() => setOpen(false)} aria-current={on(it.href) ? "page" : undefined}
+                        className="flex items-start gap-3 px-3 py-2.5 rounded-xl group hover:bg-white hover:shadow-sm">
+                        {it.icon && <span aria-hidden className="grid mt-0.5 bg-white border rounded-lg size-9 shrink-0 place-items-center text-brand-600 border-slate-200 group-hover:border-brand-200"><it.icon className="size-[18px]" /></span>}
+                        <span>
+                          <span className="block text-[15px] font-semibold leading-snug group-hover:text-brand-600 group-aria-[current=page]:text-brand-600">{it.name}</span>
+                          {it.desc && <span className="block mt-0.5 text-[13px] leading-snug text-slate-500">{it.desc}</span>}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       )}
     </div>
@@ -62,13 +79,8 @@ export default function Header() {
           </Link>
 
           <nav className="hidden gap-8 lg:flex" aria-label="Main">
-            {NAV_GROUPS.map((g) =>
-              g.items ? (
-                <Dropdown key={g.name} name={g.name} items={g.items} pathname={pathname} isActive={g.items.some((i) => active(i.href))} />
-              ) : (
-                <Link key={g.name} href={g.href!} aria-current={active(g.href!) ? "page" : undefined} className={link}>{g.name}</Link>
-              ),
-            )}
+            <MegaMenu pathname={pathname} />
+            <Link href={NAV_LINK.href} aria-current={active(NAV_LINK.href) ? "page" : undefined} className={link}>{NAV_LINK.name}</Link>
           </nav>
 
           <div className="hidden lg:block"><Button href="/quote">Request a Quote</Button></div>
@@ -80,8 +92,7 @@ export default function Header() {
 
         {open && (
           <nav id="mobile-nav" className="flex flex-col pb-4 lg:hidden" aria-label="Mobile">
-            {NAV_GROUPS.map((g) =>
-              g.items ? (
+            {NAV_GROUPS.map((g) => (
                 <details key={g.name} className="border-b group border-slate-200" open={g.items.some((i) => active(i.href))}>
                   <summary className={`${link} flex cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden`}>
                     {g.name}
@@ -95,10 +106,8 @@ export default function Header() {
                     ))}
                   </ul>
                 </details>
-              ) : (
-                <Link key={g.name} href={g.href!} onClick={() => setOpen(false)} aria-current={active(g.href!) ? "page" : undefined} className={`${link} border-b border-slate-200`}>{g.name}</Link>
-              ),
-            )}
+            ))}
+            <Link href={NAV_LINK.href} onClick={() => setOpen(false)} aria-current={active(NAV_LINK.href) ? "page" : undefined} className={`${link} border-b border-slate-200`}>{NAV_LINK.name}</Link>
             <Link href="/contact" onClick={() => setOpen(false)} aria-current={active("/contact") ? "page" : undefined} className={`${link} border-b border-slate-200`}>Contact</Link>
             <Button href="/quote" className="mt-4">Request a Quote</Button>
           </nav>
