@@ -48,7 +48,7 @@ const About = () => {
               <h2 className="mb-6 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
                 Our Story
               </h2>
-              <div className="prose prose-lg text-zinc-600">
+              <div className="prose prose-lg text-slate-600">
                 <p className="mb-6">
                   Established in 2005, under the banner of “DISHA ENTERPRISES”
                   (now changed to DISHA WATER TREATMENTS PVT. LTD.) has become
@@ -83,7 +83,7 @@ const About = () => {
                   {" "}
                   {new Date().getFullYear() - 2005}+
                 </div>
-                <div className="text-zinc-600">Years of Excellence</div>
+                <div className="text-slate-600">Years of Excellence</div>
               </div>
             </div>
           </div>
@@ -91,13 +91,13 @@ const About = () => {
       </section>
 
       {/* Our Values */}
-      <section className="py-16 lg:py-24 bg-zinc-50">
+      <section className="py-16 lg:py-24 bg-slate-50">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="mb-12">
             <h2 className="mb-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
               Our Core Values
             </h2>
-            <p className="max-w-2xl text-lg text-zinc-600">
+            <p className="max-w-2xl text-lg text-slate-600">
               These fundamental principles guide everything we do and shape our
               approach to delivering exceptional water treatment solutions.
             </p>
@@ -112,7 +112,7 @@ const About = () => {
                   <h3 className="mb-3 text-xl font-semibold text-ink">
                     {value.title}
                   </h3>
-                  <p className="leading-relaxed text-zinc-600">
+                  <p className="leading-relaxed text-slate-600">
                     {value.description}
                   </p>
                 </Card>

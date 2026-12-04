@@ -235,7 +235,7 @@ const Services = () => {
             <h2 className="mb-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
               Core Services
             </h2>
-            <p className="max-w-2xl text-lg text-zinc-600">
+            <p className="max-w-2xl text-lg text-slate-600">
               Our comprehensive range of water treatment solutions covers every
               aspect of water purification and management.
             </p>
@@ -243,11 +243,11 @@ const Services = () => {
 
           <div className="grid grid-cols-1 gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
             {mainServices.map((service, index) => (
-              <div key={index} className="flex gap-4 py-6 border-t border-zinc-200">
+              <div key={index} className="flex gap-4 py-6 border-t border-slate-200">
                 <service.icon className="w-6 h-6 mt-0.5 text-brand-600 shrink-0" aria-hidden />
                 <div>
                   <h3 className="font-semibold text-ink">{service.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-zinc-600">{service.description}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-600">{service.description}</p>
                 </div>
               </div>
             ))}
@@ -256,13 +256,13 @@ const Services = () => {
       </section>
 
       {/* Additional Services */}
-      <section className="py-16 lg:py-20 bg-zinc-50">
+      <section className="py-16 lg:py-20 bg-slate-50">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="mb-12">
             <h2 className="mb-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
               Additional Services
             </h2>
-            <p className="max-w-2xl text-lg text-zinc-600">
+            <p className="max-w-2xl text-lg text-slate-600">
               Comprehensive support services to ensure your water treatment
               systems operate at peak performance throughout their lifecycle.
             </p>
@@ -273,7 +273,7 @@ const Services = () => {
                 <span className="grid w-12 h-12 text-white rounded-xl shrink-0 place-items-center bg-brand-600"><service.icon className="w-6 h-6" aria-hidden /></span>
                 <div>
                   <h3 className="text-xl font-semibold tracking-tight text-ink">{service.title}</h3>
-                  <p className="mt-1.5 leading-relaxed text-zinc-600">{service.description}</p>
+                  <p className="mt-1.5 leading-relaxed text-slate-600">{service.description}</p>
                 </div>
               </Card>
             ))}
@@ -288,7 +288,7 @@ const Services = () => {
             <h2 className="mb-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
               Our Process
             </h2>
-            <p className="max-w-2xl text-lg text-zinc-600">
+            <p className="max-w-2xl text-lg text-slate-600">
               From initial consultation to ongoing support, we follow a proven
               process that ensures successful project delivery every time.
             </p>
@@ -299,7 +299,7 @@ const Services = () => {
               <h3 className="mb-3 text-xl font-semibold text-ink">
                 Consultation & Assessment
               </h3>
-              <p className="text-zinc-600">
+              <p className="text-slate-600">
                 We analyze your water quality, usage requirements, and site
                 conditions to design the perfect solution.
               </p>
@@ -309,7 +309,7 @@ const Services = () => {
               <h3 className="mb-3 text-xl font-semibold text-ink">
                 Design & Installation
               </h3>
-              <p className="text-zinc-600">
+              <p className="text-slate-600">
                 Our expert team designs, manufactures, and installs your water
                 treatment system with precision.
               </p>
@@ -319,7 +319,7 @@ const Services = () => {
               <h3 className="mb-3 text-xl font-semibold text-ink">
                 Support & Maintenance
               </h3>
-              <p className="text-zinc-600">
+              <p className="text-slate-600">
                 We provide ongoing maintenance, monitoring, and support to
                 ensure optimal system performance.
               </p>
@@ -329,26 +329,23 @@ const Services = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 text-white lg:py-24 bg-brand-600">
+      <section className="py-16 text-white lg:py-24 bg-gradient-to-br from-brand-800 to-brand-500">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <h2 className="mb-4 text-3xl font-semibold tracking-tight md:text-4xl">
             Ready to Get Started?
           </h2>
-          <p className="max-w-2xl mx-auto mb-8 text-xl text-brand-100">
+          <p className="max-w-2xl mb-8 text-xl text-brand-100">
             Contact us today for a free consultation and let us help you find
             the perfect water treatment solution for your needs.
           </p>
           <div className="flex flex-col gap-4 sm:flex-row">
             <Button href="/contact"
-                size="lg"
-                className="!bg-white !text-ink hover:!bg-brand-50"
+                variant="light" size="lg"
               >
                 Get Free Quote
               </Button>
             <Button href="/previous-works"
-                variant="outline"
-                size="lg"
-                className="!border-white/40 !text-white !bg-transparent hover:!bg-white/10"
+                variant="glass" size="lg"
               >
                 View Our Work
               </Button>

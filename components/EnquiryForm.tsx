@@ -103,7 +103,7 @@ export default function EnquiryForm({ title = "Send Us a Message" }: { title?: s
                   <div>
                     <label
                       htmlFor="name"
-                      className="block mb-2 text-sm font-medium text-zinc-700"
+                      className="block mb-2 text-sm font-medium text-slate-700"
                     >
                       Full Name *
                     </label>
@@ -114,14 +114,14 @@ export default function EnquiryForm({ title = "Send Us a Message" }: { title?: s
                       required
                       value={formData.name}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 transition-all duration-300 border border-zinc-300 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-transparent"
+                      className="w-full px-4 py-3 transition-all duration-300 border border-slate-300 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                       placeholder="Your full name"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="email"
-                      className="block mb-2 text-sm font-medium text-zinc-700"
+                      className="block mb-2 text-sm font-medium text-slate-700"
                     >
                       Email Address *
                     </label>
@@ -132,7 +132,7 @@ export default function EnquiryForm({ title = "Send Us a Message" }: { title?: s
                       required
                       value={formData.email}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 transition-all duration-300 border border-zinc-300 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-transparent"
+                      className="w-full px-4 py-3 transition-all duration-300 border border-slate-300 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                       placeholder="your.email@example.com"
                     />
                   </div>
@@ -142,7 +142,7 @@ export default function EnquiryForm({ title = "Send Us a Message" }: { title?: s
                   <div>
                     <label
                       htmlFor="phone"
-                      className="block mb-2 text-sm font-medium text-zinc-700"
+                      className="block mb-2 text-sm font-medium text-slate-700"
                     >
                       Phone Number
                     </label>
@@ -152,14 +152,14 @@ export default function EnquiryForm({ title = "Send Us a Message" }: { title?: s
                       name="phone"
                       value={formData.phone}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 transition-all duration-300 border border-zinc-300 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-transparent"
+                      className="w-full px-4 py-3 transition-all duration-300 border border-slate-300 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                       placeholder="(555) 123-4567"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="company"
-                      className="block mb-2 text-sm font-medium text-zinc-700"
+                      className="block mb-2 text-sm font-medium text-slate-700"
                     >
                       Company/Organization
                     </label>
@@ -169,7 +169,7 @@ export default function EnquiryForm({ title = "Send Us a Message" }: { title?: s
                       name="company"
                       value={formData.company}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 transition-all duration-300 border border-zinc-300 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-transparent"
+                      className="w-full px-4 py-3 transition-all duration-300 border border-slate-300 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                       placeholder="Your company name"
                     />
                   </div>
@@ -178,7 +178,7 @@ export default function EnquiryForm({ title = "Send Us a Message" }: { title?: s
                 <div>
                   <label
                     htmlFor="service"
-                    className="block mb-2 text-sm font-medium text-zinc-700"
+                    className="block mb-2 text-sm font-medium text-slate-700"
                   >
                     Service Interest
                   </label>
@@ -187,7 +187,7 @@ export default function EnquiryForm({ title = "Send Us a Message" }: { title?: s
                     name="service"
                     value={formData.service}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 transition-all duration-300 border border-zinc-300 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-transparent"
+                    className="w-full px-4 py-3 transition-all duration-300 border border-slate-300 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                   >
                     <option value="">Select a service</option>
                     {services.map((service) => (
@@ -201,7 +201,7 @@ export default function EnquiryForm({ title = "Send Us a Message" }: { title?: s
                 <div>
                   <label
                     htmlFor="message"
-                    className="block mb-2 text-sm font-medium text-zinc-700"
+                    className="block mb-2 text-sm font-medium text-slate-700"
                   >
                     Message *
                   </label>
@@ -212,7 +212,7 @@ export default function EnquiryForm({ title = "Send Us a Message" }: { title?: s
                     rows={6}
                     value={formData.message}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 transition-all duration-300 border border-zinc-300 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-transparent resize-vertical"
+                    className="w-full px-4 py-3 transition-all duration-300 border border-slate-300 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-transparent resize-vertical"
                     placeholder="Please describe your water treatment needs or questions..."
                   ></textarea>
                 </div>

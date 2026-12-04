@@ -56,7 +56,7 @@ const Contact = () => {
                 <h2 className="mb-6 text-2xl font-semibold tracking-tight text-ink">
                   Get in Touch
                 </h2>
-                <p className="mb-8 text-lg leading-relaxed text-zinc-600">
+                <p className="mb-8 text-lg leading-relaxed text-slate-600">
                   Have questions about our water treatment solutions? Our expert
                   team is here to help. Contact us through any of the methods
                   below, and we'll respond promptly.
@@ -78,11 +78,11 @@ const Contact = () => {
                           {info.title}
                         </h3>
                         {info.details.map((detail, detailIndex) => (
-                          <p key={detailIndex} className="mb-1 text-zinc-600">
+                          <p key={detailIndex} className="mb-1 text-slate-600">
                             {detail}
                           </p>
                         ))}
-                        <p className="mt-2 text-sm text-zinc-500">
+                        <p className="mt-2 text-sm text-slate-500">
                           {info.description}
                         </p>
                       </div>
@@ -114,13 +114,13 @@ const Contact = () => {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-16 lg:py-24 bg-zinc-50">
+      <section className="py-16 lg:py-24 bg-slate-50">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="mb-12">
             <h2 className="mb-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
               Frequently Asked Questions
             </h2>
-            <p className="max-w-2xl text-lg text-zinc-600">
+            <p className="max-w-2xl text-lg text-slate-600">
               Find quick answers to common questions about our services and
               processes.
             </p>
@@ -153,7 +153,7 @@ const Contact = () => {
                   <h3 className="mb-3 text-lg font-semibold text-ink">
                     {faq.question}
                   </h3>
-                  <p className="text-zinc-600">{faq.answer}</p>
+                  <p className="text-slate-600">{faq.answer}</p>
                 </div>
               </Card>
             ))}

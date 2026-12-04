@@ -90,10 +90,10 @@ const Products = () => {
       <PageHero title={"Our Product Range"} subtitle={`Our extensive product range covers all aspects of water and wastewater treatment systems engineered for high performance.`} />
 
       {/* Product List */}
-      <section className="py-16 bg-zinc-50 lg:py-24">
+      <section className="py-16 bg-slate-50 lg:py-24">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="mb-12">
-            <p className="max-w-2xl text-lg text-zinc-600">
+            <p className="max-w-2xl text-lg text-slate-600">
               Explore our complete set of products, each engineered for
               efficiency, durability, and environmental compliance.
             </p>
@@ -115,8 +115,8 @@ const Products = () => {
                   <h3 className="text-xl font-semibold text-brand-600">
                     ❖ {product.category}
                   </h3>
-                  <p className="text-zinc-600">{product.description}</p>
-                  <ul className="pl-5 space-y-2 text-zinc-700 list-disc">
+                  <p className="text-slate-600">{product.description}</p>
+                  <ul className="pl-5 space-y-2 text-slate-700 list-disc">
                     {product.items.map((item, idx) => (
                       <li key={idx} className="flex items-start gap-2">
                         <CheckCircle className="w-4 h-4 mt-1 text-green-500" />
@@ -132,26 +132,23 @@ const Products = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 text-white lg:py-24 bg-brand-600">
+      <section className="py-16 text-white lg:py-24 bg-gradient-to-br from-brand-800 to-brand-500">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <h2 className="mb-4 text-3xl font-semibold tracking-tight md:text-4xl">
             Need Help Choosing the Right Product?
           </h2>
-          <p className="max-w-2xl mx-auto mb-8 text-xl text-zinc-100">
+          <p className="max-w-2xl mb-8 text-xl text-slate-100">
             Let our experts assist you in selecting the most suitable treatment
             system for your application.
           </p>
           <div className="flex flex-col gap-4 sm:flex-row">
             <Button href="/contact"
-                size="lg"
-                className="!bg-white !text-ink hover:!bg-brand-50"
+                variant="light" size="lg"
               >
                 Get Free Quote
               </Button>
             <Button href="/services"
-                variant="outline"
-                size="lg"
-                className="!border-white/40 !text-white !bg-transparent hover:!bg-white/10"
+                variant="glass" size="lg"
               >
                 View Services
               </Button>

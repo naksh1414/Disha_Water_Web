@@ -48,7 +48,7 @@ const MissionVision = () => {
       <PageHero title={"Our Mission & Vision"} subtitle={`Driven by purpose, guided by vision, and committed to creating a world where clean water is accessible to all.`} />
 
       {/* Mission & Vision Cards */}
-      <section className="py-16 lg:py-24 bg-zinc-50">
+      <section className="py-16 lg:py-24 bg-slate-50">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
             {/* Mission */}
@@ -61,7 +61,7 @@ const MissionVision = () => {
                   Our Mission
                 </h2>
               </div>
-              <div className="prose prose-lg text-zinc-600">
+              <div className="prose prose-lg text-slate-600">
                 <p className="mb-6">
                   To provide innovative, sustainable, and reliable water
                   treatment solutions that ensure access to clean, safe water
@@ -92,7 +92,7 @@ const MissionVision = () => {
                   Our Vision
                 </h2>
               </div>
-              <div className="prose prose-lg text-zinc-600">
+              <div className="prose prose-lg text-slate-600">
                 <p className="mb-6">
                   To be the global leader in water treatment innovation,
                   creating a world where every person has access to clean, safe
@@ -124,7 +124,7 @@ const MissionVision = () => {
             <h2 className="mb-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
               Strategic Goals
             </h2>
-            <p className="max-w-2xl text-lg text-zinc-600">
+            <p className="max-w-2xl text-lg text-slate-600">
               Our roadmap to achieving our vision through focused initiatives
               and measurable objectives that drive meaningful change.
             </p>
@@ -138,7 +138,7 @@ const MissionVision = () => {
                 <h3 className="mb-3 text-xl font-semibold text-ink">
                   {goal.title}
                 </h3>
-                <p className="leading-relaxed text-zinc-600">
+                <p className="leading-relaxed text-slate-600">
                   {goal.description}
                 </p>
               </Card>
@@ -148,7 +148,7 @@ const MissionVision = () => {
       </section>
 
       {/* Core Principles */}
-      <section className="py-16 text-white lg:py-24 bg-brand-600">
+      <section className="py-16 text-white lg:py-24 bg-gradient-to-br from-brand-800 to-brand-500">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="mb-12">
             <h2 className="mb-4 text-3xl font-semibold tracking-tight md:text-4xl">
@@ -178,13 +178,13 @@ const MissionVision = () => {
       </section>
 
       {/* Commitment Statement */}
-      {/* <section className="py-16 text-white bg-zinc-900 lg:py-24">
+      {/* <section className="py-16 text-white bg-slate-900 lg:py-24">
         <div className="px-4 mx-auto text-center max-w-7xl sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto">
             <h1 >
               Our Commitment to You
             </h1>
-            <p className="mb-8 text-xl leading-relaxed text-zinc-300">
+            <p className="mb-8 text-xl leading-relaxed text-slate-300">
               We pledge to deliver exceptional water treatment solutions that
               not only meet your immediate needs but also contribute to a
               sustainable future for generations to come. Every project we
@@ -196,17 +196,17 @@ const MissionVision = () => {
                 <h1>
                   100%
                 </h1>
-                <div className="text-zinc-300">Quality Guarantee</div>
+                <div className="text-slate-300">Quality Guarantee</div>
               </div>
               <div className="text-center">
                 <h1>
                   24/7
                 </h1>
-                <div className="text-zinc-300">Customer Support</div>
+                <div className="text-slate-300">Customer Support</div>
               </div>
               <div className="text-center">
                 <h1>∞</h1>
-                <div className="text-zinc-300">Commitment to Excellence</div>
+                <div className="text-slate-300">Commitment to Excellence</div>
               </div>
             </div>
           </div>

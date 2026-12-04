@@ -31,9 +31,9 @@ export default function FAQ() {
       <section className="max-w-3xl px-4 py-20 mx-auto sm:px-6 lg:px-8">
         <div className="space-y-3">
           {faqs.map((f) => (
-            <details key={f.q} className="p-5 bg-white border group rounded-2xl border-zinc-200 open:shadow-sm">
+            <details key={f.q} className="p-5 bg-white border group rounded-2xl border-slate-200 open:shadow-sm">
               <summary className="font-semibold cursor-pointer text-ink">{f.q}</summary>
-              <p className="mt-3 text-zinc-600">{f.a}</p>
+              <p className="mt-3 text-slate-600">{f.a}</p>
             </details>
           ))}
         </div>

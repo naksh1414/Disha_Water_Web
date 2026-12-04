@@ -147,13 +147,13 @@ const projects = [
       <PageHero title={"Previous Works"} subtitle={`Explore our portfolio of successful water treatment projects across municipal, industrial, commercial, and residential sectors.`} />
 
       {/* Stats Section */}
-      <section className="py-16 bg-zinc-50">
+      <section className="py-16 bg-slate-50">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
             {stats.map((stat, index) => (
               <div key={index} className="text-center">
                 <div className="mb-2 text-3xl font-semibold tracking-tight text-brand-600 md:text-4xl">{stat.number}</div>
-                <div className="text-zinc-600">{stat.label}</div>
+                <div className="text-slate-600">{stat.label}</div>
               </div>
             ))}
           </div>
@@ -161,7 +161,7 @@ const projects = [
       </section>
 
       {/* Filter Tabs */}
-      <section className="py-8 bg-white border-b border-zinc-200">
+      <section className="py-8 bg-white border-b border-slate-200">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="flex flex-wrap justify-center gap-4">
             {categories.map((category) => (
@@ -171,7 +171,7 @@ const projects = [
                 className={`px-6 py-3 rounded-lg font-medium transition-all duration-200 ${
                   activeFilter === category.id
                     ? 'bg-brand-600 text-white shadow-lg'
-                    : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
               >
                 {category.name}
@@ -199,30 +199,30 @@ const projects = [
                     <span className={`px-3 py-1 rounded-full text-xs font-medium ${
                       project.category === 'municipal' ? 'bg-brand-100 text-brand-800' :
                       project.category === 'industrial' ? 'bg-green-100 text-green-800' :
-                      project.category === 'commercial' ? 'bg-zinc-100 text-zinc-800' :
-                      'bg-zinc-100 text-zinc-800'
+                      project.category === 'commercial' ? 'bg-slate-100 text-slate-800' :
+                      'bg-slate-100 text-slate-800'
                     }`}>
                       {project.category.charAt(0).toUpperCase() + project.category.slice(1)}
                     </span>
-                    <div className="flex items-center text-sm text-zinc-500">
+                    <div className="flex items-center text-sm text-slate-500">
                       <Calendar className="w-4 h-4 mr-1" />
                       {project.date}
                     </div>
                   </div>
                   
                   <h3 className="mb-2 text-xl font-semibold text-ink">{project.title}</h3>
-                  <p className="mb-4 text-sm leading-relaxed text-zinc-600">{project.description}</p>
+                  <p className="mb-4 text-sm leading-relaxed text-slate-600">{project.description}</p>
                   
                   <div className="mb-4 space-y-2">
-                    <div className="flex items-center text-sm text-zinc-500">
+                    <div className="flex items-center text-sm text-slate-500">
                       <Users className="flex-shrink-0 w-4 h-4 mr-2" />
                       <span>{project.client}</span>
                     </div>
-                    <div className="flex items-center text-sm text-zinc-500">
+                    <div className="flex items-center text-sm text-slate-500">
                       <MapPin className="flex-shrink-0 w-4 h-4 mr-2" />
                       <span>{project.location}</span>
                     </div>
-                    <div className="flex items-center text-sm text-zinc-500">
+                    <div className="flex items-center text-sm text-slate-500">
                       <Droplets className="flex-shrink-0 w-4 h-4 mr-2" />
                       <span>{project.capacity}</span>
                     </div>
@@ -240,7 +240,7 @@ const projects = [
                         </span>
                       ))}
                       {project.features.length > 3 && (
-                        <span className="px-2 py-1 text-xs text-zinc-600 bg-zinc-100 rounded">
+                        <span className="px-2 py-1 text-xs text-slate-600 bg-slate-100 rounded">
                           +{project.features.length - 3} more
                         </span>
                       )}
@@ -254,13 +254,13 @@ const projects = [
       </section>
 
       {/* Testimonials */}
-      <section className="py-16 lg:py-24 bg-zinc-50">
+      <section className="py-16 lg:py-24 bg-slate-50">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="mb-12">
             <h2 className="mb-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
               What Our Clients Say
             </h2>
-            <p className="max-w-2xl text-lg text-zinc-600">
+            <p className="max-w-2xl text-lg text-slate-600">
               Don't just take our word for it - hear from satisfied clients who have 
               experienced the quality of our water treatment solutions.
             </p>
@@ -268,55 +268,55 @@ const projects = [
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             <Card className="p-6">
               <div className="mb-4">
-                <div className="flex mb-2 text-zinc-400">
+                <div className="flex mb-2 text-slate-400">
                   {[...Array(5)].map((_, i) => (
                     <span key={i}>★</span>
                   ))}
                 </div>
-                <p className="italic text-zinc-600">
+                <p className="italic text-slate-600">
                   "AquaPure Solutions delivered exactly what they promised. The water treatment 
                   plant has been operating flawlessly for over a year now."
                 </p>
               </div>
               <div className="pt-4 border-t">
                 <div className="font-medium text-ink">John Martinez</div>
-                <div className="text-sm text-zinc-500">City Manager, Springfield</div>
+                <div className="text-sm text-slate-500">City Manager, Springfield</div>
               </div>
             </Card>
             
             <Card className="p-6">
               <div className="mb-4">
-                <div className="flex mb-2 text-zinc-400">
+                <div className="flex mb-2 text-slate-400">
                   {[...Array(5)].map((_, i) => (
                     <span key={i}>★</span>
                   ))}
                 </div>
-                <p className="italic text-zinc-600">
+                <p className="italic text-slate-600">
                   "Professional service from start to finish. Their team was knowledgeable 
                   and the installation was completed on time and within budget."
                 </p>
               </div>
               <div className="pt-4 border-t">
                 <div className="font-medium text-ink">Sarah Chen</div>
-                <div className="text-sm text-zinc-500">Operations Manager, TechCorp</div>
+                <div className="text-sm text-slate-500">Operations Manager, TechCorp</div>
               </div>
             </Card>
             
             <Card className="p-6">
               <div className="mb-4">
-                <div className="flex mb-2 text-zinc-400">
+                <div className="flex mb-2 text-slate-400">
                   {[...Array(5)].map((_, i) => (
                     <span key={i}>★</span>
                   ))}
                 </div>
-                <p className="italic text-zinc-600">
+                <p className="italic text-slate-600">
                   "The water quality improvement has been remarkable. Our residents are 
                   extremely satisfied with the new purification system."
                 </p>
               </div>
               <div className="pt-4 border-t">
                 <div className="font-medium text-ink">Michael Johnson</div>
-                <div className="text-sm text-zinc-500">Property Manager, Green Valley</div>
+                <div className="text-sm text-slate-500">Property Manager, Green Valley</div>
               </div>
             </Card>
           </div>
