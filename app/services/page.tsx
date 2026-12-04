@@ -30,10 +30,9 @@ import {
   Zap,
 } from "lucide-react";
 
-import Card from "@/components/Card";
 import PageHero from "@/components/PageHero";
-import Button from "@/components/Button";
-import Link from "next/link";
+import CtaPanel from "@/components/CtaPanel";
+import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = { title: "Services", description: "Water treatment plants, sewage treatment plants, purifiers, filtration and maintenance services." };
 
@@ -230,143 +229,93 @@ const Services = () => {
     },
   ];
 
+  const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const steps = [
+    { title: "Consultation & Assessment", text: "We analyze your water quality, usage requirements, and site conditions to design the perfect solution." },
+    { title: "Design & Installation", text: "Our expert team designs, manufactures, and installs your water treatment system with precision." },
+    { title: "Support & Maintenance", text: "We provide ongoing maintenance, monitoring, and support to ensure optimal system performance." },
+  ];
+
   return (
-    <div>
-      {/* Hero Section */}
-      <PageHero title={"Our Services"} subtitle={`Comprehensive water treatment solutions designed to meet your specific needs, from residential purifiers to large-scale industrial systems.`} />
+    <>
+      <PageHero title="Our Services" image="/images/stock/19517566.webp" subtitle="Comprehensive water treatment solutions designed to meet your specific needs, from residential purifiers to large-scale industrial systems." />
 
-      {/* Main Services */}
-      <section className="py-12 md:py-16">
-        <div className="mx-auto max-w-6xl px-5">
-          <div className="mb-12">
-            <h2 className="mb-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
-              Core Services
-            </h2>
-            <p className="max-w-2xl text-lg text-slate-600">
-              Our comprehensive range of water treatment solutions covers every
-              aspect of water purification and management.
-            </p>
-          </div>
+      <nav aria-label="Service groups" className="sticky top-[68px] z-40 border-b border-slate-200 bg-chalk/95 backdrop-blur">
+        <ul className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-5 py-3">
+          {groups.map((g) => (
+            <li key={g.name} className="shrink-0">
+              <a href={`#${slug(g.name)}`} className="block rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold transition-colors hover:border-brand-600 hover:text-brand-600">{g.name}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
-          <div className="grid gap-4 md:grid-cols-2 md:gap-5">
-            {groups.map((g) => (
-              <section key={g.name} aria-label={g.name} className={`rounded-3xl p-7 md:p-9 ${g.tone}`}>
-                <h3 className="text-2xl font-bold tracking-[-0.02em]">{g.name}</h3>
-                <ul className="mt-5 divide-y divide-ink/10">
+      <section className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+        <Reveal>
+          <h2 className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Core Services</h2>
+          <p className="mt-3 max-w-[52ch] text-lg text-ink/75">Our comprehensive range of water treatment solutions covers every aspect of water purification and management.</p>
+        </Reveal>
+        <div className="mt-10 grid gap-4 md:gap-5">
+          {groups.map((g) => (
+            <section key={g.name} id={slug(g.name)} aria-labelledby={`${slug(g.name)}-h`} className={`scroll-mt-36 rounded-[2rem] p-6 md:p-10 ${g.tone}`}>
+              <div className="grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-12">
+                <div className="lg:sticky lg:top-40 lg:self-start">
+                  <h3 id={`${slug(g.name)}-h`} className="text-3xl font-bold tracking-[-0.03em] text-balance">{g.name}</h3>
+                  <p className="mt-2 text-ink/70">{g.titles.length} services</p>
+                </div>
+                <ul className="grid gap-3 sm:grid-cols-2">
                   {mainServices.filter((x) => g.titles.includes(x.title)).map((service) => (
-                    <li key={service.title} className="flex gap-4 py-4">
-                      <span aria-hidden className="grid bg-white rounded-xl size-10 shrink-0 place-items-center text-brand-600"><service.icon className="size-5" /></span>
-                      <div>
-                        <h4 className="font-semibold leading-snug">{service.title}</h4>
-                        <p className="mt-1 text-sm leading-relaxed text-ink/70">{service.description}</p>
-                      </div>
+                    <li key={service.title} className="rounded-2xl bg-white p-5">
+                      <span aria-hidden className="grid size-10 place-items-center rounded-xl bg-brand-50 text-brand-600"><service.icon className="size-5" /></span>
+                      <h4 className="mt-4 font-bold leading-snug">{service.title}</h4>
+                      <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{service.description}</p>
                     </li>
                   ))}
                 </ul>
-              </section>
-            ))}
-          </div>
+              </div>
+            </section>
+          ))}
         </div>
       </section>
 
-      {/* Additional Services */}
-      <section className="bg-slate-50 py-12 md:py-16">
-        <div className="mx-auto max-w-6xl px-5">
-          <div className="mb-12">
-            <h2 className="mb-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
-              Additional Services
-            </h2>
-            <p className="max-w-2xl text-lg text-slate-600">
-              Comprehensive support services to ensure your water treatment
-              systems operate at peak performance throughout their lifecycle.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {additionalServices.map((service, index) => (
-              <Card key={index} hover className="flex gap-5 p-7">
-                <span className="grid w-12 h-12 text-white rounded-xl shrink-0 place-items-center bg-brand-600"><service.icon className="w-6 h-6" aria-hidden /></span>
-                <div>
-                  <h3 className="text-xl font-semibold tracking-tight text-ink">{service.title}</h3>
-                  <p className="mt-1.5 leading-relaxed text-slate-600">{service.description}</p>
+      <section aria-labelledby="additional-h" className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+        <Reveal>
+          <h2 id="additional-h" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Additional Services</h2>
+          <p className="mt-3 max-w-[52ch] text-lg text-ink/75">Comprehensive support services to ensure your water treatment systems operate at peak performance throughout their lifecycle.</p>
+        </Reveal>
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+          {additionalServices.map((service, i) => (
+            <li key={service.title}>
+              <Reveal delay={i * 0.06} className="h-full">
+                <div className="flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-6">
+                  <span aria-hidden className="grid size-14 place-items-center rounded-2xl bg-brand-600 text-white"><service.icon className="size-7" strokeWidth={1.75} /></span>
+                  <h3 className="mt-6 text-xl font-bold tracking-[-0.01em]">{service.title}</h3>
+                  <p className="mt-2 leading-relaxed text-slate-600">{service.description}</p>
                 </div>
-              </Card>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="process-h" className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+        <div className="rounded-[2rem] border border-slate-200 bg-white p-8 md:p-12">
+          <h2 id="process-h" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Our Process</h2>
+          <p className="mt-3 max-w-[52ch] text-lg text-ink/75">From initial consultation to ongoing support, we follow a proven process that ensures successful project delivery every time.</p>
+          <ol className="mt-10 grid gap-8 md:grid-cols-3">
+            {steps.map((st, i) => (
+              <li key={st.title} className="border-t-2 border-brand-600 pt-5">
+                <span className="font-heading text-5xl font-extrabold leading-none text-brand-600">{i + 1}</span>
+                <h3 className="mt-4 text-xl font-bold tracking-[-0.01em]">{st.title}</h3>
+                <p className="mt-2 text-slate-600">{st.text}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      {/* Process Section */}
-      <section className="py-12 md:py-16">
-        <div className="mx-auto max-w-6xl px-5">
-          <div className="mb-12">
-            <h2 className="mb-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
-              Our Process
-            </h2>
-            <p className="max-w-2xl text-lg text-slate-600">
-              From initial consultation to ongoing support, we follow a proven
-              process that ensures successful project delivery every time.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-            <div>
-              <span className="block mb-3 text-5xl font-semibold tracking-tight text-brand-600">1</span>
-              <h3 className="mb-3 text-xl font-semibold text-ink">
-                Consultation & Assessment
-              </h3>
-              <p className="text-slate-600">
-                We analyze your water quality, usage requirements, and site
-                conditions to design the perfect solution.
-              </p>
-            </div>
-            <div>
-              <span className="block mb-3 text-5xl font-semibold tracking-tight text-brand-600">2</span>
-              <h3 className="mb-3 text-xl font-semibold text-ink">
-                Design & Installation
-              </h3>
-              <p className="text-slate-600">
-                Our expert team designs, manufactures, and installs your water
-                treatment system with precision.
-              </p>
-            </div>
-            <div>
-              <span className="block mb-3 text-5xl font-semibold tracking-tight text-brand-600">3</span>
-              <h3 className="mb-3 text-xl font-semibold text-ink">
-                Support & Maintenance
-              </h3>
-              <p className="text-slate-600">
-                We provide ongoing maintenance, monitoring, and support to
-                ensure optimal system performance.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="text-white bg-band py-12 md:py-16">
-        <div className="mx-auto max-w-6xl px-5">
-          <h2 className="mb-4 text-3xl font-semibold tracking-tight md:text-4xl">
-            Ready to Get Started?
-          </h2>
-          <p className="max-w-2xl mb-8 text-xl text-brand-100">
-            Contact us today for a free consultation and let us help you find
-            the perfect water treatment solution for your needs.
-          </p>
-          <div className="flex flex-col gap-4 sm:flex-row">
-            <Button href="/contact"
-                variant="light" size="lg"
-              >
-                Get Free Quote
-              </Button>
-            <Button href="/previous-works"
-                variant="glass" size="lg"
-              >
-                View Our Work
-              </Button>
-          </div>
-        </div>
-      </section>
-    </div>
+      <CtaPanel title="Ready to Get Started?" text="Contact us today for a free consultation and let us help you find the perfect water treatment solution for your needs." />
+    </>
   );
 };
 

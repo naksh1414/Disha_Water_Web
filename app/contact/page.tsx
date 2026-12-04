@@ -1,167 +1,85 @@
 import type { Metadata } from "next";
-import { Phone, Mail, MapPin, Clock, Send, CheckCircle } from "lucide-react";
+import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import EnquiryForm from "@/components/EnquiryForm";
-import Card from "@/components/Card";
 import PageHero from "@/components/PageHero";
-import Button from "@/components/Button";
 
 export const metadata: Metadata = { title: "Contact Us", description: "Contact Disha Water Treatments, Sector 80 Noida, for water treatment enquiries." };
 
-const Contact = () => {
-  const contactInfo = [
-    {
-      icon: Phone,
-      title: "Phone",
-      details: ["+91 9899170571 ", "+91 9873355052"],
-      description: "24/7 Emergency Support Available",
-    },
-    {
-      icon: Mail,
-      title: "Email",
-      details: ["rahulgarg365@yahoo.co.in"],
-      description: "We respond within 24 hours",
-    },
-    {
-      icon: MapPin,
-      title: "Office",
-      details: [
-        "A – 4/5, Sector – 80, Phase – II",
-        "Noida – 201305 (U.P.) (INDIA)",
-      ],
-      description: "Monday - Friday: 8AM - 6PM",
-    },
-    {
-      icon: Clock,
-      title: "Business Hours",
-      details: ["Mon - Fri: 9:00 AM - 6:00 PM", "Sat: 9:00 AM - 5:00 PM"],
-      description: "Emergency service available 24/7",
-    },
-  ];
+import { Reveal } from "@/components/Reveal";
+const contactInfo = [
+  { icon: Phone, title: "Phone", details: ["+91 9899170571", "+91 9873355052"], description: "24/7 Emergency Support Available", tone: "bg-[#e1eafa] text-band" },
+  { icon: Mail, title: "Email", details: ["rahulgarg365@yahoo.co.in"], description: "We respond within 24 hours", tone: "bg-[#d9f2f5] text-aqua" },
+  { icon: MapPin, title: "Office", details: ["A – 4/5, Sector – 80, Phase – II", "Noida – 201305 (U.P.) (INDIA)"], description: "Monday - Friday: 8AM - 6PM", tone: "bg-[#fff1bf] text-ink" },
+  { icon: Clock, title: "Business Hours", details: ["Mon - Fri: 9:00 AM - 6:00 PM", "Sat: 9:00 AM - 5:00 PM"], description: "Emergency service available 24/7", tone: "bg-[#fbe3ee] text-[#d61f8a]" },
+];
 
+const faqs = [
+  { question: "How long does installation take?", answer: "Installation time varies by system size and complexity. Residential systems typically take 1-2 days, while larger commercial or industrial systems may take several weeks." },
+  { question: "Do you provide maintenance services?", answer: "Yes, we offer comprehensive maintenance packages including regular inspections, filter replacements, and 24/7 emergency support to ensure optimal system performance." },
+  { question: "What's included in a free consultation?", answer: "Our free consultation includes water quality testing, needs assessment, system recommendations, and a detailed quote with no obligations." },
+  { question: "Do you offer financing options?", answer: "Yes, we provide flexible financing options for both residential and commercial customers. Contact us to discuss payment plans that fit your budget." },
+];
+
+export default function Contact() {
   return (
-    <div>
-      {/* Hero Section */}
-      <PageHero title={"Contact Us"} subtitle={`Ready to discuss your water treatment needs? Get in touch with our expert team for a free consultation and personalized solution.`} />
+    <>
+      <PageHero title="Contact Us" subtitle="Ready to discuss your water treatment needs? Get in touch with our expert team for a free consultation and personalized solution." />
 
-      {/* Contact Form & Info */}
-      <section className="py-12 md:py-16">
-        <div className="mx-auto max-w-6xl px-5">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
-            {/* Contact Form */}
-            <EnquiryForm />
-
-            {/* Contact Information */}
-            <div className="space-y-6">
-              <div>
-                <h2 className="mb-6 text-2xl font-semibold tracking-tight text-ink">
-                  Get in Touch
-                </h2>
-                <p className="mb-8 text-lg leading-relaxed text-slate-600">
-                  Have questions about our water treatment solutions? Our expert
-                  team is here to help. Contact us through any of the methods
-                  below, and we'll respond promptly.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                {contactInfo.map((info, index) => (
-                  <Card key={index} className="p-6">
-                    <div
-                      style={{ animationDelay: `${index * 0.1}s` }}
-                      className="flex items-start"
-                    >
-                      <div className="flex items-center justify-center flex-shrink-0 w-12 h-12 mr-4 transition-transform duration-300 transform rounded-2xl hover:scale-110 bg-brand-600">
-                        <info.icon className="w-6 h-6 text-white" />
-                      </div>
-                      <div>
-                        <h3 className="mb-2 text-lg font-semibold text-ink">
-                          {info.title}
-                        </h3>
-                        {info.details.map((detail, detailIndex) => (
-                          <p key={detailIndex} className="mb-1 text-slate-600">
-                            {detail}
-                          </p>
-                        ))}
-                        <p className="mt-2 text-sm text-slate-500">
-                          {info.description}
-                        </p>
-                      </div>
+      <section aria-labelledby="touch-heading" className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+        <div className="grid overflow-hidden rounded-[2rem] border border-slate-200 bg-white lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <Reveal>
+            <div className="flex h-full flex-col bg-lav p-8 md:p-12">
+              <h2 id="touch-heading" className="text-3xl font-bold tracking-[-0.03em] text-balance md:text-4xl">Get in Touch</h2>
+              <p className="mt-3 max-w-[48ch] text-lg text-ink/75">Have questions about our water treatment solutions? Our expert team is here to help. Contact us through any of the methods below, and we&apos;ll respond promptly.</p>
+              <ul className="mt-8 grid gap-3">
+                {contactInfo.map((c) => (
+                  <li key={c.title} className="flex items-start gap-4 rounded-2xl bg-white p-4 shadow-sm">
+                    <span aria-hidden className={`grid size-12 shrink-0 place-items-center rounded-xl ${c.tone}`}><c.icon className="size-6" /></span>
+                    <div className="min-w-0">
+                      <h3 className="font-bold">{c.title}</h3>
+                      {c.details.map((d) => (
+                        <p key={d} className="text-slate-700 break-words">{d}</p>
+                      ))}
+                      <p className="mt-1 text-sm text-slate-500">{c.description}</p>
                     </div>
-                  </Card>
+                  </li>
                 ))}
-              </div>
-
-              {/* Map Placeholder */}
-              <Card className="p-6">
-                <h3 className="mb-4 text-lg font-semibold text-ink">
-                  Visit Our Office
-                </h3>
-                <div className="relative overflow-hidden transition-transform duration-300 transform rounded-2xl hover:scale-105">
-                  <iframe
-                    title="Office Location Map"
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.3042603974366!2d77.40800687545773!3d28.618111375678035!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ceff09d3f8b0d%3A0x94f8fc7d312b15ef!2sA-4%2F5%2C%20Phase%20II%2C%20Sector%2088%2C%20Noida%2C%20Uttar%20Pradesh%20201305%2C%20India!5e0!3m2!1sen!2sin!4v1720095022006!5m2!1sen!2sin"
-                    width="100%"
-                    height="256"
-                    allowFullScreen={true}
-                    loading="lazy"
-                    className="w-full h-64 border-0"
-                  ></iframe>
-                </div>
-              </Card>
+              </ul>
             </div>
-          </div>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <div className="p-8 md:p-12"><EnquiryForm bare /></div>
+          </Reveal>
         </div>
       </section>
 
-      {/* FAQ Section */}
-      <section className="bg-slate-50 py-12 md:py-16">
-        <div className="mx-auto max-w-6xl px-5">
-          <div className="mb-12">
-            <h2 className="mb-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
-              Frequently Asked Questions
-            </h2>
-            <p className="max-w-2xl text-lg text-slate-600">
-              Find quick answers to common questions about our services and
-              processes.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-            {[
-              {
-                question: "How long does installation take?",
-                answer:
-                  "Installation time varies by system size and complexity. Residential systems typically take 1-2 days, while larger commercial or industrial systems may take several weeks.",
-              },
-              {
-                question: "Do you provide maintenance services?",
-                answer:
-                  "Yes, we offer comprehensive maintenance packages including regular inspections, filter replacements, and 24/7 emergency support to ensure optimal system performance.",
-              },
-              {
-                question: "What's included in a free consultation?",
-                answer:
-                  "Our free consultation includes water quality testing, needs assessment, system recommendations, and a detailed quote with no obligations.",
-              },
-              {
-                question: "Do you offer financing options?",
-                answer:
-                  "Yes, we provide flexible financing options for both residential and commercial customers. Contact us to discuss payment plans that fit your budget.",
-              },
-            ].map((faq, index) => (
-              <Card key={index} className="p-6">
-                <div style={{ animationDelay: `${index * 0.1}s` }}>
-                  <h3 className="mb-3 text-lg font-semibold text-ink">
-                    {faq.question}
-                  </h3>
-                  <p className="text-slate-600">{faq.answer}</p>
-                </div>
-              </Card>
-            ))}
-          </div>
+      <section aria-labelledby="map-heading" className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+        <h2 id="map-heading" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Visit Our Office</h2>
+        <div className="mt-8 overflow-hidden rounded-[2rem] border border-slate-200">
+          <iframe
+            title="Office Location Map"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.3042603974366!2d77.40800687545773!3d28.618111375678035!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ceff09d3f8b0d%3A0x94f8fc7d312b15ef!2sA-4%2F5%2C%20Phase%20II%2C%20Sector%2088%2C%20Noida%2C%20Uttar%20Pradesh%20201305%2C%20India!5e0!3m2!1sen!2sin!4v1720095022006!5m2!1sen!2sin"
+            width="100%"
+            height="380"
+            allowFullScreen={true}
+            loading="lazy"
+            className="block h-[380px] w-full border-0"
+          ></iframe>
         </div>
       </section>
-    </div>
+
+      <section aria-labelledby="faq-heading" className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+        <h2 id="faq-heading" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Frequently Asked Questions</h2>
+        <p className="mt-3 max-w-[52ch] text-lg text-ink/75">Find quick answers to common questions about our services and processes.</p>
+        <ul className="mt-10 grid gap-4 md:grid-cols-2">
+          {faqs.map((f) => (
+            <li key={f.question} className="rounded-3xl border border-slate-200 bg-white p-6 md:p-7">
+              <h3 className="text-lg font-bold">{f.question}</h3>
+              <p className="mt-2 text-slate-600">{f.answer}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
   );
-};
-
-export default Contact;
+}

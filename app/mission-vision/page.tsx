@@ -1,219 +1,97 @@
 import type { Metadata } from "next";
 import { Target, Eye, Lightbulb, Users, Globe, Leaf } from "lucide-react";
-import Card from "@/components/Card";
 import PageHero from "@/components/PageHero";
+import CtaPanel from "@/components/CtaPanel";
+import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = { title: "Mission & Vision", description: "Our mission, vision and values at Disha Water Treatments." };
 
-const MissionVision = () => {
-  const goals = [
-    {
-      icon: Users,
-      title: "Community Impact",
-      description:
-        "Provide clean water access to underserved communities through innovative and affordable solutions.",
-    },
-    {
-      icon: Globe,
-      title: "Global Reach",
-      description:
-        "Expand our operations internationally to address water challenges in developing regions.",
-    },
-    {
-      icon: Leaf,
-      title: "Environmental Stewardship",
-      description:
-        "Minimize environmental impact through sustainable practices and eco-friendly technologies.",
-    },
-    {
-      icon: Lightbulb,
-      title: "Innovation Leadership",
-      description:
-        "Lead the industry in research and development of next-generation water treatment technologies.",
-    },
-  ];
+const goals = [
+  { icon: Users, title: "Community Impact", description: "Provide clean water access to underserved communities through innovative and affordable solutions.", tone: "bg-[#e1eafa] text-band" },
+  { icon: Globe, title: "Global Reach", description: "Expand our operations internationally to address water challenges in developing regions.", tone: "bg-[#d9f2f5] text-aqua" },
+  { icon: Leaf, title: "Environmental Stewardship", description: "Minimize environmental impact through sustainable practices and eco-friendly technologies.", tone: "bg-[#fff1bf] text-ink" },
+  { icon: Lightbulb, title: "Innovation Leadership", description: "Lead the industry in research and development of next-generation water treatment technologies.", tone: "bg-[#fbe3ee] text-[#d61f8a]" },
+];
 
-  const principles = [
-    "Environmental sustainability in all operations",
-    "Transparent and ethical business practices",
-    "Continuous learning and professional development",
-    "Community engagement and social responsibility",
-    "Quality excellence without compromise",
-    "Innovation-driven solution development",
-  ];
+const principles = [
+  "Environmental sustainability in all operations",
+  "Transparent and ethical business practices",
+  "Continuous learning and professional development",
+  "Community engagement and social responsibility",
+  "Quality excellence without compromise",
+  "Innovation-driven solution development",
+];
 
+export default function MissionVision() {
   return (
-    <div>
-      {/* Hero Section */}
-      <PageHero title={"Our Mission & Vision"} subtitle={`Driven by purpose, guided by vision, and committed to creating a world where clean water is accessible to all.`} />
+    <>
+      <PageHero title="Our Mission & Vision" subtitle="Driven by purpose, guided by vision, and committed to creating a world where clean water is accessible to all." />
 
-      {/* Mission & Vision Cards */}
-      <section className="bg-slate-50 py-12 md:py-16">
-        <div className="mx-auto max-w-6xl px-5">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
-            {/* Mission */}
-            <Card className="p-8 lg:p-12">
-              <div className="flex items-center mb-6">
-                <div className="flex items-center justify-center w-16 h-16 mr-4 rounded-full bg-brand-600">
-                  <Target className="w-8 h-8 text-white" />
-                </div>
-                <h2 className="text-3xl font-semibold tracking-tight text-ink md:text-4xl">
-                  Our Mission
-                </h2>
+      <section className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+        <div className="grid gap-4 lg:grid-cols-2 lg:gap-5">
+          <Reveal className="h-full">
+            <article className="flex h-full flex-col rounded-[2rem] bg-band p-8 text-white md:p-12">
+              <Target className="size-14" strokeWidth={1.5} aria-hidden />
+              <h2 className="mt-6 text-3xl font-bold tracking-[-0.03em] md:text-4xl">Our Mission</h2>
+              <div className="mt-5 space-y-4 text-lg leading-relaxed text-white/85">
+                <p>To provide innovative, sustainable, and reliable water treatment solutions that ensure access to clean, safe water for communities, industries, and individuals worldwide.</p>
+                <p>We are committed to leveraging cutting-edge technology, environmental best practices, and expert engineering to address the growing global water challenges while maintaining the highest standards of quality and service.</p>
+                <p>Through our comprehensive range of water treatment systems, from residential purifiers to large-scale industrial plants, we strive to make a positive impact on public health, environmental protection, and sustainable development.</p>
               </div>
-              <div className="prose prose-lg text-slate-600">
-                <p className="mb-6">
-                  To provide innovative, sustainable, and reliable water
-                  treatment solutions that ensure access to clean, safe water
-                  for communities, industries, and individuals worldwide.
-                </p>
-                <p className="mb-6">
-                  We are committed to leveraging cutting-edge technology,
-                  environmental best practices, and expert engineering to
-                  address the growing global water challenges while maintaining
-                  the highest standards of quality and service.
-                </p>
-                <p>
-                  Through our comprehensive range of water treatment systems,
-                  from residential purifiers to large-scale industrial plants,
-                  we strive to make a positive impact on public health,
-                  environmental protection, and sustainable development.
-                </p>
+            </article>
+          </Reveal>
+          <Reveal delay={0.08} className="h-full">
+            <article className="flex h-full flex-col rounded-[2rem] bg-sun p-8 md:p-12">
+              <Eye className="size-14" strokeWidth={1.5} aria-hidden />
+              <h2 className="mt-6 text-3xl font-bold tracking-[-0.03em] md:text-4xl">Our Vision</h2>
+              <div className="mt-5 space-y-4 text-lg leading-relaxed text-ink/85">
+                <p>To be the global leader in water treatment innovation, creating a world where every person has access to clean, safe water, and where industrial processes operate in harmony with environmental sustainability.</p>
+                <p>We envision a future where advanced water treatment technologies are accessible, affordable, and environmentally responsible, contributing to healthier communities and a more sustainable planet.</p>
+                <p>By 2030, we aim to have positively impacted millions of lives through our water treatment solutions while setting new industry standards for innovation, sustainability, and social responsibility.</p>
               </div>
-            </Card>
-
-            {/* Vision */}
-            <Card className="p-8 lg:p-12">
-              <div className="flex items-center mb-6">
-                <div className="flex items-center justify-center w-16 h-16 mr-4 rounded-full bg-brand-600">
-                  <Eye className="w-8 h-8 text-white" />
-                </div>
-                <h2 className="text-3xl font-semibold tracking-tight text-ink md:text-4xl">
-                  Our Vision
-                </h2>
-              </div>
-              <div className="prose prose-lg text-slate-600">
-                <p className="mb-6">
-                  To be the global leader in water treatment innovation,
-                  creating a world where every person has access to clean, safe
-                  water, and where industrial processes operate in harmony with
-                  environmental sustainability.
-                </p>
-                <p className="mb-6">
-                  We envision a future where advanced water treatment
-                  technologies are accessible, affordable, and environmentally
-                  responsible, contributing to healthier communities and a more
-                  sustainable planet.
-                </p>
-                <p>
-                  By 2030, we aim to have positively impacted millions of lives
-                  through our water treatment solutions while setting new
-                  industry standards for innovation, sustainability, and social
-                  responsibility.
-                </p>
-              </div>
-            </Card>
-          </div>
+            </article>
+          </Reveal>
         </div>
       </section>
 
-      {/* Strategic Goals */}
-      <section className="py-12 md:py-16">
-        <div className="mx-auto max-w-6xl px-5">
-          <div className="mb-12">
-            <h2 className="mb-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
-              Strategic Goals
-            </h2>
-            <p className="max-w-2xl text-lg text-slate-600">
-              Our roadmap to achieving our vision through focused initiatives
-              and measurable objectives that drive meaningful change.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
-            {goals.map((goal, index) => (
-              <Card key={index} hover className="p-6 text-center">
-                <div className="flex items-center justify-center w-16 h-16 mx-auto mb-4 rounded-full bg-brand-600">
-                  <goal.icon className="w-8 h-8 text-white" />
+      <section aria-labelledby="goals-heading" className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+        <Reveal>
+          <h2 id="goals-heading" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Strategic Goals</h2>
+          <p className="mt-3 max-w-[52ch] text-lg text-ink/75">Our roadmap to achieving our vision through focused initiatives and measurable objectives that drive meaningful change.</p>
+        </Reveal>
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+          {goals.map((g, i) => (
+            <li key={g.title}>
+              <Reveal delay={i * 0.06} className="h-full">
+                <div className="flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-6">
+                  <span aria-hidden className={`grid size-14 place-items-center rounded-2xl ${g.tone}`}><g.icon className="size-7" strokeWidth={1.75} /></span>
+                  <h3 className="mt-6 text-xl font-bold tracking-[-0.01em]">{g.title}</h3>
+                  <p className="mt-2 leading-relaxed text-slate-600">{g.description}</p>
                 </div>
-                <h3 className="mb-3 text-xl font-semibold text-ink">
-                  {goal.title}
-                </h3>
-                <p className="leading-relaxed text-slate-600">
-                  {goal.description}
-                </p>
-              </Card>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="principles-heading" className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+        <div className="grid gap-10 rounded-[2rem] border border-slate-200 bg-white p-8 md:p-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
+          <div>
+            <h2 id="principles-heading" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Our Core Principles</h2>
+            <p className="mt-3 text-lg text-ink/75">The fundamental beliefs that guide our decision-making and shape our company culture every day.</p>
+          </div>
+          <ol className="grid gap-x-10 sm:grid-cols-2">
+            {principles.map((p, i) => (
+              <li key={p} className="flex items-start gap-4 border-t border-slate-200 py-5">
+                <span className="font-heading text-3xl font-extrabold leading-none text-brand-600 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-medium leading-snug">{p}</span>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      {/* Core Principles */}
-      <section className="text-white bg-band py-12 md:py-16">
-        <div className="mx-auto max-w-6xl px-5">
-          <div className="mb-12">
-            <h2 className="mb-4 text-3xl font-semibold tracking-tight md:text-4xl">
-              Our Core Principles
-            </h2>
-            <p className="max-w-3xl mx-auto text-xl text-brand-100">
-              The fundamental beliefs that guide our decision-making and shape
-              our company culture every day.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {principles.map((principle, index) => (
-              <div
-                key={index}
-                className="p-6 transition-all duration-300 bg-white rounded-2xl  backdrop-blur-sm hover:"
-              >
-                <div className="flex items-center">
-                  <div className="flex items-center justify-center flex-shrink-0 w-8 h-8 mr-4 bg-white rounded-full ">
-                    <span className="text-sm font-semibold tracking-tight">{index + 1}</span>
-                  </div>
-                  <p className="font-medium">{principle}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Commitment Statement */}
-      {/* <section className="text-white bg-slate-900 py-12 md:py-16">
-        <div className="mx-auto max-w-6xl px-5">
-          <div className="max-w-4xl mx-auto">
-            <h1 >
-              Our Commitment to You
-            </h1>
-            <p className="mb-8 text-xl leading-relaxed text-slate-300">
-              We pledge to deliver exceptional water treatment solutions that
-              not only meet your immediate needs but also contribute to a
-              sustainable future for generations to come. Every project we
-              undertake is guided by our mission, driven by our vision, and
-              executed with unwavering commitment to excellence.
-            </p>
-            <div className="grid grid-cols-1 gap-8 mt-12 md:grid-cols-3">
-              <div className="text-center">
-                <h1>
-                  100%
-                </h1>
-                <div className="text-slate-300">Quality Guarantee</div>
-              </div>
-              <div className="text-center">
-                <h1>
-                  24/7
-                </h1>
-                <div className="text-slate-300">Customer Support</div>
-              </div>
-              <div className="text-center">
-                <h1>∞</h1>
-                <div className="text-slate-300">Commitment to Excellence</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section> */}
-    </div>
+      <CtaPanel />
+    </>
   );
-};
-
-export default MissionVision;
+}

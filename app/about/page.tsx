@@ -1,167 +1,72 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Users, Target, Heart, Award } from "lucide-react";
-import Card from "@/components/Card";
 import PageHero from "@/components/PageHero";
+import CtaPanel from "@/components/CtaPanel";
+import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = { title: "About Us", description: "About Disha Water Treatments: our principles and values." };
 
+const values = [
+  { icon: Target, title: "Performance", description: "We are committed to provide our clients, the value for their money.", tone: "bg-[#e1eafa] text-band" },
+  { icon: Heart, title: "Trust", description: "We enjoy exceptionally high customer loyalty and get best marks for customer satisfaction. We are reliable, fair and honest.", tone: "bg-[#fbe3ee] text-[#d61f8a]" },
+  { icon: Users, title: "Teamwork", description: "Our dedicated team, works together to provide you only the BEST.", tone: "bg-[#d9f2f5] text-aqua" },
+  { icon: Award, title: "Innovation", description: "We constantly look for innovation that would serve our clients competitive advantage over them.", tone: "bg-[#fff1bf] text-ink" },
+];
 
-const About = () => {
-
-  const values = [
-    {
-      icon: Target,
-      title: "Performance",
-      description:
-        " We are committed to provide our clients, the value for their money.",
-    },
-    {
-      icon: Heart,
-      title: "Trust",
-      description:
-        "We enjoy exceptionally high customer loyalty and get best marks for customer satisfaction. We are reliable, fair and honest. ",
-    },
-    {
-      icon: Users,
-      title: "Teamwork",
-      description:
-        "Our dedicated team, works together to provide you only the BEST. ",
-    },
-    {
-      icon: Award,
-      title: "Innovation",
-      description:
-        "We constantly look for innovation that would serve our clients competitive advantage over them.",
-    },
-  ];
-
+export default function About() {
+  const years = new Date().getFullYear() - 2005;
   return (
-    <div>
-      {/* Hero Section */}
-      <PageHero title={"About Disha Water Treatments"} subtitle={`DWT believes in the 'I OWE YOU' principle and work hard to uphold it while joining hands with you. One of the most important facts about DWT is that about 95% of the buyers that have approached us and have eventually turned into our permanent customers.`} />
+    <>
+      <PageHero title="About Disha Water Treatments" subtitle="DWT believes in the 'I OWE YOU' principle and work hard to uphold it while joining hands with you. One of the most important facts about DWT is that about 95% of the buyers that have approached us and have eventually turned into our permanent customers." />
 
-      {/* Company Story */}
-      <section className="py-12 md:py-16">
-        <div className="mx-auto max-w-6xl px-5">
-          <div className="grid items-center grid-cols-1 gap-12 lg:grid-cols-2">
-            <div className="">
-              <h2 className="mb-6 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
-                Our Story
-              </h2>
-              <div className="prose prose-lg text-slate-600">
-                <p className="mb-6">
-                  Established in 2005, under the banner of “DISHA ENTERPRISES”
-                  (now changed to DISHA WATER TREATMENTS PVT. LTD.) has become
-                  one of the leading company in the Water Treatment business in
-                  very short span of just FIFTEEN years.
-                </p>
-                <p className="mb-6">
-                  DISHA WATER TREATMENTS PVT. LTD. is an organisation which is
-                  well equipped with latest high tech ideas. Our highly
-                  dedicated Designing & Development engineers aims at providing
-                  our clients with the high quality products which can be
-                  customized to meet there requirement at their fullest
-                  satisfaction.
-                </p>
-                <p>
-                  DISHA (DWT) is a supplier of comprehensive range of Effluent
-                  Treatment Plant, Sewage Treatment Plant, Water Treatment
-                  Plants, Reverse Osmosis System, Water Softener etc. Apart from
-                  this, we are also dealing in Chemicals which are used in above
-                  mentioned Water Treatment Plants.
-                </p>
-              </div>
+      <section className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
+          <Reveal>
+            <h2 className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Our Story</h2>
+            <div className="mt-6 space-y-5 text-lg leading-relaxed text-slate-600">
+              <p>Established in 2005, under the banner of “DISHA ENTERPRISES” (now changed to DISHA WATER TREATMENTS PVT. LTD.) has become one of the leading company in the Water Treatment business in very short span of just FIFTEEN years.</p>
+              <p>DISHA WATER TREATMENTS PVT. LTD. is an organisation which is well equipped with latest high tech ideas. Our highly dedicated Designing &amp; Development engineers aims at providing our clients with the high quality products which can be customized to meet there requirement at their fullest satisfaction.</p>
+              <p>DISHA (DWT) is a supplier of comprehensive range of Effluent Treatment Plant, Sewage Treatment Plant, Water Treatment Plants, Reverse Osmosis System, Water Softener etc. Apart from this, we are also dealing in Chemicals which are used in above mentioned Water Treatment Plants.</p>
             </div>
+          </Reveal>
+          <Reveal delay={0.08}>
             <div className="relative">
-              <img loading="lazy"
-                src="/images/stock/2280571.webp"
-                alt="Water treatment facility"
-                className="transition-transform duration-500 transform shadow-sm rounded-2xl hover:scale-105"
-              />
-              <div className="absolute p-6 bg-white shadow-sm -bottom-6 right-0 md:-right-6 rounded-2xl motion-safe:animate-bounce">
-                <div className="text-3xl font-semibold tracking-tight text-brand-600">
-                  {" "}
-                  {new Date().getFullYear() - 2005}+
-                </div>
-                <div className="text-slate-600">Years of Excellence</div>
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem]">
+                <Image src="/images/stock/2280571.webp" alt="Water treatment facility" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+              </div>
+              <div className="absolute -bottom-5 left-5 rounded-2xl border border-slate-200 bg-white px-6 py-5 shadow-lg shadow-ink/10">
+                <p className="text-4xl font-extrabold tracking-tight text-brand-600 tabular-nums">{years}+</p>
+                <p className="mt-1 text-sm font-medium text-slate-600">Years of Excellence</p>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* Our Values */}
-      <section className="bg-slate-50 py-12 md:py-16">
-        <div className="mx-auto max-w-6xl px-5">
-          <div className="mb-12">
-            <h2 className="mb-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
-              Our Core Values
-            </h2>
-            <p className="max-w-2xl text-lg text-slate-600">
-              These fundamental principles guide everything we do and shape our
-              approach to delivering exceptional water treatment solutions.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
-            {values.map((value, index) => (
-              <div key={index} style={{ animationDelay: `${index * 0.1}s` }}>
-                <Card hover className="p-6 text-center h-72">
-                  <div className="flex items-center justify-center w-16 h-16 mx-auto mb-4 transition-transform duration-300 transform rounded-full hover:scale-110 bg-brand-600">
-                    <value.icon className="w-8 h-8 text-white" />
+      <section aria-labelledby="values-heading" className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+        <div className="rounded-[2rem] bg-lav p-8 md:p-12">
+          <h2 id="values-heading" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Our Core Values</h2>
+          <p className="mt-3 max-w-[52ch] text-lg text-ink/75">These fundamental principles guide everything we do and shape our approach to delivering exceptional water treatment solutions.</p>
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2">
+            {values.map((v, i) => (
+              <li key={v.title}>
+                <Reveal delay={i * 0.06} className="h-full">
+                  <div className="flex h-full gap-5 rounded-3xl border border-slate-200 bg-white p-6 md:p-7">
+                    <span aria-hidden className={`grid size-14 shrink-0 place-items-center rounded-2xl ${v.tone}`}><v.icon className="size-7" strokeWidth={1.75} /></span>
+                    <div>
+                      <h3 className="text-xl font-bold tracking-[-0.01em]">{v.title}</h3>
+                      <p className="mt-1.5 leading-relaxed text-slate-600">{v.description}</p>
+                    </div>
                   </div>
-                  <h3 className="mb-3 text-xl font-semibold text-ink">
-                    {value.title}
-                  </h3>
-                  <p className="leading-relaxed text-slate-600">
-                    {value.description}
-                  </p>
-                </Card>
-              </div>
+                </Reveal>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-
-      {/* Certifications & Awards */}
-      {/* <section className="text-white bg-brand-600 py-12 md:py-16">
-        <div className="mx-auto max-w-6xl px-5">
-          <div className="mb-12">
-            <h2 className="mb-4 text-3xl font-semibold tracking-tight md:text-4xl">
-              Certifications & Recognition
-            </h2>
-            <p className="max-w-3xl mx-auto text-xl text-brand-100">
-              Our commitment to excellence has been recognized by industry
-              leaders and regulatory bodies worldwide.
-            </p>
-          </div>
-          <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
-            {[
-              { title: "ISO 9001:2015", subtitle: "Quality Management" },
-              { title: "ISO 14001:2015", subtitle: "Environmental Management" },
-              { title: "EPA Certified", subtitle: "Environmental Protection" },
-              {
-                title: "Industry Leader",
-                subtitle: "Water Treatment Excellence",
-              },
-            ].map((cert, index) => (
-              <div
-                key={index}
-                className="text-center"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                <div className="flex items-center justify-center w-16 h-16 mx-auto mb-4 transition-transform duration-300 transform bg-white rounded-full  hover:scale-110">
-                  <Award className="w-8 h-8" />
-                </div>
-                <h3 className="mb-2 font-semibold">{cert.title}</h3>
-                <p className="text-sm text-brand-100">{cert.subtitle}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section> */}
-    </div>
+      <CtaPanel />
+    </>
   );
-};
-
-export default About;
+}

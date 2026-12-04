@@ -1,7 +1,9 @@
 // REVIEW COPY: drafted from existing site wording only; owner to confirm before publishing.
 import type { Metadata } from "next";
+import { Plus, Phone } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import Button from "@/components/Button";
+import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "FAQ",
@@ -27,17 +29,33 @@ export default function FAQ() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <PageHero eyebrow="FAQ" title="Frequently asked questions" subtitle="Quick answers before you get in touch." />
-      <section className="max-w-3xl px-5 mx-auto py-12 md:py-16">
-        <div className="space-y-3">
-          {faqs.map((f) => (
-            <details key={f.q} className="p-5 bg-white border group rounded-2xl border-slate-200 open:shadow-sm">
-              <summary className="font-semibold cursor-pointer text-ink">{f.q}</summary>
-              <p className="mt-3 text-slate-600">{f.a}</p>
-            </details>
-          ))}
+      <PageHero title="Frequently asked questions" subtitle="Quick answers before you get in touch." />
+
+      <section className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
+          <aside className="lg:sticky lg:top-28 lg:self-start">
+            <div className="rounded-3xl bg-lav p-7">
+              <h2 className="text-2xl font-bold tracking-[-0.02em]">Still have a question?</h2>
+              <p className="mt-2 text-ink/75">Our team replies within 24 hours.</p>
+              <a href={`tel:${SITE.phone[0].replace(/\s/g, "")}`} className="mt-6 flex items-center gap-3 rounded-2xl bg-white p-4 font-semibold shadow-sm hover:shadow-md">
+                <span aria-hidden className="grid size-11 place-items-center rounded-xl bg-[#d9f2f5] text-aqua"><Phone className="size-5" /></span>
+                {SITE.phone[0]}
+              </a>
+              <Button href="/contact" variant="outline" className="mt-3 w-full">Contact us</Button>
+            </div>
+          </aside>
+          <div className="grid gap-3">
+            {faqs.map((f, i) => (
+              <details key={f.q} open={i === 0} className="group rounded-3xl border border-slate-200 bg-white p-6 open:border-brand-200">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold [&::-webkit-details-marker]:hidden">
+                  {f.q}
+                  <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-600"><Plus className="size-5 transition-transform group-open:rotate-45" /></span>
+                </summary>
+                <p className="mt-3 max-w-[60ch] leading-relaxed text-slate-600">{f.a}</p>
+              </details>
+            ))}
+          </div>
         </div>
-        <div className="mt-12 text-center"><Button href="/contact" variant="outline" size="lg">Still have a question? Contact us</Button></div>
       </section>
     </>
   );
