@@ -55,7 +55,7 @@ export default function Home() {
   return (
     <>
       <section className="drift relative bg-[linear-gradient(115deg,#f7f9fc_35%,#eaf1fd_70%,#d6e9f8_100%)]">
-        <div className="mx-auto grid min-h-[min(100dvh-4.5rem,40rem)] max-w-6xl items-center gap-12 px-5 py-8 md:py-12 lg:grid-cols-2 lg:gap-16">
+        <div className="mx-auto grid min-h-[min(100dvh-4.5rem,40rem)] max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-12 px-5 py-8 md:py-12 lg:grid-cols-2 lg:gap-16">
           <div>
             <p className="anim-rise mb-5 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-sm font-semibold">
               <span aria-hidden className="size-2 rounded-full bg-[#6cc24a]" />
@@ -76,8 +76,8 @@ export default function Home() {
               <Button href="/previous-works" size="lg" variant="outline" className="!border-brand-600 !text-brand-600 hover:!bg-brand-50">View Our Work</Button>
             </div>
           </div>
-          <div className="grid gap-3 sm:gap-4 lg:ml-auto lg:w-full lg:max-w-[28rem]">
-            <ul aria-hidden className="grid grid-cols-2 grid-rows-2 gap-3 sm:gap-4">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:gap-4 lg:ml-auto lg:w-full lg:max-w-[28rem]">
+            <ul aria-hidden className="grid grid-cols-[repeat(2,minmax(0,1fr))] grid-rows-2 gap-3 sm:gap-4">
               {tiles.map((t, i) => (
                 <li key={t.label} className={`anim-pop ${t.area}`} style={{ "--d": `${350 + i * 130}ms` } as CSSProperties}>
                   <div className={`bob flex h-full flex-col justify-between rounded-3xl p-5 sm:p-6 ${t.tone} ${t.area.includes("row-span-2") ? "min-h-72" : "min-h-36 sm:min-h-44"}`} style={{ "--d": `${-i * 1.7}s` } as CSSProperties}>
