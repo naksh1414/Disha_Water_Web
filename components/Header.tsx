@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, X, Droplets } from "lucide-react";
-import { NAV_GROUPS, ALL_LINKS } from "@/lib/nav";
+import { NAV_GROUPS } from "@/lib/nav";
 import { SITE } from "@/lib/site";
 import Button from "./Button";
 
@@ -80,10 +80,26 @@ export default function Header() {
 
         {open && (
           <nav id="mobile-nav" className="flex flex-col pb-4 lg:hidden" aria-label="Mobile">
-            {ALL_LINKS.map((i) => (
-              <Link key={i.href} href={i.href} onClick={() => setOpen(false)} aria-current={active(i.href) ? "page" : undefined}
-                className={`${link} border-b border-slate-200`}>{i.name}</Link>
-            ))}
+            {NAV_GROUPS.map((g) =>
+              g.items ? (
+                <details key={g.name} className="border-b group border-slate-200" open={g.items.some((i) => active(i.href))}>
+                  <summary className={`${link} flex cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden`}>
+                    {g.name}
+                    <ChevronDown aria-hidden className="size-4 transition-transform group-open:rotate-180" />
+                  </summary>
+                  <ul className="pb-2 pl-3">
+                    {g.items.map((i) => (
+                      <li key={i.href}>
+                        <Link href={i.href} onClick={() => setOpen(false)} aria-current={active(i.href) ? "page" : undefined} className={`${link} block !py-2.5 !text-[15px]`}>{i.name}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              ) : (
+                <Link key={g.name} href={g.href!} onClick={() => setOpen(false)} aria-current={active(g.href!) ? "page" : undefined} className={`${link} border-b border-slate-200`}>{g.name}</Link>
+              ),
+            )}
+            <Link href="/contact" onClick={() => setOpen(false)} aria-current={active("/contact") ? "page" : undefined} className={`${link} border-b border-slate-200`}>Contact</Link>
             <Button href="/quote" className="mt-4">Request a Quote</Button>
           </nav>
         )}
