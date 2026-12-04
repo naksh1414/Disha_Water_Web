@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Droplets } from "lucide-react";
 import Button from "@/components/Button";
+import PasswordInput from "@/components/admin/PasswordInput";
 
 export default function Login() {
   const router = useRouter();
@@ -34,7 +35,7 @@ export default function Login() {
         <label className="mt-6 block text-sm font-medium" htmlFor="email">Email</label>
         <input id="email" name="email" type="email" autoComplete="username" required className={`${input} mt-1.5`} />
         <label className="mt-4 block text-sm font-medium" htmlFor="password">Password</label>
-        <input id="password" name="password" type="password" autoComplete="current-password" required className={`${input} mt-1.5`} />
+        <div className="mt-1.5"><PasswordInput id="password" name="password" autoComplete="current-password" /></div>
         {error && <p role="alert" className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
         <Button type="submit" disabled={busy} className="mt-6 w-full" size="lg">{busy ? "Signing in..." : "Sign in"}</Button>
       </form>
