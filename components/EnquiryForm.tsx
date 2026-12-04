@@ -45,21 +45,18 @@ export default function EnquiryForm({ title = "Send Us a Message", bare = false 
     setSubmitStatus("idle");
 
     try {
-      const result = await sendEnquiry(formData);
-
-      if (result.status === 200) {
-        setSubmitStatus("success");
-        setFormData({
-          name: "",
-          email: "",
-          phone: "",
-          company: "",
-          service: "",
-          message: "",
-        });
-      }
+      await sendEnquiry(formData);
+      setSubmitStatus("success");
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        company: "",
+        service: "",
+        message: "",
+      });
     } catch (error) {
-      console.error("EmailJS error:", error);
+      console.error("Enquiry error:", error);
       setSubmitStatus("error");
     } finally {
       setIsSubmitting(false);
