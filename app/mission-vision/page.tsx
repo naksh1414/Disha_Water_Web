@@ -49,7 +49,7 @@ const MissionVision = () => {
 
       {/* Mission & Vision Cards */}
       <section className="py-16 lg:py-24 bg-slate-50">
-        <div className="px-5">
+        <div className="mx-auto max-w-6xl px-5">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
             {/* Mission */}
             <Card className="p-8 lg:p-12">
@@ -119,7 +119,7 @@ const MissionVision = () => {
 
       {/* Strategic Goals */}
       <section className="py-16 lg:py-24">
-        <div className="px-5">
+        <div className="mx-auto max-w-6xl px-5">
           <div className="mb-12">
             <h2 className="mb-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
               Strategic Goals
@@ -149,7 +149,7 @@ const MissionVision = () => {
 
       {/* Core Principles */}
       <section className="py-16 text-white lg:py-24 bg-band">
-        <div className="px-5">
+        <div className="mx-auto max-w-6xl px-5">
           <div className="mb-12">
             <h2 className="mb-4 text-3xl font-semibold tracking-tight md:text-4xl">
               Our Core Principles
@@ -179,7 +179,7 @@ const MissionVision = () => {
 
       {/* Commitment Statement */}
       {/* <section className="py-16 text-white bg-slate-900 lg:py-24">
-        <div className="px-5">
+        <div className="mx-auto max-w-6xl px-5">
           <div className="max-w-4xl mx-auto">
             <h1 >
               Our Commitment to You

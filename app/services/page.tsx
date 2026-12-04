@@ -196,6 +196,13 @@ const Services = () => {
     },
   ];
 
+  const groups = [
+    { name: "Engineering & Design", tone: "bg-[#e1eafa]", titles: ["Mechanical Design", "Electricity & Instrumentation Design", "Basic / Detailed Engineering", "Design & Engineering", "Project Development"] },
+    { name: "Supply & Construction", tone: "bg-[#d9f2f5]", titles: ["Procurement", "Equipment Supply", "Supply of Fabricated Components", "General Contracting", "Construction & Erection", "Erection & Commissioning", "Site Supervision", "Project Management"] },
+    { name: "Operation & Support", tone: "bg-[#fff1bf]", titles: ["Start-up & Commissioning", "Operation & Maintenance", "O&M Contracts", "Operator Training", "Upgradation & Automation of Plant", "Electricity, Instrumentation & Control", "Inspection"] },
+    { name: "Projects, Studies & Consultancy", tone: "bg-lav", titles: ["BOT (O) Projects", "Build-Own-Operate-Maintain/Transfer (BOO/T) Projects", "Water Management Surveys", "R&D, Treatability & Pilot Plant Studies", "Plant & Process Audits", "Environmental Management Systems & ISO 14000 Consultancy"] },
+  ];
+
   const additionalServices = [
     {
       icon: Settings,
@@ -230,7 +237,7 @@ const Services = () => {
 
       {/* Main Services */}
       <section className="py-16 lg:py-24">
-        <div className="px-5">
+        <div className="mx-auto max-w-6xl px-5">
           <div className="mb-12">
             <h2 className="mb-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
               Core Services
@@ -241,15 +248,22 @@ const Services = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
-            {mainServices.map((service, index) => (
-              <div key={index} className="flex gap-4 py-6 border-t border-slate-200">
-                <service.icon className="w-6 h-6 mt-0.5 text-brand-600 shrink-0" aria-hidden />
-                <div>
-                  <h3 className="font-semibold text-ink">{service.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-slate-600">{service.description}</p>
-                </div>
-              </div>
+          <div className="grid gap-4 md:grid-cols-2 md:gap-5">
+            {groups.map((g) => (
+              <section key={g.name} aria-label={g.name} className={`rounded-3xl p-7 md:p-9 ${g.tone}`}>
+                <h3 className="text-2xl font-bold tracking-[-0.02em]">{g.name}</h3>
+                <ul className="mt-5 divide-y divide-ink/10">
+                  {mainServices.filter((x) => g.titles.includes(x.title)).map((service) => (
+                    <li key={service.title} className="flex gap-4 py-4">
+                      <span aria-hidden className="grid bg-white rounded-xl size-10 shrink-0 place-items-center text-brand-600"><service.icon className="size-5" /></span>
+                      <div>
+                        <h4 className="font-semibold leading-snug">{service.title}</h4>
+                        <p className="mt-1 text-sm leading-relaxed text-ink/70">{service.description}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </section>
             ))}
           </div>
         </div>
@@ -257,7 +271,7 @@ const Services = () => {
 
       {/* Additional Services */}
       <section className="py-16 lg:py-20 bg-slate-50">
-        <div className="px-5">
+        <div className="mx-auto max-w-6xl px-5">
           <div className="mb-12">
             <h2 className="mb-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
               Additional Services
@@ -283,7 +297,7 @@ const Services = () => {
 
       {/* Process Section */}
       <section className="py-16 lg:py-20">
-        <div className="px-5">
+        <div className="mx-auto max-w-6xl px-5">
           <div className="mb-12">
             <h2 className="mb-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
               Our Process
@@ -330,7 +344,7 @@ const Services = () => {
 
       {/* CTA Section */}
       <section className="py-16 text-white lg:py-24 bg-band">
-        <div className="px-5">
+        <div className="mx-auto max-w-6xl px-5">
           <h2 className="mb-4 text-3xl font-semibold tracking-tight md:text-4xl">
             Ready to Get Started?
           </h2>
