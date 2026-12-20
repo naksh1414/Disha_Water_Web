@@ -3,7 +3,7 @@ import { requireAdmin, type AdminSession } from "@/lib/auth/require-admin";
 import { isCrossOrigin } from "@/lib/request";
 import type { ZodType } from "zod";
 
-export const SINGULAR = { products: "product", projects: "project", testimonials: "testimonial", certificates: "certificate", videos: "video", services: "service", industries: "industry" } as const;
+export const SINGULAR = { products: "product", projects: "project", testimonials: "testimonial", certificates: "certificate", videos: "video", services: "service", industries: "industry", gallery: "photo" } as const;
 
 // Shared preamble for every admin write: signed in, same origin.
 export async function guardWrite(request: Request): Promise<AdminSession | Response> {

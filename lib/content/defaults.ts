@@ -1,5 +1,5 @@
 // Built-in content: shown when there is no database, and the source for `npm run seed`.
-import type { CertificateInput, IndustryInput, ProductInput, ServiceInput, ProjectInput, SettingsInput } from "./schemas";
+import type { CertificateInput, GalleryPhotoInput, IndustryInput, ProductInput, ServiceInput, ProjectInput, SettingsInput } from "./schemas";
 
 export const defaultProducts: ProductInput[] = [
   {
@@ -262,3 +262,17 @@ export const defaultIndustries: IndustryInput[] = [
   { title: "Commercial", text: "Purification and treatment systems for offices and commercial buildings, with maintenance and support.", image: "/images/stock/2280571.webp" },
   { title: "Residential", text: "Home water purifiers with genuine replacement components, and sewage treatment for housing societies.", image: "/images/stock/416528.webp" },
 ].map((r) => ({ order: 0, published: true, ...r })) as IndustryInput[];
+
+export const defaultGallery: GalleryPhotoInput[] = [
+  { image: "/gallery/01.webp", alt: "Treatment plant settling tanks" },
+  { image: "/gallery/02.webp", alt: "Tank with inclined screen" },
+  { image: "/gallery/03.webp", alt: "Aeration tank with dosing pipework" },
+  { image: "/gallery/04.webp", alt: "Covered treatment tank" },
+  { image: "/gallery/05.webp", alt: "Pumps and pipework at the plant" },
+  { image: "/gallery/06.webp", alt: "Treatment tank with green walkway" },
+  { image: "/gallery/07.webp", alt: "Plant units on the hillside" },
+  { image: "/gallery/08.webp", alt: "Concrete chamber with outlet pipe" },
+  { image: "/gallery/09.webp", alt: "Clarifier tank" },
+  { image: "/gallery/10.webp", alt: "Tank with control panel" },
+  { image: "/gallery/11.webp", alt: "Blue pressure filters" },
+].map((r) => ({ order: 0, published: true, ...r })) as GalleryPhotoInput[];

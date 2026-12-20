@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { BarChart3, Boxes, Briefcase, Gauge, Inbox, KeyRound, LogOut, MessageSquareQuote, ScrollText, FileBadge, Video, Wrench, Factory, Settings, ExternalLink } from "lucide-react";
+import { BarChart3, Boxes, Briefcase, Gauge, Inbox, KeyRound, LogOut, MessageSquareQuote, ScrollText, FileBadge, Video, Images, Wrench, Factory, Settings, ExternalLink } from "lucide-react";
 
 const groups = [
   { title: "", links: [{ href: "/admin", label: "Dashboard", icon: Gauge }] },
@@ -14,6 +14,7 @@ const groups = [
       { href: "/admin/products", label: "Products", icon: Boxes },
       { href: "/admin/projects", label: "Previous works", icon: Briefcase },
       { href: "/admin/certificates", label: "Certificates", icon: FileBadge },
+      { href: "/admin/gallery", label: "Photo gallery", icon: Images },
       { href: "/admin/videos", label: "Videos", icon: Video },
       { href: "/admin/testimonials", label: "Testimonials", icon: MessageSquareQuote },
       { href: "/admin/settings", label: "Site numbers", icon: Settings },

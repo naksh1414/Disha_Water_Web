@@ -59,6 +59,13 @@ export const industrySchema = z.object({
   published: z.boolean().default(true),
 });
 
+export const galleryPhotoSchema = z.object({
+  image: z.string().trim().min(1).max(500).refine((s) => s.startsWith("/") || /^https:\/\//.test(s), "Image must be a path or https URL"),
+  alt: optional,
+  order: z.number().int().min(0).max(10000).default(0),
+  published: z.boolean().default(true),
+});
+
 export const certificateSchema = z.object({
   title: short,
   client: optional,
@@ -99,6 +106,7 @@ export type TestimonialInput = z.infer<typeof testimonialSchema>;
 export type VideoInput = z.infer<typeof videoSchema>;
 export type ServiceInput = z.infer<typeof serviceSchema>;
 export type IndustryInput = z.infer<typeof industrySchema>;
+export type GalleryPhotoInput = z.infer<typeof galleryPhotoSchema>;
 export type CertificateInput = z.infer<typeof certificateSchema>;
 export type SettingsInput = z.infer<typeof settingsSchema>;
 export type WithId<T> = T & { id: string };
@@ -108,4 +116,5 @@ export type Testimonial = WithId<TestimonialInput>;
 export type Certificate = WithId<CertificateInput>;
 export type Video = WithId<VideoInput>;
 export type Service = WithId<ServiceInput>;
+export type GalleryPhoto = WithId<GalleryPhotoInput>;
 export type Industry = WithId<IndustryInput>;

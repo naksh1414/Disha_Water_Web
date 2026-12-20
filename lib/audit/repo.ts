@@ -27,6 +27,9 @@ export type AuditAction =
   | 'industry_created'
   | 'industry_updated'
   | 'industry_deleted'
+  | 'photo_created'
+  | 'photo_updated'
+  | 'photo_deleted'
   | 'settings_updated'
   | 'enquiry_updated'
 

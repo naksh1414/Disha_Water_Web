@@ -9,7 +9,7 @@ import { Reveal } from "@/components/Reveal";
 import { SITE } from "@/lib/site";
 import PhotoGallery from "@/components/PhotoGallery";
 import VideoSection from "@/components/VideoSection";
-import { getSettings } from "@/lib/content/store";
+import { getGallery, getSettings } from "@/lib/content/store";
 import { getAllVideos } from "@/lib/content/youtube";
 
 export const dynamic = "force-dynamic";
@@ -50,7 +50,7 @@ const headline = "Clean water for homes, industry and cities.";
 const wrap = "mx-auto max-w-6xl px-5 py-8 md:py-10";
 
 export default async function Home() {
-  const [settings, { videos }] = await Promise.all([getSettings(), getAllVideos()]);
+  const [settings, { videos }, gallery] = await Promise.all([getSettings(), getAllVideos(), getGallery()]);
   const stats = settings.homeStats;
   return (
     <>
@@ -176,7 +176,7 @@ export default async function Home() {
 
       <VideoSection videos={videos} channel={settings.youtubeChannel} />
 
-      <PhotoGallery />
+      <PhotoGallery photos={gallery} />
 
       <section id="contact" aria-labelledby="contact-heading" className={wrap}>
         <div className="grid overflow-hidden rounded-[2rem] border border-slate-200 bg-white lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
