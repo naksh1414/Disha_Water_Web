@@ -1,9 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    formats: ["image/avif", "image/webp"],
-    // Admin uploads in production are stored on Cloudflare R2 and served from R2_PUBLIC_URL.
-    remotePatterns: process.env.R2_PUBLIC_URL ? [{ protocol: "https", hostname: new URL(process.env.R2_PUBLIC_URL).hostname }] : [],
+    // Vercel's image optimizer has a monthly quota (Hobby) and answers 402 OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED once it is used up.
+    // Photos are already resized WebP, and R2 uploads are served straight from R2_PUBLIC_URL, so they are served as they are.
+    unoptimized: true,
   },
 };
 export default nextConfig;
