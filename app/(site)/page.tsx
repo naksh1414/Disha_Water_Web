@@ -4,10 +4,11 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { ArrowRight, ArrowUpRight, CheckCircle, Users, Award, Zap, Shield, Waves, Droplets, Factory, Phone } from "lucide-react";
 import Button from "@/components/Button";
+import CertificateCarousel from "@/components/CertificateCarousel";
 import EnquiryForm from "@/components/EnquiryForm";
 import { Reveal } from "@/components/Reveal";
 import { SITE } from "@/lib/site";
-import { getSettings } from "@/lib/content/store";
+import { getCertificates, getSettings } from "@/lib/content/store";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -23,9 +24,9 @@ const features = [
 ];
 
 const services = [
-  { icon: Factory, title: "Industrial Water Treatment", description: "Comprehensive water treatment plants for industrial and municipal applications with cutting-edge technology.", tone: "bg-[#e1eafa] hover:bg-[#d3e0f6]", mark: "text-band" },
-  { icon: Waves, title: "Advanced Sewage Treatment", description: "State-of-the-art sewage treatment systems ensuring environmental compliance and sustainability.", tone: "bg-[#d9f2f5] hover:bg-[#c5eaef]", mark: "text-aqua" },
-  { icon: Droplets, title: "Premium Water Purifiers", description: "High-performance home and office purification systems with genuine replacement components.", tone: "bg-[#fff1bf] hover:bg-[#ffe99a]", mark: "text-ink" },
+  { icon: Factory, title: "Industrial Water Treatment", description: "Comprehensive water treatment plants for industrial and municipal applications with cutting-edge technology.", tone: "bg-[#dcecf4] hover:bg-[#c8dfeb]", mark: "text-band" },
+  { icon: Waves, title: "Advanced Sewage Treatment", description: "State-of-the-art sewage treatment systems ensuring environmental compliance and sustainability.", tone: "bg-[#cfe5ef] hover:bg-[#bcd9e6]", mark: "text-aqua" },
+  { icon: Droplets, title: "Premium Water Purifiers", description: "High-performance home and office purification systems with genuine replacement components.", tone: "bg-[#bfdfec] hover:bg-[#a2d2e3]", mark: "text-ink" },
 ];
 
 const pillars = [
@@ -44,18 +45,18 @@ const tiles = [
 ];
 
 const headline = "Clean water for homes, industry and cities.";
-const wrap = "mx-auto max-w-6xl px-5 py-12 md:py-16";
+const wrap = "mx-auto max-w-6xl px-5 py-8 md:py-10";
 
 export default async function Home() {
-  const settings = await getSettings();
+  const [settings, certificates] = await Promise.all([getSettings(), getCertificates()]);
   const stats = settings.homeStats;
   return (
     <>
-      <section className="drift relative bg-[linear-gradient(115deg,#f7f9fc_35%,#eaf1fd_70%,#d6e9f8_100%)]">
-        <div className="mx-auto grid min-h-[min(100dvh-4.5rem,40rem)] max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-12 px-5 py-12 md:py-16 lg:grid-cols-2 lg:gap-16">
+      <section className="drift relative bg-[linear-gradient(115deg,#f4f9fb_35%,#e3f1f7_70%,#cfe5ef_100%)]">
+        <div className="mx-auto grid min-h-[min(100dvh-4.5rem,40rem)] max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-12 px-5 py-8 md:py-10 lg:grid-cols-2 lg:gap-16">
           <div>
             <p className="anim-rise mb-5 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-sm font-semibold">
-              <span aria-hidden className="size-2 rounded-full bg-[#6cc24a]" />
+              <span aria-hidden className="size-2 rounded-full bg-[#509dc1]" />
               ISO Certified Quality
             </p>
             <h1 className="text-[2.5rem] leading-[1.02] font-extrabold tracking-[-0.04em] text-balance sm:text-5xl md:text-6xl">
@@ -168,7 +169,7 @@ export default async function Home() {
             <div className="grid gap-x-8 gap-y-8 mt-10 sm:grid-cols-2">
               {pillars.map((p) => (
                 <div key={p.title} className="flex gap-4">
-                  <span aria-hidden className="flex items-center justify-center size-12 shrink-0 rounded-xl bg-[#d9f2f5] text-aqua"><p.icon className="size-6" /></span>
+                  <span aria-hidden className="flex items-center justify-center size-12 shrink-0 rounded-xl bg-[#cfe5ef] text-aqua"><p.icon className="size-6" /></span>
                   <div>
                     <h3 className="text-lg font-bold">{p.title}</h3>
                     <p className="mt-1 text-slate-600">{p.desc}</p>
@@ -183,9 +184,11 @@ export default async function Home() {
         </div>
       </section>
 
+      <CertificateCarousel certificates={certificates} />
+
       <section id="contact" aria-labelledby="contact-heading" className={wrap}>
         <div className="grid overflow-hidden rounded-[2rem] border border-slate-200 bg-white lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-          <Reveal>
+          <Reveal direction="left">
             <div className="flex flex-col h-full p-8 bg-lav md:p-12">
               <h2 id="contact-heading" className="text-3xl font-bold tracking-[-0.03em] text-balance md:text-4xl">Ready to Transform Your Water Systems?</h2>
               <p className="mt-3 max-w-[48ch] text-base text-ink/75 md:text-lg">Connect with our water treatment experts today and discover how Disha Water Treatment can revolutionize your water infrastructure with sustainable, cutting-edge solutions.</p>
@@ -195,7 +198,7 @@ export default async function Home() {
                 ))}
               </ul>
               <a href={`tel:${settings.phones[0].replace(/\s/g, "")}`} className="flex items-center gap-4 p-4 mt-10 transition-shadow bg-white shadow-sm group rounded-2xl hover:shadow-md lg:mt-auto">
-                <span aria-hidden className="flex items-center justify-center size-12 shrink-0 rounded-xl bg-[#d9f2f5] text-aqua"><Phone className="size-6" /></span>
+                <span aria-hidden className="flex items-center justify-center size-12 shrink-0 rounded-xl bg-[#cfe5ef] text-aqua"><Phone className="size-6" /></span>
                 <span>
                   <span className="block font-semibold">{settings.phones[0]}</span>
                   <span className="block text-sm text-slate-600">Prefer to talk? Call us.</span>
@@ -203,7 +206,7 @@ export default async function Home() {
               </a>
             </div>
           </Reveal>
-          <Reveal delay={0.08}>
+          <Reveal direction="right" delay={0.08}>
             <div className="p-8 md:p-12"><EnquiryForm title="Schedule Consultation" bare source="home" /></div>
           </Reveal>
         </div>

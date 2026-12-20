@@ -1,13 +1,14 @@
 import { ObjectId } from "mongodb";
 import { getDb, hasDb, noteDbFailure } from "@/lib/db/mongo";
-import { defaultProducts, defaultProjects, defaultSettings } from "./defaults";
-import { productSchema, projectSchema, settingsSchema, testimonialSchema, type Product, type Project, type SettingsInput, type Testimonial, type WithId } from "./schemas";
+import { defaultCertificates, defaultProducts, defaultProjects, defaultSettings } from "./defaults";
+import { certificateSchema, productSchema, projectSchema, settingsSchema, testimonialSchema, type Certificate, type Product, type Project, type SettingsInput, type Testimonial, type WithId } from "./schemas";
 import type { ZodType } from "zod";
 
 // kind -> collection, schema and built-in fallback. Anything not listed here is not reachable from the admin API.
 export const KINDS = {
   products: { schema: productSchema as ZodType<Record<string, unknown>>, defaults: defaultProducts as Record<string, unknown>[] },
   projects: { schema: projectSchema as ZodType<Record<string, unknown>>, defaults: defaultProjects as Record<string, unknown>[] },
+  certificates: { schema: certificateSchema as ZodType<Record<string, unknown>>, defaults: defaultCertificates as Record<string, unknown>[] },
   testimonials: { schema: testimonialSchema as ZodType<Record<string, unknown>>, defaults: [] as Record<string, unknown>[] },
 } as const;
 export type Kind = keyof typeof KINDS;
@@ -39,6 +40,38 @@ async function readPublished<T>(kind: Kind): Promise<WithId<T>[]> {
 
 export const getProducts = () => readPublished<Product>("products");
 export const getProjects = () => readPublished<Project>("projects");
+// Cursor pagination over (order, _id): a cursor is "<order>:<id>" and the next page is everything after it.
+// Without a database the built-in rows are paged the same way, using their position as the id.
+export async function getCertificatesPage(cursor: string | null, limit: number): Promise<{ items: Certificate[]; nextCursor: string | null; total: number }> {
+  const m = cursor?.match(/^(\d+):([\w-]+)$/);
+  const after = m ? { order: Number(m[1]), id: m[2] } : null;
+  const cut = (rows: Certificate[], total: number) => ({ items: rows.slice(0, limit), nextCursor: rows.length > limit ? `${rows[limit - 1].order}:${rows[limit - 1].id}` : null, total });
+  const fallback = () => {
+    const rows = withDefaultIds<Certificate>(KINDS.certificates.defaults.filter((d) => d.published !== false));
+    const total = rows.length;
+    const pos = (r: Certificate) => Number(r.id.replace("default-", ""));
+    return cut(rows.filter((r) => !after || r.order > after.order || (r.order === after.order && pos(r) > Number(after.id.replace("default-", "")))), total);
+  };
+  if (!hasDb()) return fallback();
+  try {
+    const db = await getDb();
+    const filter: Record<string, unknown> = { published: true };
+    if (after) {
+      const _id = oid(after.id);
+      if (!_id) return { items: [], nextCursor: null, total: 0 };
+      filter.$or = [{ order: { $gt: after.order } }, { order: after.order, _id: { $gt: _id } }];
+    }
+    const docs = await db.collection("certificates").find(filter).sort({ order: 1, _id: 1 }).limit(limit + 1).toArray();
+    if (docs.length === 0 && !after && !(await db.collection("meta").findOne({ _id: "seeded:certificates" as never }))) return fallback();
+    return cut(docs.map((d) => withId<Certificate>(d as never)), await db.collection("certificates").countDocuments({ published: true }));
+  } catch (e) {
+    noteDbFailure();
+    console.error("content: certificates page read failed, using built-in content:", e instanceof Error ? e.message : "unknown error");
+    return fallback();
+  }
+}
+
+export const getCertificates = () => readPublished<Certificate>("certificates");
 export const getTestimonials = () => readPublished<Testimonial>("testimonials");
 
 export async function getSettings(): Promise<SettingsInput> {

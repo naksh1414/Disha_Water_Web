@@ -1,9 +1,10 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Menu, X, Droplets } from "lucide-react";
-import { NAV_GROUPS, NAV_LINK } from "@/lib/nav";
+import { ChevronDown, Menu, X } from "lucide-react";
+import { NAV_GROUPS, NAV_LINKS } from "@/lib/nav";
 import { SITE } from "@/lib/site";
 import Button from "./Button";
 
@@ -74,13 +75,12 @@ export default function Header() {
       <div className="px-5 mx-auto max-w-6xl">
         <div className="flex items-center justify-between h-[68px]">
           <Link href="/" className="flex items-center gap-2.5 group" onClick={() => setOpen(false)}>
-            <span className="grid text-white transition-transform size-10 rounded-xl place-items-center bg-brand-600 group-hover:-rotate-3"><Droplets className="size-5" aria-hidden /></span>
-            <span className="font-heading text-lg font-extrabold leading-none tracking-tight">{SITE.short}</span>
+            <Image src="/logo.png" alt={SITE.name} width={231} height={130} priority className="h-[60px] w-auto" />
           </Link>
 
           <nav className="hidden gap-8 lg:flex" aria-label="Main">
             <MegaMenu pathname={pathname} />
-            <Link href={NAV_LINK.href} aria-current={active(NAV_LINK.href) ? "page" : undefined} className={link}>{NAV_LINK.name}</Link>
+            {NAV_LINKS.map((l) => <Link key={l.href} href={l.href} aria-current={active(l.href) ? "page" : undefined} className={link}>{l.name}</Link>)}
           </nav>
 
           <div className="hidden lg:block"><Button href="/quote">Request a Quote</Button></div>
@@ -107,7 +107,7 @@ export default function Header() {
                   </ul>
                 </details>
             ))}
-            <Link href={NAV_LINK.href} onClick={() => setOpen(false)} aria-current={active(NAV_LINK.href) ? "page" : undefined} className={`${link} border-b border-slate-200`}>{NAV_LINK.name}</Link>
+            {NAV_LINKS.map((l) => <Link key={l.href} href={l.href} onClick={() => setOpen(false)} aria-current={active(l.href) ? "page" : undefined} className={`${link} border-b border-slate-200`}>{l.name}</Link>)}
             <Link href="/contact" onClick={() => setOpen(false)} aria-current={active("/contact") ? "page" : undefined} className={`${link} border-b border-slate-200`}>Contact</Link>
             <Button href="/quote" className="mt-4">Request a Quote</Button>
           </nav>

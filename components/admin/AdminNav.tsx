@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { BarChart3, Boxes, Briefcase, Droplets, Gauge, Inbox, KeyRound, LogOut, MessageSquareQuote, ScrollText, Settings, ExternalLink } from "lucide-react";
+import { BarChart3, Boxes, Briefcase, Droplets, Gauge, Inbox, KeyRound, LogOut, MessageSquareQuote, ScrollText, FileBadge, Settings, ExternalLink } from "lucide-react";
 
 const groups = [
   { title: "", links: [{ href: "/admin", label: "Dashboard", icon: Gauge }] },
@@ -10,6 +10,7 @@ const groups = [
     links: [
       { href: "/admin/products", label: "Products", icon: Boxes },
       { href: "/admin/projects", label: "Previous works", icon: Briefcase },
+      { href: "/admin/certificates", label: "Certificates", icon: FileBadge },
       { href: "/admin/testimonials", label: "Testimonials", icon: MessageSquareQuote },
       { href: "/admin/settings", label: "Site numbers", icon: Settings },
     ],

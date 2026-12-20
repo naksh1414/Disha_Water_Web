@@ -20,9 +20,9 @@ export default async function Quote() {
     <>
       <PageHero title="Request a quote" subtitle="Tell us about your requirement and we will respond within 24 hours." />
 
-      <section aria-labelledby="quote-h" className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+      <section aria-labelledby="quote-h" className="mx-auto max-w-6xl px-5 py-8 md:py-10">
         <div className="grid overflow-hidden rounded-[2rem] border border-slate-200 bg-white lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-          <Reveal>
+          <Reveal direction="left">
             <div className="flex h-full flex-col bg-lav p-8 md:p-12">
               <h2 id="quote-h" className="text-3xl font-bold tracking-[-0.03em] text-balance md:text-4xl">Tell us what you need</h2>
               <p className="mt-3 max-w-[44ch] text-lg text-ink/75">Share a few details about your site and requirement. We will come back with a clear proposal.</p>
@@ -35,18 +35,18 @@ export default async function Quote() {
                 <p className="font-semibold">Prefer to talk?</p>
                 {settings.phones.map((p) => (
                   <a key={p} href={`tel:${p.replace(/\s/g, "")}`} className="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-sm transition-shadow hover:shadow-md">
-                    <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#d9f2f5] text-aqua"><Phone className="size-5" /></span>
+                    <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#cfe5ef] text-aqua"><Phone className="size-5" /></span>
                     <span className="font-semibold">{p}</span>
                   </a>
                 ))}
                 <a href={`mailto:${settings.email}`} className="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-sm transition-shadow hover:shadow-md">
-                  <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#e1eafa] text-band"><Mail className="size-5" /></span>
+                  <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#dcecf4] text-band"><Mail className="size-5" /></span>
                   <span className="min-w-0 break-words font-semibold">{settings.email}</span>
                 </a>
               </div>
             </div>
           </Reveal>
-          <Reveal delay={0.08}>
+          <Reveal direction="right" delay={0.08}>
             <div className="p-8 md:p-12"><EnquiryForm title="Request a Quote" bare source="quote" /></div>
           </Reveal>
         </div>

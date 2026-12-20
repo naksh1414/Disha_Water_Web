@@ -196,9 +196,9 @@ const Services = () => {
   ];
 
   const groups = [
-    { name: "Engineering & Design", tone: "bg-[#e1eafa]", titles: ["Mechanical Design", "Electricity & Instrumentation Design", "Basic / Detailed Engineering", "Design & Engineering", "Project Development"] },
-    { name: "Supply & Construction", tone: "bg-[#d9f2f5]", titles: ["Procurement", "Equipment Supply", "Supply of Fabricated Components", "General Contracting", "Construction & Erection", "Erection & Commissioning", "Site Supervision", "Project Management"] },
-    { name: "Operation & Support", tone: "bg-[#fff1bf]", titles: ["Start-up & Commissioning", "Operation & Maintenance", "O&M Contracts", "Operator Training", "Upgradation & Automation of Plant", "Electricity, Instrumentation & Control", "Inspection"] },
+    { name: "Engineering & Design", tone: "bg-[#dcecf4]", titles: ["Mechanical Design", "Electricity & Instrumentation Design", "Basic / Detailed Engineering", "Design & Engineering", "Project Development"] },
+    { name: "Supply & Construction", tone: "bg-[#cfe5ef]", titles: ["Procurement", "Equipment Supply", "Supply of Fabricated Components", "General Contracting", "Construction & Erection", "Erection & Commissioning", "Site Supervision", "Project Management"] },
+    { name: "Operation & Support", tone: "bg-[#bfdfec]", titles: ["Start-up & Commissioning", "Operation & Maintenance", "O&M Contracts", "Operator Training", "Upgradation & Automation of Plant", "Electricity, Instrumentation & Control", "Inspection"] },
     { name: "Projects, Studies & Consultancy", tone: "bg-lav", titles: ["BOT (O) Projects", "Build-Own-Operate-Maintain/Transfer (BOO/T) Projects", "Water Management Surveys", "R&D, Treatability & Pilot Plant Studies", "Plant & Process Audits", "Environmental Management Systems & ISO 14000 Consultancy"] },
   ];
 
@@ -250,7 +250,7 @@ const Services = () => {
         </ul>
       </nav>
 
-      <section className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+      <section className="mx-auto max-w-6xl px-5 py-8 md:py-10">
         <Reveal>
           <h2 className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Core Services</h2>
           <p className="mt-3 max-w-[52ch] text-lg text-ink/75">Our comprehensive range of water treatment solutions covers every aspect of water purification and management.</p>
@@ -278,7 +278,7 @@ const Services = () => {
         </div>
       </section>
 
-      <section aria-labelledby="additional-h" className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+      <section aria-labelledby="additional-h" className="mx-auto max-w-6xl px-5 py-8 md:py-10">
         <Reveal>
           <h2 id="additional-h" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Additional Services</h2>
           <p className="mt-3 max-w-[52ch] text-lg text-ink/75">Comprehensive support services to ensure your water treatment systems operate at peak performance throughout their lifecycle.</p>
@@ -298,7 +298,7 @@ const Services = () => {
         </ul>
       </section>
 
-      <section aria-labelledby="process-h" className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+      <section aria-labelledby="process-h" className="mx-auto max-w-6xl px-5 py-8 md:py-10">
         <div className="rounded-[2rem] border border-slate-200 bg-white p-8 md:p-12">
           <h2 id="process-h" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Our Process</h2>
           <p className="mt-3 max-w-[52ch] text-lg text-ink/75">From initial consultation to ongoing support, we follow a proven process that ensures successful project delivery every time.</p>

@@ -3,6 +3,7 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 import { MapPin, Users, Droplets } from "lucide-react";
 import PageHero from "@/components/PageHero";
+import { Reveal } from "@/components/Reveal";
 import CtaPanel from "@/components/CtaPanel";
 import type { Project, SettingsInput, Testimonial } from "@/lib/content/schemas";
 
@@ -17,7 +18,7 @@ export default function PreviousWorksView({ projects, stats, testimonials }: { p
     <>
       <PageHero title="Previous Works" subtitle="Explore our portfolio of successful water treatment projects across municipal, industrial, commercial, and residential sectors." />
 
-      <section aria-label="Track record" className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+      <section aria-label="Track record" className="mx-auto max-w-6xl px-5 py-8 md:py-10">
         <dl className="grid grid-cols-2 gap-y-5 border-y border-slate-200 py-6 sm:grid-cols-4 sm:divide-x sm:divide-slate-200">
           {stats.map((s) => (
             <div key={s.label} className="px-4 text-center">
@@ -28,7 +29,7 @@ export default function PreviousWorksView({ projects, stats, testimonials }: { p
         </dl>
       </section>
 
-      <section aria-label="Projects" className="mx-auto max-w-6xl px-5 pb-12 md:pb-16">
+      <section aria-label="Projects" className="mx-auto max-w-6xl px-5 pb-8 md:pb-10">
         <ul className="flex flex-wrap gap-2" aria-label="Filter projects">
           {categories.map((c) => (
             <li key={c}>
@@ -44,8 +45,9 @@ export default function PreviousWorksView({ projects, stats, testimonials }: { p
           <p className="mt-10 rounded-3xl border border-slate-200 bg-white p-8 text-slate-600">No projects to show yet.</p>
         ) : (
           <ul className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-            {shown.map((p) => (
+            {shown.map((p, i) => (
               <li key={p.id}>
+                <Reveal delay={(i % 3) * 0.08} className="h-full">
                 <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white">
                   <div className="relative aspect-[16/10] bg-brand-50">
                     {p.image && <Image src={p.image} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover" />}
@@ -69,6 +71,7 @@ export default function PreviousWorksView({ projects, stats, testimonials }: { p
                     )}
                   </div>
                 </article>
+                </Reveal>
               </li>
             ))}
           </ul>
@@ -76,7 +79,7 @@ export default function PreviousWorksView({ projects, stats, testimonials }: { p
       </section>
 
       {testimonials.length > 0 && (
-        <section aria-labelledby="say-h" className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+        <section aria-labelledby="say-h" className="mx-auto max-w-6xl px-5 py-8 md:py-10">
           <h2 id="say-h" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">What Our Clients Say</h2>
           <p className="mt-3 max-w-[52ch] text-lg text-ink/75">Don&apos;t just take our word for it - hear from satisfied clients who have experienced the quality of our water treatment solutions.</p>
           <ul className="mt-10 grid gap-4 md:grid-cols-3 md:gap-5">

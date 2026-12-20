@@ -40,6 +40,16 @@ export const testimonialSchema = z.object({
   published: z.boolean().default(true),
 });
 
+export const certificateSchema = z.object({
+  title: short,
+  client: optional,
+  detail: optional,
+  file: z.string().trim().min(1).max(500).refine((s) => s.startsWith("/") || /^https:\/\//.test(s), "File must be a path or https URL"),
+  image,
+  order: z.number().int().min(0).max(10000).default(0),
+  published: z.boolean().default(true),
+});
+
 const stat = z.object({ number: z.string().trim().min(1).max(20), label: short });
 
 export const settingsSchema = z.object({
@@ -54,8 +64,10 @@ export const settingsSchema = z.object({
 export type ProductInput = z.infer<typeof productSchema>;
 export type ProjectInput = z.infer<typeof projectSchema>;
 export type TestimonialInput = z.infer<typeof testimonialSchema>;
+export type CertificateInput = z.infer<typeof certificateSchema>;
 export type SettingsInput = z.infer<typeof settingsSchema>;
 export type WithId<T> = T & { id: string };
 export type Product = WithId<ProductInput>;
 export type Project = WithId<ProjectInput>;
 export type Testimonial = WithId<TestimonialInput>;
+export type Certificate = WithId<CertificateInput>;

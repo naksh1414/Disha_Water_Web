@@ -11,9 +11,9 @@ export const metadata: Metadata = {
 };
 
 const steps = [
-  { title: "Site Assessment", text: "We visit your site and assess your water source, quality and requirement. Free site assessment.", tone: "bg-[#e1eafa]" },
-  { title: "Design & Proposal", text: "Our engineers design a treatment solution suited to your site and share a clear proposal.", tone: "bg-[#d9f2f5]" },
-  { title: "Installation", text: "We supply and install the plant or system with minimal disruption to your operations.", tone: "bg-[#fff1bf]" },
+  { title: "Site Assessment", text: "We visit your site and assess your water source, quality and requirement. Free site assessment.", tone: "bg-[#dcecf4]" },
+  { title: "Design & Proposal", text: "Our engineers design a treatment solution suited to your site and share a clear proposal.", tone: "bg-[#cfe5ef]" },
+  { title: "Installation", text: "We supply and install the plant or system with minimal disruption to your operations.", tone: "bg-[#bfdfec]" },
   { title: "Maintenance & Support", text: "Ongoing maintenance, genuine spares and technical support for your system.", tone: "bg-lav" },
 ];
 
@@ -22,7 +22,7 @@ export default function Process() {
     <>
       <PageHero title="How we work" image="/images/membrane.webp" subtitle="A clear path from your first call to a running system." />
 
-      <section className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+      <section className="mx-auto max-w-6xl px-5 py-8 md:py-10">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem]">

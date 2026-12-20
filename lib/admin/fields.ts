@@ -37,3 +37,14 @@ export const testimonialFields: FieldSpec[] = [
   published,
 ];
 export const testimonialDefaults = { name: "", role: "", quote: "", order: 0, published: true };
+
+export const certificateFields: FieldSpec[] = [
+  { name: "title", label: "Title", type: "text", help: "For example the project name." },
+  { name: "client", label: "Issued by", type: "text" },
+  { name: "detail", label: "Short note", type: "text" },
+  { name: "file", label: "Certificate PDF", type: "pdf" },
+  { name: "image", label: "Preview image", type: "image", help: "A photo or screenshot of the first page. Shown on the card." },
+  order,
+  published,
+];
+export const certificateDefaults = { title: "", client: "", detail: "", file: "", image: "", order: 0, published: true };

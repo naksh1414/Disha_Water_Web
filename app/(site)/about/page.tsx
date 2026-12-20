@@ -8,10 +8,10 @@ import { Reveal } from "@/components/Reveal";
 export const metadata: Metadata = { title: "About Us", description: "About Disha Water Treatments: our principles and values." };
 
 const values = [
-  { icon: Target, title: "Performance", description: "We are committed to provide our clients, the value for their money.", tone: "bg-[#e1eafa] text-band" },
-  { icon: Heart, title: "Trust", description: "We enjoy exceptionally high customer loyalty and get best marks for customer satisfaction. We are reliable, fair and honest.", tone: "bg-[#fbe3ee] text-[#d61f8a]" },
-  { icon: Users, title: "Teamwork", description: "Our dedicated team, works together to provide you only the BEST.", tone: "bg-[#d9f2f5] text-aqua" },
-  { icon: Award, title: "Innovation", description: "We constantly look for innovation that would serve our clients competitive advantage over them.", tone: "bg-[#fff1bf] text-ink" },
+  { icon: Target, title: "Performance", description: "We are committed to provide our clients, the value for their money.", tone: "bg-[#dcecf4] text-band" },
+  { icon: Heart, title: "Trust", description: "We enjoy exceptionally high customer loyalty and get best marks for customer satisfaction. We are reliable, fair and honest.", tone: "bg-[#e6f1f7] text-brand-700" },
+  { icon: Users, title: "Teamwork", description: "Our dedicated team, works together to provide you only the BEST.", tone: "bg-[#cfe5ef] text-aqua" },
+  { icon: Award, title: "Innovation", description: "We constantly look for innovation that would serve our clients competitive advantage over them.", tone: "bg-[#bfdfec] text-ink" },
 ];
 
 export default function About() {
@@ -20,9 +20,9 @@ export default function About() {
     <>
       <PageHero title="About Disha Water Treatments" subtitle="DWT believes in the 'I OWE YOU' principle and work hard to uphold it while joining hands with you. One of the most important facts about DWT is that about 95% of the buyers that have approached us and have eventually turned into our permanent customers." />
 
-      <section className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+      <section className="mx-auto max-w-6xl px-5 py-8 md:py-10">
         <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
-          <Reveal>
+          <Reveal direction="left">
             <h2 className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Our Story</h2>
             <div className="mt-6 space-y-5 text-lg leading-relaxed text-slate-600">
               <p>Established in 2005, under the banner of “DISHA ENTERPRISES” (now changed to DISHA WATER TREATMENTS PVT. LTD.) has become one of the leading company in the Water Treatment business in very short span of just FIFTEEN years.</p>
@@ -30,7 +30,7 @@ export default function About() {
               <p>DISHA (DWT) is a supplier of comprehensive range of Effluent Treatment Plant, Sewage Treatment Plant, Water Treatment Plants, Reverse Osmosis System, Water Softener etc. Apart from this, we are also dealing in Chemicals which are used in above mentioned Water Treatment Plants.</p>
             </div>
           </Reveal>
-          <Reveal delay={0.08}>
+          <Reveal direction="right" delay={0.08}>
             <div className="relative">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem]">
                 <Image src="/images/stock/2280571.webp" alt="Water treatment facility" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
@@ -44,7 +44,7 @@ export default function About() {
         </div>
       </section>
 
-      <section aria-labelledby="values-heading" className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+      <section aria-labelledby="values-heading" className="mx-auto max-w-6xl px-5 py-8 md:py-10">
         <div className="rounded-[2rem] bg-lav p-8 md:p-12">
           <h2 id="values-heading" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Our Core Values</h2>
           <p className="mt-3 max-w-[52ch] text-lg text-ink/75">These fundamental principles guide everything we do and shape our approach to delivering exceptional water treatment solutions.</p>

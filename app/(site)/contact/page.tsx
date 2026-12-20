@@ -10,10 +10,10 @@ import { Reveal } from "@/components/Reveal";
 import type { SettingsInput } from "@/lib/content/schemas";
 import { getSettings } from "@/lib/content/store";
 const contactInfoFor = (st: SettingsInput) => [
-  { icon: Phone, title: "Phone", details: st.phones, description: "24/7 Emergency Support Available", tone: "bg-[#e1eafa] text-band" },
-  { icon: Mail, title: "Email", details: [st.email], description: "We respond within 24 hours", tone: "bg-[#d9f2f5] text-aqua" },
-  { icon: MapPin, title: "Office", details: [st.address], description: "Monday - Friday: 8AM - 6PM", tone: "bg-[#fff1bf] text-ink" },
-  { icon: Clock, title: "Business Hours", details: st.hours, description: "Emergency service available 24/7", tone: "bg-[#fbe3ee] text-[#d61f8a]" },
+  { icon: Phone, title: "Phone", details: st.phones, description: "24/7 Emergency Support Available", tone: "bg-[#dcecf4] text-band" },
+  { icon: Mail, title: "Email", details: [st.email], description: "We respond within 24 hours", tone: "bg-[#cfe5ef] text-aqua" },
+  { icon: MapPin, title: "Office", details: [st.address], description: "Monday - Friday: 8AM - 6PM", tone: "bg-[#bfdfec] text-ink" },
+  { icon: Clock, title: "Business Hours", details: st.hours, description: "Emergency service available 24/7", tone: "bg-[#e6f1f7] text-brand-700" },
 ];
 
 const faqs = [
@@ -29,9 +29,9 @@ export default async function Contact() {
     <>
       <PageHero title="Contact Us" subtitle="Ready to discuss your water treatment needs? Get in touch with our expert team for a free consultation and personalized solution." />
 
-      <section aria-labelledby="touch-heading" className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+      <section aria-labelledby="touch-heading" className="mx-auto max-w-6xl px-5 py-8 md:py-10">
         <div className="grid overflow-hidden rounded-[2rem] border border-slate-200 bg-white lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-          <Reveal>
+          <Reveal direction="left">
             <div className="flex h-full flex-col bg-lav p-8 md:p-12">
               <h2 id="touch-heading" className="text-3xl font-bold tracking-[-0.03em] text-balance md:text-4xl">Get in Touch</h2>
               <p className="mt-3 max-w-[48ch] text-lg text-ink/75">Have questions about our water treatment solutions? Our expert team is here to help. Contact us through any of the methods below, and we&apos;ll respond promptly.</p>
@@ -51,13 +51,13 @@ export default async function Contact() {
               </ul>
             </div>
           </Reveal>
-          <Reveal delay={0.08}>
+          <Reveal direction="right" delay={0.08}>
             <div className="p-8 md:p-12"><EnquiryForm bare /></div>
           </Reveal>
         </div>
       </section>
 
-      <section aria-labelledby="map-heading" className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+      <section aria-labelledby="map-heading" className="mx-auto max-w-6xl px-5 py-8 md:py-10">
         <h2 id="map-heading" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Visit Our Office</h2>
         <div className="mt-8 overflow-hidden rounded-[2rem] border border-slate-200">
           <iframe
@@ -72,7 +72,7 @@ export default async function Contact() {
         </div>
       </section>
 
-      <section aria-labelledby="faq-heading" className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+      <section aria-labelledby="faq-heading" className="mx-auto max-w-6xl px-5 py-8 md:py-10">
         <h2 id="faq-heading" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Frequently Asked Questions</h2>
         <p className="mt-3 max-w-[52ch] text-lg text-ink/75">Find quick answers to common questions about our services and processes.</p>
         <ul className="mt-10 grid gap-4 md:grid-cols-2">

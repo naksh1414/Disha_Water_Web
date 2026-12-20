@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Droplets, Phone, Mail, MapPin } from "lucide-react";
+import { Phone, Mail, MapPin } from "lucide-react";
 import { ALL_LINKS } from "@/lib/nav";
 import { SITE } from "@/lib/site";
 import { getSettings } from "@/lib/content/store";
@@ -15,8 +16,7 @@ export default async function Footer() {
       <div className="grid gap-10 px-5 pt-14 pb-8 mx-auto max-w-6xl md:grid-cols-[6fr_3fr_3fr] md:pt-16">
         <div>
           <Link href="/" className="inline-flex items-center gap-2.5">
-            <span className="grid text-white size-10 rounded-xl place-items-center bg-brand-600"><Droplets className="size-5" aria-hidden /></span>
-            <span className="font-heading text-lg font-extrabold tracking-tight">{SITE.short}</span>
+            <Image src="/logo.png" alt={SITE.name} width={231} height={130} className="h-20 w-auto" />
           </Link>
           <p className="mt-6 max-w-[26ch] font-heading text-2xl font-bold leading-snug tracking-[-0.02em] text-balance">Clean water for homes, industry and cities.</p>
           <div className="mt-6 space-y-2.5 text-sm text-slate-600">

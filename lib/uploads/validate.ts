@@ -31,3 +31,13 @@ export function validateCover(file: {
   if (sniff(file.bytes) !== declared) return { ok: false, error: 'The file content does not match a JPEG, PNG or WebP image.' }
   return { ok: true, ext: declared }
 }
+
+export const MAX_PDF_BYTES = 20 * 1024 * 1024
+
+export function validatePdf(file: { type: string; size: number; bytes: Uint8Array }): { ok: true } | { ok: false; error: string } {
+  if (file.type !== 'application/pdf') return { ok: false, error: 'Use a PDF file.' }
+  if (file.size < 1 || file.bytes.length < 1) return { ok: false, error: 'The file is empty.' }
+  if (file.size > MAX_PDF_BYTES || file.bytes.length > MAX_PDF_BYTES) return { ok: false, error: 'The PDF must be 20 MB or smaller.' }
+  if (!startsWith(file.bytes, ascii('%PDF-'))) return { ok: false, error: 'The file content is not a PDF.' }
+  return { ok: true }
+}

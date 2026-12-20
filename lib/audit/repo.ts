@@ -15,6 +15,9 @@ export type AuditAction =
   | 'testimonial_created'
   | 'testimonial_updated'
   | 'testimonial_deleted'
+  | 'certificate_created'
+  | 'certificate_updated'
+  | 'certificate_deleted'
   | 'settings_updated'
   | 'enquiry_updated'
 

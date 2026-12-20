@@ -5,18 +5,18 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // accent blue; same role as the LNG site's red accent
+        // from the logo: #1478A7 / #195E7B / #2087B5 / #509DC1 / #A2D2E3 on white
         brand: {
-          50: "#eef4ff", 100: "#dbe7ff", 200: "#bcd2fd", 300: "#8ab1fa", 400: "#5688f3", 500: "#2f66e6",
-          600: "#1b4fcf", 700: "#173fa6", 800: "#163584", 900: "#142a63", 950: "#0e1b43",
+          50: "#eef7fb", 100: "#d9edf5", 200: "#a2d2e3", 300: "#7bb8d2", 400: "#509dc1", 500: "#2087b5",
+          600: "#1478a7", 700: "#195e7b", 800: "#144a62", 900: "#0f3a4d", 950: "#0a2733",
         },
-        accent: { 300: "#67e8f9", 400: "#22d3ee", 500: "#06b6d4", 600: "#0891b2" },
-        ink: "#14213d",
-        chalk: "#f7f9fc",
-        band: "#2d5ba6",
-        aqua: "#0ea5b7",
-        sun: "#fdcc2d",
-        lav: "#f1eefb",
+        accent: { 300: "#a2d2e3", 400: "#509dc1", 500: "#2087b5", 600: "#1478a7" },
+        ink: "#0f2f3f",
+        chalk: "#f4f9fb",
+        band: "#195e7b",
+        aqua: "#2087b5",
+        sun: "#a2d2e3",
+        lav: "#eaf4f9",
       },
       fontFamily: {
         sans: ["var(--font-figtree)", "ui-sans-serif", "system-ui", "sans-serif"],

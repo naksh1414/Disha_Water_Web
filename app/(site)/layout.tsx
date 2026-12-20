@@ -17,8 +17,9 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-brand-700 focus:px-4 focus:py-3 focus:font-semibold focus:text-white">Skip to content</a>
       <Header />
-      <main>{children}</main>
+      <main id="main">{children}</main>
       <Footer />
       <AnalyticsTracker />
     </>

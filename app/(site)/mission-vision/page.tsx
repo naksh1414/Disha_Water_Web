@@ -7,10 +7,10 @@ import { Reveal } from "@/components/Reveal";
 export const metadata: Metadata = { title: "Mission & Vision", description: "Our mission, vision and values at Disha Water Treatments." };
 
 const goals = [
-  { icon: Users, title: "Community Impact", description: "Provide clean water access to underserved communities through innovative and affordable solutions.", tone: "bg-[#e1eafa] text-band" },
-  { icon: Globe, title: "Global Reach", description: "Expand our operations internationally to address water challenges in developing regions.", tone: "bg-[#d9f2f5] text-aqua" },
-  { icon: Leaf, title: "Environmental Stewardship", description: "Minimize environmental impact through sustainable practices and eco-friendly technologies.", tone: "bg-[#fff1bf] text-ink" },
-  { icon: Lightbulb, title: "Innovation Leadership", description: "Lead the industry in research and development of next-generation water treatment technologies.", tone: "bg-[#fbe3ee] text-[#d61f8a]" },
+  { icon: Users, title: "Community Impact", description: "Provide clean water access to underserved communities through innovative and affordable solutions.", tone: "bg-[#dcecf4] text-band" },
+  { icon: Globe, title: "Global Reach", description: "Expand our operations internationally to address water challenges in developing regions.", tone: "bg-[#cfe5ef] text-aqua" },
+  { icon: Leaf, title: "Environmental Stewardship", description: "Minimize environmental impact through sustainable practices and eco-friendly technologies.", tone: "bg-[#bfdfec] text-ink" },
+  { icon: Lightbulb, title: "Innovation Leadership", description: "Lead the industry in research and development of next-generation water treatment technologies.", tone: "bg-[#e6f1f7] text-brand-700" },
 ];
 
 const principles = [
@@ -27,9 +27,9 @@ export default function MissionVision() {
     <>
       <PageHero title="Our Mission & Vision" subtitle="Driven by purpose, guided by vision, and committed to creating a world where clean water is accessible to all." />
 
-      <section className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+      <section className="mx-auto max-w-6xl px-5 py-8 md:py-10">
         <div className="grid gap-4 lg:grid-cols-2 lg:gap-5">
-          <Reveal className="h-full">
+          <Reveal direction="left" className="h-full">
             <article className="flex h-full flex-col rounded-[2rem] bg-band p-8 text-white md:p-12">
               <Target className="size-14" strokeWidth={1.5} aria-hidden />
               <h2 className="mt-6 text-3xl font-bold tracking-[-0.03em] md:text-4xl">Our Mission</h2>
@@ -40,7 +40,7 @@ export default function MissionVision() {
               </div>
             </article>
           </Reveal>
-          <Reveal delay={0.08} className="h-full">
+          <Reveal direction="right" delay={0.08} className="h-full">
             <article className="flex h-full flex-col rounded-[2rem] bg-sun p-8 md:p-12">
               <Eye className="size-14" strokeWidth={1.5} aria-hidden />
               <h2 className="mt-6 text-3xl font-bold tracking-[-0.03em] md:text-4xl">Our Vision</h2>
@@ -54,7 +54,7 @@ export default function MissionVision() {
         </div>
       </section>
 
-      <section aria-labelledby="goals-heading" className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+      <section aria-labelledby="goals-heading" className="mx-auto max-w-6xl px-5 py-8 md:py-10">
         <Reveal>
           <h2 id="goals-heading" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Strategic Goals</h2>
           <p className="mt-3 max-w-[52ch] text-lg text-ink/75">Our roadmap to achieving our vision through focused initiatives and measurable objectives that drive meaningful change.</p>
@@ -74,7 +74,7 @@ export default function MissionVision() {
         </ul>
       </section>
 
-      <section aria-labelledby="principles-heading" className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+      <section aria-labelledby="principles-heading" className="mx-auto max-w-6xl px-5 py-8 md:py-10">
         <div className="grid gap-10 rounded-[2rem] border border-slate-200 bg-white p-8 md:p-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
           <div>
             <h2 id="principles-heading" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Our Core Principles</h2>

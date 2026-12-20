@@ -1,5 +1,5 @@
 // Built-in content: shown when there is no database, and the source for `npm run seed`.
-import type { ProductInput, ProjectInput, SettingsInput } from "./schemas";
+import type { CertificateInput, ProductInput, ProjectInput, SettingsInput } from "./schemas";
 
 export const defaultProducts: ProductInput[] = [
   {
@@ -197,3 +197,27 @@ export const defaultSettings: SettingsInput = {
   address: "A 4/5, Sector 80, Phase II Noida 201305 U.P. INDIA",
   hours: ["Mon - Fri: 9:00 AM - 6:00 PM", "Sat: 9:00 AM - 5:00 PM"],
 };
+
+export const defaultCertificates: CertificateInput[] = [
+  { title: "Sewerage Scheme, Baijnath & Paprola", client: "Jal Shakti Division Baijnath, Himachal Pradesh", detail: "1.46 MLD STP, Zone-II, with 1 year O&M", file: "/experience/baijnath-146-mld.pdf", image: "/experience/baijnath-146-mld.jpg", order: 0, published: true },
+  { title: "600 KLD Sewage Treatment Plant, Hamirpur", client: "IPH Department, Himachal Pradesh", detail: "Revised experience certificate", file: "/experience/hamirpur-600-kld.pdf", image: "/experience/hamirpur-600-kld.jpg", order: 1, published: true },
+  { title: "Tender experience certificate 1", client: "", detail: "Similar-work certificate submitted with tenders", file: "/experience/tender/01.pdf", image: "/experience/tender/01.jpg", order: 3, published: true },
+  { title: "Tender experience certificate 2", client: "", detail: "Similar-work certificate submitted with tenders", file: "/experience/tender/02.pdf", image: "/experience/tender/02.jpg", order: 4, published: true },
+  { title: "Tender experience certificate 3", client: "", detail: "Similar-work certificate submitted with tenders", file: "/experience/tender/03.pdf", image: "/experience/tender/03.jpg", order: 5, published: true },
+  { title: "Tender experience certificate 4", client: "", detail: "Similar-work certificate submitted with tenders", file: "/experience/tender/04.pdf", image: "/experience/tender/04.jpg", order: 6, published: true },
+  { title: "Tender experience certificate 5", client: "", detail: "Similar-work certificate submitted with tenders", file: "/experience/tender/05.pdf", image: "/experience/tender/05.jpg", order: 7, published: true },
+  { title: "Tender experience certificate 6", client: "", detail: "Similar-work certificate submitted with tenders", file: "/experience/tender/06.pdf", image: "/experience/tender/06.jpg", order: 8, published: true },
+  { title: "Tender experience certificate 7", client: "", detail: "Similar-work certificate submitted with tenders", file: "/experience/tender/07.pdf", image: "/experience/tender/07.jpg", order: 9, published: true },
+  { title: "Tender experience certificate 8", client: "", detail: "Similar-work certificate submitted with tenders", file: "/experience/tender/08.pdf", image: "/experience/tender/08.jpg", order: 10, published: true },
+  { title: "Tender experience certificate 9", client: "", detail: "Similar-work certificate submitted with tenders", file: "/experience/tender/09.pdf", image: "/experience/tender/09.jpg", order: 11, published: true },
+  { title: "Tender experience certificate 10", client: "", detail: "Similar-work certificate submitted with tenders", file: "/experience/tender/10.pdf", image: "/experience/tender/10.jpg", order: 12, published: true },
+  { title: "Tender experience certificate 11", client: "", detail: "Similar-work certificate submitted with tenders", file: "/experience/tender/11.pdf", image: "/experience/tender/11.jpg", order: 13, published: true },
+  { title: "Tender experience certificate 12", client: "", detail: "Similar-work certificate submitted with tenders", file: "/experience/tender/12.pdf", image: "/experience/tender/12.jpg", order: 14, published: true },
+  { title: "Tender experience certificate 13", client: "", detail: "Similar-work certificate submitted with tenders", file: "/experience/tender/13.pdf", image: "/experience/tender/13.jpg", order: 15, published: true },
+  { title: "Tender experience certificate 14", client: "", detail: "Similar-work certificate submitted with tenders", file: "/experience/tender/14.pdf", image: "/experience/tender/14.jpg", order: 16, published: true },
+  { title: "Tender experience certificate 15", client: "", detail: "Similar-work certificate submitted with tenders", file: "/experience/tender/15.pdf", image: "/experience/tender/15.jpg", order: 17, published: true },
+  { title: "Tender experience certificate 16", client: "", detail: "Similar-work certificate submitted with tenders", file: "/experience/tender/16.pdf", image: "/experience/tender/16.jpg", order: 18, published: true },
+  { title: "Tender experience certificate 17", client: "", detail: "Similar-work certificate submitted with tenders", file: "/experience/tender/17.pdf", image: "/experience/tender/17.jpg", order: 19, published: true },
+  { title: "Tender experience certificate 18", client: "", detail: "Similar-work certificate submitted with tenders", file: "/experience/tender/18.pdf", image: "/experience/tender/18.jpg", order: 20, published: true },
+  { title: "Dehradun Work Experience", client: "Uttarakhand", detail: "Work experience record", file: "/experience/dehradun.pdf", image: "/experience/dehradun.jpg", order: 21, published: true },
+];

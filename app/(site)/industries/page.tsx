@@ -24,7 +24,7 @@ export default function Industries() {
     <>
       <PageHero title="Solutions for every sector" image="/images/stock/19517566.webp" subtitle="From homes to industrial plants, we design, supply and maintain water treatment systems matched to your needs." />
 
-      <section aria-label="Sectors" className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+      <section aria-label="Sectors" className="mx-auto max-w-6xl px-5 py-8 md:py-10">
         <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-5 lg:gap-5">
           {sectors.map((s, i) => (
             <li key={s.title} className={`${s.area} ${i === 0 ? "min-h-[26rem]" : "min-h-[16rem]"}`}>
