@@ -6,20 +6,18 @@ import { ArrowUpRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import CtaPanel from "@/components/CtaPanel";
 import { Reveal } from "@/components/Reveal";
+import { getIndustries } from "@/lib/content/store";
 
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Industries We Serve",
   description: "Water and sewage treatment for residential, commercial, industrial and municipal clients.",
 };
 
-const sectors = [
-  { title: "Industrial", text: "Water treatment plants and sewage treatment systems for industrial applications, designed for environmental compliance.", image: "/images/membrane.webp", area: "lg:col-span-3 lg:row-span-2" },
-  { title: "Municipal", text: "Water treatment and sewage treatment plants for municipal and public-health projects.", image: "/images/stock/19281034.webp", area: "lg:col-span-2" },
-  { title: "Commercial", text: "Purification and treatment systems for offices and commercial buildings, with maintenance and support.", image: "/images/stock/2280571.webp", area: "lg:col-span-2" },
-  { title: "Residential", text: "Home water purifiers with genuine replacement components, and sewage treatment for housing societies.", image: "/images/stock/416528.webp", area: "lg:col-span-5" },
-];
+const AREAS = ["lg:col-span-3 lg:row-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-5"];
 
-export default function Industries() {
+export default async function Industries() {
+  const sectors = await getIndustries();
   return (
     <>
       <PageHero title="Solutions for every sector" image="/images/stock/19517566.webp" subtitle="From homes to industrial plants, we design, supply and maintain water treatment systems matched to your needs." />
@@ -27,10 +25,10 @@ export default function Industries() {
       <section aria-label="Sectors" className="mx-auto max-w-6xl px-5 py-8 md:py-10">
         <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-5 lg:gap-5">
           {sectors.map((s, i) => (
-            <li key={s.title} className={`${s.area} ${i === 0 ? "min-h-[26rem]" : "min-h-[16rem]"}`}>
+            <li key={s.id} className={`${AREAS[i % AREAS.length]} ${i % AREAS.length === 0 ? "min-h-[26rem]" : "min-h-[16rem]"}`}>
               <Reveal delay={i * 0.06} className="h-full">
                 <Link href="/quote" className="group relative block h-full min-h-[inherit] overflow-hidden rounded-3xl bg-brand-100">
-                  <Image src={s.image} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none" />
+                  {s.image && <Image src={s.image} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none" />}
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/25 to-transparent" aria-hidden />
                   <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-7 text-white">
                     <div>

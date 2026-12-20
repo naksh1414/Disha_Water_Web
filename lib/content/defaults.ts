@@ -1,5 +1,5 @@
 // Built-in content: shown when there is no database, and the source for `npm run seed`.
-import type { CertificateInput, ProductInput, ProjectInput, SettingsInput } from "./schemas";
+import type { CertificateInput, IndustryInput, ProductInput, ServiceInput, ProjectInput, SettingsInput } from "./schemas";
 
 export const defaultProducts: ProductInput[] = [
   {
@@ -192,6 +192,7 @@ export const defaultSettings: SettingsInput = {
     { number: "15+", label: "Years Experience" },
     { number: "100%", label: "Client Satisfaction" },
   ],
+  youtubeChannel: "https://www.youtube.com/@mrgarg7285",
   phones: ["+91 9899170571", "+91 9873355052"],
   email: "rahulgarg365@yahoo.co.in",
   address: "A 4/5, Sector 80, Phase II Noida 201305 U.P. INDIA",
@@ -221,3 +222,43 @@ export const defaultCertificates: CertificateInput[] = [
   { title: "Tender experience certificate 18", client: "", detail: "Similar-work certificate submitted with tenders", file: "/experience/tender/18.pdf", image: "/experience/tender/18.jpg", order: 20, published: true },
   { title: "Dehradun Work Experience", client: "Uttarakhand", detail: "Work experience record", file: "/experience/dehradun.pdf", image: "/experience/dehradun.jpg", order: 21, published: true },
 ];
+
+export const defaultServices: ServiceInput[] = [
+  { title: "Mechanical Design", description: "Custom mechanical solutions for treatment plants, ensuring durability and ease of maintenance.", section: "core", group: "Engineering & Design", icon: "Wrench" },
+  { title: "Electricity & Instrumentation Design", description: "Complete electrical layout and automation system design tailored for efficient plant operations.", section: "core", group: "Engineering & Design", icon: "Activity" },
+  { title: "Basic / Detailed Engineering", description: "From initial concept to full-scale execution with accurate drawings and technical specs.", section: "core", group: "Engineering & Design", icon: "FileCode" },
+  { title: "Procurement", description: "Reliable sourcing of quality components and equipment from trusted manufacturers.", section: "core", group: "Supply & Construction", icon: "ShoppingCart" },
+  { title: "BOT (O) Projects", description: "Build-Operate-Transfer projects for infrastructure development and management.", section: "core", group: "Projects, Studies & Consultancy", icon: "Building2" },
+  { title: "Equipment Supply", description: "Manufacture and supply of reliable water treatment components.", section: "core", group: "Supply & Construction", icon: "PackageCheck" },
+  { title: "Site Supervision", description: "Professional monitoring for installation and commissioning of treatment plants.", section: "core", group: "Supply & Construction", icon: "Eye" },
+  { title: "General Contracting", description: "Comprehensive turnkey solutions for civil, mechanical, and electrical works.", section: "core", group: "Supply & Construction", icon: "Briefcase" },
+  { title: "Construction & Erection", description: "Execution of infrastructure and system erection as per project specifications.", section: "core", group: "Supply & Construction", icon: "Hammer" },
+  { title: "Electricity, Instrumentation & Control", description: "Automation systems using PLC/SCADA with real-time data monitoring.", section: "core", group: "Operation & Support", icon: "Cpu" },
+  { title: "Start-up & Commissioning", description: "Testing and fine-tuning of water systems for optimal performance.", section: "core", group: "Operation & Support", icon: "Rocket" },
+  { title: "Operation & Maintenance", description: "Long-term system operation contracts ensuring performance and compliance.", section: "core", group: "Operation & Support", icon: "LifeBuoy" },
+  { title: "Project Development", description: "Feasibility studies and technical planning from design to deployment.", section: "core", group: "Engineering & Design", icon: "FileText" },
+  { title: "Water Management Surveys", description: "Comprehensive analysis of water sources, usage, and conservation strategies.", section: "core", group: "Projects, Studies & Consultancy", icon: "SearchCheck" },
+  { title: "R&D, Treatability & Pilot Plant Studies", description: "Pilot-scale testing to validate and optimize treatment processes.", section: "core", group: "Projects, Studies & Consultancy", icon: "FlaskConical" },
+  { title: "Design & Engineering", description: "Precise system layout considering site constraints and requirements.", section: "core", group: "Engineering & Design", icon: "PenTool" },
+  { title: "Plant & Process Audits", description: "Detailed inspections to assess system efficiency and compliance.", section: "core", group: "Projects, Studies & Consultancy", icon: "ScanSearch" },
+  { title: "Project Management", description: "Coordinated delivery of engineering projects on-time and within budget.", section: "core", group: "Supply & Construction", icon: "LayoutDashboard" },
+  { title: "Inspection", description: "Thorough examination and testing for quality and safety standards.", section: "core", group: "Operation & Support", icon: "ShieldCheck" },
+  { title: "Erection & Commissioning", description: "Installation, integration, and commissioning of treatment equipment.", section: "core", group: "Supply & Construction", icon: "Construction" },
+  { title: "Upgradation & Automation of Plant", description: "Modernizing systems with automation and energy-efficient technologies.", section: "core", group: "Operation & Support", icon: "RefreshCw" },
+  { title: "O&M Contracts", description: "Maintenance and service-level agreements for plant performance.", section: "core", group: "Operation & Support", icon: "FileCog" },
+  { title: "Build-Own-Operate-Maintain/Transfer (BOO/T) Projects", description: "Sustainable infrastructure models under long-term private management.", section: "core", group: "Projects, Studies & Consultancy", icon: "Settings" },
+  { title: "Operator Training", description: "Skill development programs for plant operators and staff.", section: "core", group: "Operation & Support", icon: "Users" },
+  { title: "Supply of Fabricated Components", description: "Manufacture and delivery of custom-built mechanical components.", section: "core", group: "Supply & Construction", icon: "ArchiveRestore" },
+  { title: "Environmental Management Systems & ISO 14000 Consultancy", description: "Support for achieving ISO 14000 certification and EMS best practices.", section: "core", group: "Projects, Studies & Consultancy", icon: "Leaf" },
+  { title: "System Design & Engineering", description: "Custom water treatment system design tailored to your specific requirements and site conditions.", section: "additional", group: "", icon: "Settings" },
+  { title: "Installation & Commissioning", description: "Professional installation and commissioning services ensuring optimal system performance.", section: "additional", group: "", icon: "Wrench" },
+  { title: "Maintenance & Support", description: "24/7 maintenance support and regular servicing to keep your systems running at peak efficiency.", section: "additional", group: "", icon: "Shield" },
+  { title: "System Upgrades", description: "Modernization and upgrade services to improve efficiency and extend system lifespan.", section: "additional", group: "", icon: "Zap" },
+].map((r) => ({ order: 0, published: true, ...r })) as ServiceInput[];
+
+export const defaultIndustries: IndustryInput[] = [
+  { title: "Industrial", text: "Water treatment plants and sewage treatment systems for industrial applications, designed for environmental compliance.", image: "/images/membrane.webp" },
+  { title: "Municipal", text: "Water treatment and sewage treatment plants for municipal and public-health projects.", image: "/images/stock/19281034.webp" },
+  { title: "Commercial", text: "Purification and treatment systems for offices and commercial buildings, with maintenance and support.", image: "/images/stock/2280571.webp" },
+  { title: "Residential", text: "Home water purifiers with genuine replacement components, and sewage treatment for housing societies.", image: "/images/stock/416528.webp" },
+].map((r) => ({ order: 0, published: true, ...r })) as IndustryInput[];

@@ -54,6 +54,10 @@ export default function SettingsForm({ initial }: { initial: SettingsInput }) {
         <div><label htmlFor="address" className="mb-2 block text-sm font-semibold">Address</label><input id="address" value={v.address} maxLength={150} onChange={(e) => set("address", e.target.value)} className={inputCls} /></div>
         <div><p className="mb-2 text-sm font-semibold">Business hours</p><ListEditor value={v.hours} onChange={(x) => set("hours", x)} placeholder="Hours" addLabel="Add line" /></div>
       </Panel>
+      <Panel className="space-y-6">
+        <h2 className="text-xl font-bold">YouTube</h2>
+        <div><label htmlFor="yt" className="mb-2 block text-sm font-semibold">Channel link</label><p className="mb-2 text-sm text-slate-500">Shown as a "Visit our YouTube channel" button next to the videos.</p><input id="yt" type="url" placeholder="https://www.youtube.com/@yourchannel" value={v.youtubeChannel} maxLength={200} onChange={(e) => set("youtubeChannel", e.target.value)} className={inputCls} /></div>
+      </Panel>
       {error && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
       <div className="flex items-center gap-4">
         <Button type="submit" size="lg" disabled={busy}>{busy ? "Saving..." : "Save changes"}</Button>

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { SERVICE_GROUPS, SERVICE_ICONS } from "@/lib/service-icons";
 
 const short = z.string().trim().min(1).max(150);
 const text = z.string().trim().max(4000);
@@ -40,12 +41,42 @@ export const testimonialSchema = z.object({
   published: z.boolean().default(true),
 });
 
+export const serviceSchema = z.object({
+  title: short,
+  description: text.min(1).max(600),
+  section: z.enum(["core", "additional"]),
+  group: z.enum(["", ...SERVICE_GROUPS]).default(""),
+  icon: z.enum(SERVICE_ICONS),
+  order: z.number().int().min(0).max(10000).default(0),
+  published: z.boolean().default(true),
+});
+
+export const industrySchema = z.object({
+  title: short,
+  text: text.min(1).max(400),
+  image,
+  order: z.number().int().min(0).max(10000).default(0),
+  published: z.boolean().default(true),
+});
+
 export const certificateSchema = z.object({
   title: short,
   client: optional,
   detail: optional,
   file: z.string().trim().min(1).max(500).refine((s) => s.startsWith("/") || /^https:\/\//.test(s), "File must be a path or https URL"),
   image,
+  order: z.number().int().min(0).max(10000).default(0),
+  published: z.boolean().default(true),
+});
+
+const YT_ID = /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/;
+export const youtubeId = (url: string): string | null => url.match(YT_ID)?.[1] ?? null;
+const channelUrl = z.string().trim().max(200).refine((s) => s === "" || /^https:\/\/(www\.|m\.)?youtube\.com\//.test(s), "Use a youtube.com channel link").default("");
+
+export const videoSchema = z.object({
+  title: short,
+  url: z.string().trim().max(200).refine((s) => youtubeId(s) !== null, "Paste a YouTube video link (watch, youtu.be or shorts)"),
+  detail: optional,
   order: z.number().int().min(0).max(10000).default(0),
   published: z.boolean().default(true),
 });
@@ -59,11 +90,15 @@ export const settingsSchema = z.object({
   email: z.string().trim().email().max(150),
   address: short,
   hours: list(4),
+  youtubeChannel: channelUrl,
 });
 
 export type ProductInput = z.infer<typeof productSchema>;
 export type ProjectInput = z.infer<typeof projectSchema>;
 export type TestimonialInput = z.infer<typeof testimonialSchema>;
+export type VideoInput = z.infer<typeof videoSchema>;
+export type ServiceInput = z.infer<typeof serviceSchema>;
+export type IndustryInput = z.infer<typeof industrySchema>;
 export type CertificateInput = z.infer<typeof certificateSchema>;
 export type SettingsInput = z.infer<typeof settingsSchema>;
 export type WithId<T> = T & { id: string };
@@ -71,3 +106,6 @@ export type Product = WithId<ProductInput>;
 export type Project = WithId<ProjectInput>;
 export type Testimonial = WithId<TestimonialInput>;
 export type Certificate = WithId<CertificateInput>;
+export type Video = WithId<VideoInput>;
+export type Service = WithId<ServiceInput>;
+export type Industry = WithId<IndustryInput>;

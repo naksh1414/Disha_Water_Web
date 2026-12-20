@@ -1,7 +1,7 @@
 import { ObjectId } from "mongodb";
 import { getDb, hasDb, noteDbFailure } from "@/lib/db/mongo";
-import { defaultCertificates, defaultProducts, defaultProjects, defaultSettings } from "./defaults";
-import { certificateSchema, productSchema, projectSchema, settingsSchema, testimonialSchema, type Certificate, type Product, type Project, type SettingsInput, type Testimonial, type WithId } from "./schemas";
+import { defaultCertificates, defaultIndustries, defaultServices, defaultProducts, defaultProjects, defaultSettings } from "./defaults";
+import { certificateSchema, industrySchema, serviceSchema, type Industry, type Service, videoSchema, type Video, productSchema, projectSchema, settingsSchema, testimonialSchema, type Certificate, type Product, type Project, type SettingsInput, type Testimonial, type WithId } from "./schemas";
 import type { ZodType } from "zod";
 
 // kind -> collection, schema and built-in fallback. Anything not listed here is not reachable from the admin API.
@@ -9,6 +9,9 @@ export const KINDS = {
   products: { schema: productSchema as ZodType<Record<string, unknown>>, defaults: defaultProducts as Record<string, unknown>[] },
   projects: { schema: projectSchema as ZodType<Record<string, unknown>>, defaults: defaultProjects as Record<string, unknown>[] },
   certificates: { schema: certificateSchema as ZodType<Record<string, unknown>>, defaults: defaultCertificates as Record<string, unknown>[] },
+  services: { schema: serviceSchema as ZodType<Record<string, unknown>>, defaults: defaultServices as Record<string, unknown>[] },
+  industries: { schema: industrySchema as ZodType<Record<string, unknown>>, defaults: defaultIndustries as Record<string, unknown>[] },
+  videos: { schema: videoSchema as ZodType<Record<string, unknown>>, defaults: [] as Record<string, unknown>[] },
   testimonials: { schema: testimonialSchema as ZodType<Record<string, unknown>>, defaults: [] as Record<string, unknown>[] },
 } as const;
 export type Kind = keyof typeof KINDS;
@@ -71,6 +74,9 @@ export async function getCertificatesPage(cursor: string | null, limit: number):
   }
 }
 
+export const getServices = () => readPublished<Service>("services");
+export const getIndustries = () => readPublished<Industry>("industries");
+export const getVideos = () => readPublished<Video>("videos");
 export const getCertificates = () => readPublished<Certificate>("certificates");
 export const getTestimonials = () => readPublished<Testimonial>("testimonials");
 

@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Droplets } from "lucide-react";
+import Image from "next/image";
 import Button from "@/components/Button";
 import PasswordInput from "@/components/admin/PasswordInput";
 
@@ -29,9 +29,9 @@ export default function Login() {
   return (
     <main className="grid min-h-dvh place-items-center px-5 py-12">
       <form onSubmit={submit} className="w-full max-w-sm rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm">
-        <span className="grid size-11 place-items-center rounded-xl bg-brand-600 text-white"><Droplets className="size-5" aria-hidden /></span>
+        <Image src="/logo-droplet-v5.png" alt="" width={79} height={82} className="h-14 w-auto" />
         <h1 className="mt-5 text-2xl font-extrabold tracking-tight">Admin sign in</h1>
-        <p className="mt-1 text-sm text-slate-600">Disha Water Treatments</p>
+        <p className="mt-1 text-sm text-slate-600">Disha Water Treatments Pvt Ltd</p>
         <label className="mt-6 block text-sm font-medium" htmlFor="email">Email</label>
         <input id="email" name="email" type="email" autoComplete="username" required className={`${input} mt-1.5`} />
         <label className="mt-4 block text-sm font-medium" htmlFor="password">Password</label>

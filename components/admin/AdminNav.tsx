@@ -1,16 +1,20 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { BarChart3, Boxes, Briefcase, Droplets, Gauge, Inbox, KeyRound, LogOut, MessageSquareQuote, ScrollText, FileBadge, Settings, ExternalLink } from "lucide-react";
+import { BarChart3, Boxes, Briefcase, Gauge, Inbox, KeyRound, LogOut, MessageSquareQuote, ScrollText, FileBadge, Video, Wrench, Factory, Settings, ExternalLink } from "lucide-react";
 
 const groups = [
   { title: "", links: [{ href: "/admin", label: "Dashboard", icon: Gauge }] },
   {
     title: "Website content",
     links: [
+      { href: "/admin/services", label: "Services", icon: Wrench },
+      { href: "/admin/industries", label: "Industries", icon: Factory },
       { href: "/admin/products", label: "Products", icon: Boxes },
       { href: "/admin/projects", label: "Previous works", icon: Briefcase },
       { href: "/admin/certificates", label: "Certificates", icon: FileBadge },
+      { href: "/admin/videos", label: "Videos", icon: Video },
       { href: "/admin/testimonials", label: "Testimonials", icon: MessageSquareQuote },
       { href: "/admin/settings", label: "Site numbers", icon: Settings },
     ],
@@ -46,8 +50,8 @@ export default function AdminNav({ email, unread }: { email: string; unread: num
     <aside className="bg-ink text-white lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-64 lg:flex-col">
       <div className="flex items-center justify-between px-5 py-4 lg:py-6">
         <Link href="/admin" className="flex items-center gap-2.5">
-          <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-accent-500"><Droplets className="size-5" aria-hidden /></span>
-          <span className="leading-tight"><span className="block font-heading text-lg font-extrabold tracking-tight">Disha Admin</span><span className="block text-xs text-slate-400">Water Treatments</span></span>
+          <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white"><Image src="/logo-droplet-v5.png" alt="" width={79} height={82} className="h-8 w-auto" /></span>
+          <span className="leading-tight"><span className="block font-heading text-[15px] font-extrabold tracking-tight">Disha Water Treatments Pvt Ltd</span><span className="block text-xs text-slate-400">Admin panel</span></span>
         </Link>
         <button onClick={out} className="text-slate-300 hover:text-white lg:hidden" aria-label="Sign out"><LogOut className="size-5" /></button>
       </div>

@@ -1,26 +1,27 @@
 import { randomUUID } from "node:crypto"
 import { mkdir, writeFile } from "node:fs/promises"
 import path from "node:path"
-import { put } from "@vercel/blob"
+import { AwsClient } from "aws4fetch"
 import { requireAdmin } from "@/lib/auth/require-admin"
 import { isCrossOrigin } from "@/lib/request"
 import { UPLOAD_DIR } from "@/lib/uploads/dir"
 import { CONTENT_TYPE, MAX_COVER_BYTES, MAX_PDF_BYTES, validateCover, validatePdf } from "@/lib/uploads/validate"
 
-// shortcut: Vercel caps function request bodies at 4.5 MB, so covers above that fail on Vercel before this runs;
-// switch to client uploads (@vercel/blob/client handleUpload) if larger covers are needed.
+// shortcut: Vercel caps function request bodies at 4.5 MB, so larger files fail on Vercel before this runs;
+// switch to presigned direct-to-R2 uploads if bigger PDFs or images are needed.
 export async function POST(request: Request): Promise<Response> {
   const auth = await requireAdmin(request)
   if (auth instanceof Response) return auth
   if (isCrossOrigin(request)) return Response.json({ error: "Cross-origin request refused." }, { status: 403 })
 
-  const token = process.env.BLOB_READ_WRITE_TOKEN
-  // Without a blob token, files go to the disk folder in UPLOAD_DIR (a mounted volume when self-hosting) or, in `next dev`, public/uploads.
-  const local = !token && (process.env.NODE_ENV === "development" || !!process.env.UPLOAD_DIR)
-  if (!token && !local) {
-    console.error("admin upload: BLOB_READ_WRITE_TOKEN is not set")
+  const { R2_ACCOUNT_ID: account, R2_ACCESS_KEY_ID: keyId, R2_SECRET_ACCESS_KEY: secret, R2_BUCKET: bucket, R2_PUBLIC_URL: publicUrl } = process.env
+  const r2 = !!(account && keyId && secret && bucket && publicUrl)
+  // Without R2 settings, files go to the disk folder in UPLOAD_DIR (a mounted volume when self-hosting) or, in `next dev`, public/uploads.
+  const local = !r2 && (process.env.NODE_ENV === "development" || !!process.env.UPLOAD_DIR)
+  if (!r2 && !local) {
+    console.error("admin upload: R2_* environment variables are not set")
     return Response.json(
-      { error: "Image uploads are not set up: BLOB_READ_WRITE_TOKEN is missing on the server." },
+      { error: "Uploads are not set up: the R2 storage settings are missing on the server." },
       { status: 503 },
     )
   }
@@ -54,15 +55,17 @@ export async function POST(request: Request): Promise<Response> {
 
   try {
     // Server-chosen name: the client filename never reaches the storage path.
-    const blob = await put(`uploads/${randomUUID()}.${ext}`, Buffer.from(bytes), {
-      access: "public",
-      contentType,
-      addRandomSuffix: false,
-      token: token!,
+    const key = `uploads/${randomUUID()}.${ext}`
+    const client = new AwsClient({ accessKeyId: keyId!, secretAccessKey: secret!, service: "s3", region: "auto" })
+    const res = await client.fetch(`https://${account}.r2.cloudflarestorage.com/${bucket}/${key}`, {
+      method: "PUT",
+      body: bytes,
+      headers: { "content-type": contentType, "cache-control": "public, max-age=31536000, immutable" },
     })
-    return Response.json({ url: blob.url })
+    if (!res.ok) throw new Error(`R2 responded ${res.status}`)
+    return Response.json({ url: `${publicUrl!.replace(/\/$/, "")}/${key}` })
   } catch (err) {
-    console.error("admin upload: blob put failed:", err instanceof Error ? err.message : "unknown error")
-    return Response.json({ error: "Could not store the image. Try again shortly." }, { status: 502 })
+    console.error("admin upload: R2 put failed:", err instanceof Error ? err.message : "unknown error")
+    return Response.json({ error: "Could not store the file. Try again shortly." }, { status: 502 })
   }
 }

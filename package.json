@@ -13,7 +13,7 @@
     "seed-admin": "tsx --env-file=.env.local scripts/seed-admin.ts"
   },
   "dependencies": {
-    "@vercel/blob": "^2.9.0",
+    "aws4fetch": "^1.0.20",
     "bcryptjs": "^3.0.3",
     "framer-motion": "^12.20.1",
     "jose": "^6.2.19",

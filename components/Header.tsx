@@ -25,11 +25,11 @@ function MegaMenu({ pathname }: { pathname: string }) {
   const on = (href: string) => pathname.startsWith(href);
   return (
     <div ref={ref} className="relative" onMouseLeave={() => setOpen(false)}>
-      <div className="flex gap-8">
+      <div className="flex gap-5 xl:gap-8">
         {NAV_GROUPS.map((g, i) => (
           <button key={g.name} type="button" aria-expanded={open} aria-controls="mega-panel"
             onMouseEnter={() => { setFocus(i); setOpen(true); }} onClick={() => { setFocus(i); setOpen(!open || focus !== i); }}
-            className={`flex items-center gap-1 py-3 text-base font-medium whitespace-nowrap transition-colors hover:text-brand-600 ${open && focus === i ? "text-brand-600" : ""} ${g.items.some((x) => on(x.href)) ? "font-semibold text-brand-600" : ""}`}>
+            className={`flex items-center gap-1 py-3 text-lg font-medium whitespace-nowrap transition-colors hover:text-brand-600 ${open && focus === i ? "text-brand-600" : ""} ${g.items.some((x) => on(x.href)) ? "font-semibold text-brand-600" : ""}`}>
             {g.name}
             <ChevronDown aria-hidden className={`size-4 transition-transform ${open && focus === i ? "rotate-180" : ""}`} />
           </button>
@@ -68,17 +68,18 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const active = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
-  const link = "py-3 text-base font-medium whitespace-nowrap transition-colors hover:text-brand-600 aria-[current=page]:font-semibold aria-[current=page]:text-brand-600";
+  const link = "py-3 text-lg font-medium whitespace-nowrap transition-colors hover:text-brand-600 aria-[current=page]:font-semibold aria-[current=page]:text-brand-600";
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-chalk/95 backdrop-blur">
       <div className="px-5 mx-auto max-w-6xl">
-        <div className="flex items-center justify-between h-[68px]">
+        <div className="flex items-center justify-between h-16">
           <Link href="/" className="flex items-center gap-2.5 group" onClick={() => setOpen(false)}>
-            <Image src="/logo.png" alt={SITE.name} width={231} height={130} priority className="h-[60px] w-auto" />
+            <Image src="/logo-droplet-v5.png" alt="" width={79} height={82} priority className="h-11 w-auto transition-transform group-hover:-rotate-3" />
+            <span className="max-w-[10rem] font-heading text-base font-extrabold leading-tight tracking-tight text-brand-700 sm:max-w-none sm:text-lg xl:text-xl">{SITE.name}</span>
           </Link>
 
-          <nav className="hidden gap-8 lg:flex" aria-label="Main">
+          <nav className="hidden gap-5 xl:gap-8 lg:flex" aria-label="Main">
             <MegaMenu pathname={pathname} />
             {NAV_LINKS.map((l) => <Link key={l.href} href={l.href} aria-current={active(l.href) ? "page" : undefined} className={link}>{l.name}</Link>)}
           </nav>
@@ -101,7 +102,7 @@ export default function Header() {
                   <ul className="pb-2 pl-3">
                     {g.items.map((i) => (
                       <li key={i.href}>
-                        <Link href={i.href} onClick={() => setOpen(false)} aria-current={active(i.href) ? "page" : undefined} className={`${link} block !py-2.5 !text-[15px]`}>{i.name}</Link>
+                        <Link href={i.href} onClick={() => setOpen(false)} aria-current={active(i.href) ? "page" : undefined} className={`${link} block !py-2.5 !text-base`}>{i.name}</Link>
                       </li>
                     ))}
                   </ul>

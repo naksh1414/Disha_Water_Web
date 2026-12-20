@@ -1,5 +1,6 @@
 import type { FieldSpec } from "@/components/admin/ResourceForm";
 import { PROJECT_CATEGORIES } from "@/lib/content/schemas";
+import { SERVICE_GROUPS, SERVICE_ICONS } from "@/lib/service-icons";
 
 const order: FieldSpec = { name: "order", label: "Position", type: "number", help: "Smaller numbers appear first." };
 const published: FieldSpec = { name: "published", label: "Visibility", type: "checkbox" };
@@ -48,3 +49,32 @@ export const certificateFields: FieldSpec[] = [
   published,
 ];
 export const certificateDefaults = { title: "", client: "", detail: "", file: "", image: "", order: 0, published: true };
+
+export const videoFields: FieldSpec[] = [
+  { name: "title", label: "Title", type: "text", help: "For example the plant or site name." },
+  { name: "url", label: "YouTube link", type: "text", max: 200, help: "Paste the video link from YouTube. Upload the video on your YouTube channel first." },
+  { name: "detail", label: "Short note", type: "text" },
+  order,
+  published,
+];
+export const videoDefaults = { title: "", url: "", detail: "", order: 0, published: true };
+
+export const serviceFields: FieldSpec[] = [
+  { name: "title", label: "Service name", type: "text" },
+  { name: "description", label: "Description", type: "textarea", max: 600 },
+  { name: "section", label: "Where it shows", type: "select", options: [{ value: "core", label: "Core services (inside a group)" }, { value: "additional", label: "Additional services (cards)" }] },
+  { name: "group", label: "Group", type: "select", help: "Only used for core services.", options: [{ value: "", label: "None" }, ...SERVICE_GROUPS.map((g) => ({ value: g, label: g }))] },
+  { name: "icon", label: "Icon", type: "select", options: SERVICE_ICONS.map((i) => ({ value: i, label: i })) },
+  order,
+  published,
+];
+export const serviceDefaults = { title: "", description: "", section: "core", group: "Engineering & Design", icon: "Settings", order: 0, published: true };
+
+export const industryFields: FieldSpec[] = [
+  { name: "title", label: "Sector name", type: "text" },
+  { name: "text", label: "Description", type: "textarea", max: 400 },
+  { name: "image", label: "Photo", type: "image" },
+  order,
+  published,
+];
+export const industryDefaults = { title: "", text: "", image: "", order: 0, published: true };

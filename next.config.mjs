@@ -2,8 +2,8 @@
 const nextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
-    // Admin uploads in production are stored on Vercel Blob.
-    remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
+    // Admin uploads in production are stored on Cloudflare R2 and served from R2_PUBLIC_URL.
+    remotePatterns: process.env.R2_PUBLIC_URL ? [{ protocol: "https", hostname: new URL(process.env.R2_PUBLIC_URL).hostname }] : [],
   },
 };
 export default nextConfig;

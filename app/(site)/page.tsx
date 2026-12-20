@@ -2,13 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import { ArrowRight, ArrowUpRight, CheckCircle, Users, Award, Zap, Shield, Waves, Droplets, Factory, Phone } from "lucide-react";
+import { ArrowUpRight, CheckCircle, Users, Award, Zap, Shield, Waves, Droplets, Factory, Phone } from "lucide-react";
 import Button from "@/components/Button";
-import CertificateCarousel from "@/components/CertificateCarousel";
 import EnquiryForm from "@/components/EnquiryForm";
 import { Reveal } from "@/components/Reveal";
 import { SITE } from "@/lib/site";
-import { getCertificates, getSettings } from "@/lib/content/store";
+import PhotoGallery from "@/components/PhotoGallery";
+import VideoSection from "@/components/VideoSection";
+import { getSettings } from "@/lib/content/store";
+import { getAllVideos } from "@/lib/content/youtube";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -48,70 +50,58 @@ const headline = "Clean water for homes, industry and cities.";
 const wrap = "mx-auto max-w-6xl px-5 py-8 md:py-10";
 
 export default async function Home() {
-  const [settings, certificates] = await Promise.all([getSettings(), getCertificates()]);
+  const [settings, { videos }] = await Promise.all([getSettings(), getAllVideos()]);
   const stats = settings.homeStats;
   return (
     <>
-      <section className="drift relative bg-[linear-gradient(115deg,#f4f9fb_35%,#e3f1f7_70%,#cfe5ef_100%)]">
-        <div className="mx-auto grid min-h-[min(100dvh-4.5rem,40rem)] max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-12 px-5 py-8 md:py-10 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <p className="anim-rise mb-5 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-sm font-semibold">
-              <span aria-hidden className="size-2 rounded-full bg-[#509dc1]" />
-              ISO Certified Quality
-            </p>
-            <h1 className="text-[2.5rem] leading-[1.02] font-extrabold tracking-[-0.04em] text-balance sm:text-5xl md:text-6xl">
-              {headline.split(" ").map((w, i) => (
-                <span key={i}>
-                  <span className="anim-rise inline-block" style={{ "--d": `${120 + i * 70}ms` } as CSSProperties}>{w}</span>{" "}
-                </span>
-              ))}
-            </h1>
-            <p style={{ "--d": "600ms" } as CSSProperties} className="anim-rise mt-6 max-w-[40ch] text-lg leading-relaxed text-slate-600">
-              Engineering excellence with ISO-certified solutions, expert teams and a commitment to environmental sustainability.
-            </p>
-            <div style={{ "--d": "720ms" } as CSSProperties} className="anim-rise mt-9 flex flex-wrap gap-3">
-              <Button href="/quote" size="lg">Request a Quote</Button>
-              <Button href="/previous-works" size="lg" variant="outline" className="!border-brand-600 !text-brand-600 hover:!bg-brand-50">View Our Work</Button>
-            </div>
-          </div>
-          <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:gap-4 lg:ml-auto lg:w-full lg:max-w-[28rem]">
-            <ul aria-hidden className="grid grid-cols-[repeat(2,minmax(0,1fr))] grid-rows-2 gap-3 sm:gap-4">
-              {tiles.map((t, i) => (
-                <li key={t.label} className={`anim-pop ${t.area}`} style={{ "--d": `${350 + i * 130}ms` } as CSSProperties}>
-                  <div className={`bob flex h-full flex-col justify-between rounded-3xl p-5 sm:p-6 ${t.tone} ${t.area.includes("row-span-2") ? "min-h-72" : "min-h-36 sm:min-h-44"}`} style={{ "--d": `${-i * 1.7}s` } as CSSProperties}>
-                    <t.icon className="size-14 sm:size-20" strokeWidth={1.5} />
-                    <span className="text-base font-bold tracking-[-0.01em] sm:text-lg">{t.label}</span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <Link href="/previous-works" style={{ "--d": "750ms" } as CSSProperties} className="anim-pop group flex items-center gap-4 rounded-3xl border border-slate-200 bg-white/80 p-3 pr-5 transition-colors hover:border-ink/40">
-              <span className="relative w-16 h-16 overflow-hidden shrink-0 rounded-xl">
-                <Image src="/images/stock/35627363.webp" alt="" fill sizes="64px" className="object-cover" />
+      <section className="relative overflow-hidden bg-[linear-gradient(135deg,#144a62_0%,#195e7b_40%,#1478a7_100%)] text-white">
+        <Image src="/images/stock/35627363.webp" alt="" fill priority sizes="100vw" className="object-cover opacity-15 mix-blend-luminosity" />
+        <div aria-hidden className="absolute -right-24 -top-24 size-96 rounded-full bg-brand-400/25 blur-3xl" />
+        <div aria-hidden className="absolute -bottom-32 -left-16 size-96 rounded-full bg-brand-200/20 blur-3xl" />
+        <div className="relative mx-auto flex min-h-[min(100dvh-4rem,40rem)] max-w-4xl flex-col items-center justify-center px-5 pb-28 pt-14 text-center md:pb-32">
+          <p className="anim-rise mb-5 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-sm font-semibold backdrop-blur">
+            <span aria-hidden className="size-2 rounded-full bg-brand-200" />
+            ISO Certified Quality
+          </p>
+          <h1 className="text-[2.5rem] leading-[1.02] font-extrabold tracking-[-0.04em] text-balance sm:text-5xl md:text-6xl lg:text-7xl">
+            {headline.split(" ").map((w, i) => (
+              <span key={i}>
+                <span className="anim-rise inline-block" style={{ "--d": `${120 + i * 70}ms` } as CSSProperties}>{w}</span>{" "}
               </span>
-              <span className="flex-1 min-w-0">
-                <span className="block text-xs font-semibold tracking-wide uppercase text-brand-600">Our work</span>
-                <span className="block text-lg font-bold truncate tracking-[-0.01em]">500+ projects delivered</span>
-              </span>
-              <ArrowUpRight aria-hidden className="size-5 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </Link>
+            ))}
+          </h1>
+          <p style={{ "--d": "600ms" } as CSSProperties} className="anim-rise mt-6 max-w-[52ch] text-lg leading-relaxed text-white/85">
+            Engineering excellence with ISO-certified solutions, expert teams and a commitment to environmental sustainability.
+          </p>
+          <div style={{ "--d": "720ms" } as CSSProperties} className="anim-rise mt-9 flex flex-wrap justify-center gap-3">
+            <Button href="/quote" size="lg" variant="light">Request a Quote</Button>
+            <Button href="/previous-works" size="lg" variant="glass">View Our Work</Button>
           </div>
+          <ul style={{ "--d": "850ms" } as CSSProperties} className="anim-rise mt-12 grid w-full grid-cols-1 gap-3 sm:grid-cols-3">
+            {tiles.map((t) => (
+              <li key={t.label} className="flex items-center justify-center gap-3 rounded-2xl border border-white/20 bg-white/10 px-5 py-4 backdrop-blur">
+                <t.icon aria-hidden className="size-6 shrink-0" strokeWidth={1.75} />
+                <span className="font-semibold">{t.label}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <section aria-label="Track record" className={wrap}>
+      <section aria-label="Track record" className="relative z-10 mx-auto -mt-16 max-w-6xl px-5 md:-mt-20">
         <Reveal>
-          <h2 className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Proven Track Record of Excellence</h2>
-          <p className="mt-3 max-w-[48ch] text-base text-ink/75 md:text-lg">Numbers that speak for our commitment to quality and customer satisfaction</p>
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-ink/10 md:p-8">
+            <h2 className="text-center text-sm font-bold uppercase tracking-wide text-brand-700">Proven Track Record of Excellence</h2>
+            <dl className="mt-5 grid grid-cols-2 gap-y-6 sm:grid-cols-4 sm:divide-x sm:divide-slate-200">
+              {stats.map((t) => (
+                <div key={t.label} className="px-4 text-center">
+                  <dd className="text-3xl font-bold tracking-[-0.02em] text-brand-700 tabular-nums md:text-4xl">{t.number}</dd>
+                  <dt className="mt-1 text-sm text-slate-600">{t.label}</dt>
+                </div>
+              ))}
+            </dl>
+          </div>
         </Reveal>
-        <dl className="grid grid-cols-2 py-6 mt-8 border-y border-slate-200 gap-y-5 sm:grid-cols-4 sm:divide-x sm:divide-slate-200">
-          {stats.map((t) => (
-            <div key={t.label} className="px-4 text-center">
-              <dd className="text-2xl font-bold tracking-[-0.02em] sm:text-3xl tabular-nums">{t.number}</dd>
-              <dt className="mt-1 text-sm text-slate-600">{t.label}</dt>
-            </div>
-          ))}
-        </dl>
       </section>
 
       <section aria-labelledby="services-heading" className={wrap}>
@@ -184,7 +174,9 @@ export default async function Home() {
         </div>
       </section>
 
-      <CertificateCarousel certificates={certificates} />
+      <VideoSection videos={videos} channel={settings.youtubeChannel} />
+
+      <PhotoGallery />
 
       <section id="contact" aria-labelledby="contact-heading" className={wrap}>
         <div className="grid overflow-hidden rounded-[2rem] border border-slate-200 bg-white lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
