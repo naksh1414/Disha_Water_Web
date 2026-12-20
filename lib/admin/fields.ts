@@ -7,13 +7,14 @@ const published: FieldSpec = { name: "published", label: "Visibility", type: "ch
 
 export const productFields: FieldSpec[] = [
   { name: "category", label: "Product name", type: "text" },
-  { name: "description", label: "Description", type: "textarea" },
+  { name: "description", label: "Short description", type: "textarea", help: "Shown on the products list, next to a Read more button." },
   { name: "image", label: "Photo", type: "image" },
+  { name: "details", label: "Full details", type: "richtext", help: "Shown on the product page that Read more opens. Add advantages, uses, specifications and anything else." },
   { name: "items", label: "Types and variants", type: "list", placeholder: "Variant", addLabel: "Add variant" },
   order,
   published,
 ];
-export const productDefaults = { category: "", description: "", image: "", items: [], order: 0, published: true };
+export const productDefaults = { category: "", description: "", image: "", details: "", items: [], order: 0, published: true };
 
 export const projectFields: FieldSpec[] = [
   { name: "title", label: "Project title", type: "text" },

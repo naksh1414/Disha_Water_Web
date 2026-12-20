@@ -26,6 +26,11 @@ export async function POST(request: Request): Promise<Response> {
     )
   }
 
+  if (r2 && /r2\.cloudflarestorage\.com/.test(publicUrl!)) {
+    console.error("admin upload: R2_PUBLIC_URL is the private S3 endpoint, not a public URL")
+    return Response.json({ error: "R2_PUBLIC_URL must be the bucket's public address (r2.dev or custom domain), not the cloudflarestorage.com one." }, { status: 503 })
+  }
+
   const pdf = new URL(request.url).searchParams.get("type") === "pdf"
   // Refuse an oversized body before buffering it (multipart overhead allowed).
   if (Number(request.headers.get("content-length")) > (pdf ? MAX_PDF_BYTES : MAX_COVER_BYTES) + 64 * 1024) {

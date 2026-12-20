@@ -6,12 +6,12 @@ import { getProducts } from "@/lib/content/store";
 import type { Product } from "@/lib/content/schemas";
 import { Reveal } from "@/components/Reveal";
 import Button from "@/components/Button";
+import { slug } from "@/lib/content/slug";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Products", description: "Our range of water and sewage treatment products: screens, lamella, carbon filters, membranes, softeners and more." };
 
 const tones = ["bg-[#dcecf4]", "bg-[#cfe5ef]", "bg-[#bfdfec]", "bg-lav"];
-const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 
 function Chips({ items }: { items: string[] }) {
@@ -47,7 +47,7 @@ const Products = async () => {
     <div>
       <PageHero title={"Our Product Range"} subtitle={`Our extensive product range covers all aspects of water and wastewater treatment systems engineered for high performance.`} />
 
-      <nav aria-label="Products" className="sticky top-[68px] z-40 border-b border-slate-200 bg-chalk/95 backdrop-blur">
+      <nav aria-label="Products" className="sticky top-16 z-40 border-b border-slate-200 bg-chalk/95 backdrop-blur">
         <ul className="flex gap-2 px-5 py-3 mx-auto overflow-x-auto max-w-6xl">
           {productRange.map((p) => (
             <li key={p.category} className="shrink-0">
@@ -67,7 +67,8 @@ const Products = async () => {
           <Photo product={featured} tone={tones[0]} className="min-h-72 lg:min-h-[26rem]" />
           <div className="flex flex-col justify-center p-8 md:p-12">
             <h2 className="text-3xl font-bold capitalize tracking-[-0.03em] md:text-4xl">{featured.category.toLowerCase()}</h2>
-            <p className="mt-3 text-lg text-slate-600">{featured.description}</p>
+            <p className="mt-3 text-lg text-slate-600 text-justify">{featured.description}</p>
+            <div className="mt-5"><Button href={`/products/${slug(featured.category)}`} variant="outline" icon={ArrowRight} iconPosition="right">Read more</Button></div>
             <div className="mt-6"><Chips items={featured.items} /></div>
           </div>
         </article>
@@ -80,7 +81,8 @@ const Products = async () => {
               <Photo product={product} tone={tones[(i + 1) % tones.length]} className="h-64" />
               <div className="flex flex-col flex-1 p-7">
                 <h2 className="text-2xl font-bold capitalize tracking-[-0.02em]">{product.category.toLowerCase()}</h2>
-                <p className="mt-2 text-slate-600">{product.description}</p>
+                <p className="mt-2 text-slate-600 text-justify">{product.description}</p>
+                <div className="mt-4"><Button href={`/products/${slug(product.category)}`} variant="outline" size="sm" icon={ArrowRight} iconPosition="right">Read more</Button></div>
                 <div className="mt-5"><Chips items={product.items} /></div>
               </div>
             </article>

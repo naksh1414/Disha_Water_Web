@@ -1,7 +1,7 @@
 // Built-in content: shown when there is no database, and the source for `npm run seed`.
 import type { CertificateInput, GalleryPhotoInput, IndustryInput, ProductInput, ServiceInput, ProjectInput, SettingsInput } from "./schemas";
 
-export const defaultProducts: ProductInput[] = [
+export const defaultProducts: Omit<ProductInput, "details" | "order" | "published">[] = [
   {
     category: "BAR SCREEN",
     description:
@@ -75,7 +75,7 @@ export const defaultProducts: ProductInput[] = [
       "Mixed Bed",
     ],
   },
-].map((p, i) => ({ ...p, order: i, published: true }));
+].map((p, i) => ({ ...p, details: "", order: i, published: true })) as ProductInput[];
 
 export const defaultProjects: ProjectInput[] = [
   {

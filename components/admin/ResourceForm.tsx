@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import ImageUpload from "./ImageUpload";
 import PdfUpload from "./PdfUpload";
+import MarkdownEditor from "./MarkdownEditor";
 import ListEditor from "./ListEditor";
 import { inputCls, Panel } from "./ui";
 import Button from "@/components/Button";
@@ -10,7 +11,7 @@ import Button from "@/components/Button";
 export type FieldSpec =
   | { name: string; label: string; type: "text" | "textarea" | "number"; help?: string; max?: number }
   | { name: string; label: string; type: "select"; options: { value: string; label: string }[]; help?: string }
-  | { name: string; label: string; type: "image" | "pdf" | "checkbox"; help?: string }
+  | { name: string; label: string; type: "image" | "pdf" | "richtext" | "checkbox"; help?: string }
   | { name: string; label: string; type: "list"; placeholder?: string; addLabel?: string; help?: string };
 
 // One form for products, projects and testimonials: fields are described in lib/admin/fields.ts.
@@ -51,6 +52,7 @@ export default function ResourceForm({ kind, id, initial, fields, backHref, noun
                 </select>
               )}
               {f.type === "image" && <ImageUpload value={String(values[f.name] ?? "")} onChange={(v) => set(f.name, v)} />}
+              {f.type === "richtext" && <MarkdownEditor id={f.name} value={String(values[f.name] ?? "")} onChange={(v) => set(f.name, v)} />}
               {f.type === "pdf" && <PdfUpload value={String(values[f.name] ?? "")} onChange={(v) => set(f.name, v)} />}
               {f.type === "checkbox" && (
                 <label className="inline-flex items-center gap-3">

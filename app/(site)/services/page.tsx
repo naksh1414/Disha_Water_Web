@@ -27,7 +27,7 @@ const Services = async () => {
     <>
       <PageHero title="Our Services" image="/images/stock/19517566.webp" subtitle="Comprehensive water treatment solutions designed to meet your specific needs, from residential purifiers to large-scale industrial systems." />
 
-      <nav aria-label="Service groups" className="sticky top-[68px] z-40 border-b border-slate-200 bg-chalk/95 backdrop-blur">
+      <nav aria-label="Service groups" className="sticky top-16 z-40 border-b border-slate-200 bg-chalk/95 backdrop-blur">
         <ul className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-5 py-3">
           {groups.map((g) => (
             <li key={g.name} className="shrink-0">
