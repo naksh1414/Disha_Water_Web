@@ -42,7 +42,7 @@ export default async function InfoPage({ params }: Props) {
         ))}
         {p.cta && <div className="flex justify-center"><Button href={p.cta.href} size="lg">{p.cta.label}</Button></div>}
       </div>
-      <CtaPanel title="Let's keep nature clean, together" text="Talk to our team about water, waste and land treatment for your site." />
+      <CtaPanel title="Let's keep nature clean, together" text="Talk to our team about water and wastewater treatment for your site." />
     </>
   );
 }

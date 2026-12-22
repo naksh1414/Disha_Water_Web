@@ -193,6 +193,7 @@ export const defaultSettings: SettingsInput = {
     { number: "100%", label: "Client Satisfaction" },
   ],
   youtubeChannel: "https://www.youtube.com/@mrgarg7285",
+  mapLink: "https://www.google.com/maps/dir//Disha+water+Treatments+Pvt+Ltd,+Block-A-4%2F5,+Sector+80+Rd,+Phase-2,+Noida,+Uttar+Pradesh+201305/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x390cefe3676fd6f7:0x627139d87f312b62",
   phones: ["+91 9899170571", "+91 9873355052"],
   email: "rahulgarg365@yahoo.co.in",
   address: "A 4/5, Sector 80, Phase II Noida 201305 U.P. INDIA",

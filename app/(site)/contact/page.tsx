@@ -9,6 +9,8 @@ export const metadata: Metadata = { title: "Contact Us", description: "Contact D
 import { Reveal } from "@/components/Reveal";
 import type { SettingsInput } from "@/lib/content/schemas";
 import { getSettings } from "@/lib/content/store";
+import { SITE } from "@/lib/site";
+import Button from "@/components/Button";
 const contactInfoFor = (st: SettingsInput) => [
   { icon: Phone, title: "Phone", details: st.phones, description: "24/7 Emergency Support Available", tone: "bg-[#dcecf4] text-band" },
   { icon: Mail, title: "Email", details: [st.email], description: "We respond within 24 hours", tone: "bg-[#cfe5ef] text-aqua" },
@@ -24,7 +26,9 @@ const faqs = [
 ];
 
 export default async function Contact() {
-  const contactInfo = contactInfoFor(await getSettings());
+  const settings = await getSettings();
+  const contactInfo = contactInfoFor(settings);
+  const mapQuery = encodeURIComponent(`${SITE.name}, ${settings.address}`);
   return (
     <>
       <PageHero title="Contact Us" subtitle="Ready to discuss your water treatment needs? Get in touch with our expert team for a free consultation and personalized solution." />
@@ -62,7 +66,7 @@ export default async function Contact() {
         <div className="mt-8 overflow-hidden rounded-[2rem] border border-slate-200">
           <iframe
             title="Office Location Map"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.3042603974366!2d77.40800687545773!3d28.618111375678035!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ceff09d3f8b0d%3A0x94f8fc7d312b15ef!2sA-4%2F5%2C%20Phase%20II%2C%20Sector%2088%2C%20Noida%2C%20Uttar%20Pradesh%20201305%2C%20India!5e0!3m2!1sen!2sin!4v1720095022006!5m2!1sen!2sin"
+            src={`https://maps.google.com/maps?q=${mapQuery}&output=embed`}
             width="100%"
             height="380"
             allowFullScreen={true}
@@ -70,6 +74,7 @@ export default async function Contact() {
             className="block h-[380px] w-full border-0"
           ></iframe>
         </div>
+        {settings.mapLink && <div className="mt-6 flex justify-center"><Button href={settings.mapLink} size="lg">Get directions</Button></div>}
       </section>
 
       <section aria-labelledby="faq-heading" className="mx-auto max-w-6xl px-5 py-8 md:py-10">

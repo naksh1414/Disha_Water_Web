@@ -52,6 +52,7 @@ export default function SettingsForm({ initial }: { initial: SettingsInput }) {
         <div><p className="mb-2 text-sm font-semibold">Phone numbers</p><ListEditor value={v.phones} onChange={(x) => set("phones", x)} placeholder="Phone" addLabel="Add number" /></div>
         <div><label htmlFor="email" className="mb-2 block text-sm font-semibold">Email</label><input id="email" type="email" value={v.email} maxLength={150} onChange={(e) => set("email", e.target.value)} className={inputCls} /></div>
         <div><label htmlFor="address" className="mb-2 block text-sm font-semibold">Address</label><input id="address" value={v.address} maxLength={150} onChange={(e) => set("address", e.target.value)} className={inputCls} /></div>
+        <div><label htmlFor="map" className="mb-2 block text-sm font-semibold">Office location (Google Maps link)</label><p className="mb-2 text-sm text-slate-500">Open your office in Google Maps, copy the link from the address bar or Share, and paste it here. It becomes the "Get directions" button on the Contact page.</p><input id="map" type="url" placeholder="https://www.google.com/maps/..." value={v.mapLink} maxLength={600} onChange={(e) => set("mapLink", e.target.value)} className={inputCls} /></div>
         <div><p className="mb-2 text-sm font-semibold">Business hours</p><ListEditor value={v.hours} onChange={(x) => set("hours", x)} placeholder="Hours" addLabel="Add line" /></div>
       </Panel>
       <Panel className="space-y-6">

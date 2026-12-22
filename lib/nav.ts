@@ -1,4 +1,4 @@
-import { Recycle, Leaf, Lightbulb, Newspaper, Download, Briefcase, Waves, Package, Factory, ListChecks, Building2, Target, HelpCircle, Award, type LucideIcon } from "lucide-react";
+import { Leaf, Lightbulb, Newspaper, Download, Briefcase, Waves, Package, Factory, ListChecks, Building2, Target, HelpCircle, Award, type LucideIcon } from "lucide-react";
 
 const services = { name: "Cleaner Water (Services)", href: "/services", icon: Waves, desc: "Design, supply, installation and maintenance" };
 const products = { name: "Products", href: "/products", icon: Package, desc: "Screens, clarifiers, filters, membranes, softeners" };
@@ -6,7 +6,6 @@ const industries = { name: "Industries", href: "/industries", icon: Factory, des
 const process = { name: "Process", href: "/process", icon: ListChecks, desc: "From site assessment to support" };
 const works = { name: "Previous Works", href: "/previous-works" };
 const experience = { name: "Achievements", href: "/achievements", icon: Award, desc: "Client certificates for work we have delivered" };
-const waste = { name: "Cleaner Land (Solid Waste)", href: "/solutions/solid-waste-and-land", icon: Recycle, desc: "Waste handling, recycling and land clean-up" };
 const sustain = { name: "Sustainability", href: "/leadership/sustainability", icon: Leaf, desc: "Our approach to protecting nature" };
 const innovation = { name: "Innovation", href: "/leadership/innovation", icon: Lightbulb, desc: "Engineering that keeps improving" };
 const news = { name: "News & Updates", href: "/company/news", icon: Newspaper, desc: "Announcements and project updates" };
@@ -22,7 +21,7 @@ export type NavItem = { name: string; href: string; icon?: LucideIcon; desc?: st
 
 // desktop header: groups open one shared panel that lists every group with its options
 export const NAV_GROUPS: { name: string; items: NavItem[] }[] = [
-  { name: "Solutions", items: [services, waste, process] },
+  { name: "Solutions", items: [services, process] },
   { name: "Leadership", items: [experience, works, sustain, innovation] },
   { name: "Company", items: [about, mission, videos, news, downloads, faq, career] },
 ];
@@ -30,6 +29,6 @@ export const NAV_LINKS: NavItem[] = [industries, products, contact];
 
 export const ALL_LINKS = [
   { name: "Home", href: "/" },
-  services, waste, products, industries, process, works, experience, sustain, innovation, videos, about, mission, news, downloads, faq, career, contact,
+  services, products, industries, process, works, experience, sustain, innovation, videos, about, mission, news, downloads, faq, career, contact,
 ];
 export const ROUTES = ["/", "/quote", ...ALL_LINKS.map((l) => l.href).filter((h) => h !== "/")];

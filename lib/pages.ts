@@ -4,22 +4,11 @@ export type InfoPage = { group: string; slug: string; title: string; subtitle: s
 
 export const INFO_PAGES: InfoPage[] = [
   {
-    group: "solutions", slug: "solid-waste-and-land", title: "Cleaner Land: Solid Waste & Land",
-    subtitle: "Treatment and management of waste so land and soil stay clean for the next generation.",
-    sections: [
-      { heading: "What we do", body: ["Beyond water, Disha works on keeping land clean: handling solid waste responsibly and reducing what reaches the ground and the water below it."],
-        points: ["Solid waste handling and segregation systems", "Recycling and resource recovery", "Sludge handling from treatment plants", "Land and soil clean-up support"] },
-      { heading: "How we work", body: ["Every site is different. We assess the waste, the space and the local rules first, then design a system you can run and maintain."],
-        points: ["Site assessment", "Design and supply", "Installation and commissioning", "Operation support and maintenance"] },
-    ],
-    cta: { label: "Discuss your site", href: "/quote" },
-  },
-  {
     group: "leadership", slug: "sustainability", title: "Sustainability",
-    subtitle: "Our work is about nature: cleaner water, cleaner land and a lighter footprint.",
+    subtitle: "Our work is about nature: cleaner water and a lighter footprint.",
     sections: [
-      { heading: "Our approach", body: ["Every plant we build exists to return cleaner water and land to the environment. We design for compliance first, then for low energy use and easy upkeep."],
-        points: ["Treat waste at the source", "Reuse treated water where possible", "Choose long-lasting equipment", "Support clients in meeting environmental norms"] },
+      { heading: "Our approach", body: ["Every plant we build exists to return cleaner water to the environment. We design for compliance first, then for low energy use and easy upkeep."],
+        points: ["Treat wastewater at the source", "Reuse treated water where possible", "Choose long-lasting equipment", "Support clients in meeting environmental norms"] },
       { heading: "Water reuse", body: ["Treated water can serve gardens, cooling and cleaning instead of fresh supply. We help clients plan reuse into their treatment design."] },
     ],
     cta: { label: "Plan a greener plant", href: "/quote" },
@@ -47,7 +36,7 @@ export const INFO_PAGES: InfoPage[] = [
   },
   {
     group: "company", slug: "career", title: "Career",
-    subtitle: "Join a team that works for cleaner water, land and air.",
+    subtitle: "Join a team that works for cleaner water.",
     sections: [
       { heading: "Job vacancies", body: ["There are no open positions listed right now. We still like to hear from engineers, technicians and site supervisors."] },
       { heading: "Life at Disha", body: ["You work on real treatment plants, learn from experienced engineers, and see the result of your work in the environment around you."] },
