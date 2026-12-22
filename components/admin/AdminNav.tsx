@@ -14,7 +14,7 @@ const groups = [
       { href: "/admin/industries", label: "Industries", icon: Factory },
       { href: "/admin/products", label: "Products", icon: Boxes },
       { href: "/admin/projects", label: "Previous works", icon: Briefcase },
-      { href: "/admin/certificates", label: "Certificates", icon: FileBadge },
+      { href: "/admin/certificates", label: "Achievements", icon: FileBadge },
       { href: "/admin/gallery", label: "Photo gallery", icon: Images },
       { href: "/admin/videos", label: "Videos", icon: Video },
       { href: "/admin/testimonials", label: "Testimonials", icon: MessageSquareQuote },

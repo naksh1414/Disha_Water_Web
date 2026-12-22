@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
@@ -20,7 +21,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-brand-700 focus:px-4 focus:py-3 focus:font-semibold focus:text-white">Skip to content</a>
       <Header />
       <main id="main">{children}</main>
-      <Footer />
+      <Suspense fallback={<div aria-hidden className="min-h-64 bg-white" />}><Footer /></Suspense>
       <AnalyticsTracker />
     </>
   );
