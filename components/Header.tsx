@@ -24,20 +24,20 @@ function MegaMenu({ pathname }: { pathname: string }) {
   }, [open]);
   const on = (href: string) => pathname.startsWith(href);
   return (
-    <div ref={ref} className="relative" onMouseLeave={() => setOpen(false)}>
-      <div className="flex gap-5 xl:gap-8">
+    <div ref={ref} onMouseLeave={() => setOpen(false)}>
+      <div className="flex gap-6">
         {NAV_GROUPS.map((g, i) => (
           <button key={g.name} type="button" aria-expanded={open} aria-controls="mega-panel"
             onMouseEnter={() => { setFocus(i); setOpen(true); }} onClick={() => { setFocus(i); setOpen(!open || focus !== i); }}
-            className={`flex items-center gap-1 py-3 text-lg font-medium whitespace-nowrap transition-colors hover:text-brand-600 ${open && focus === i ? "text-brand-600" : ""} ${g.items.some((x) => on(x.href)) ? "font-semibold text-brand-600" : ""}`}>
+            className={`flex items-center gap-1 py-3 text-base 2xl:text-lg font-medium whitespace-nowrap transition-colors hover:text-brand-600 ${open && focus === i ? "text-brand-600" : ""} ${g.items.some((x) => on(x.href)) ? "font-semibold text-brand-600" : ""}`}>
             {g.name}
             <ChevronDown aria-hidden className={`size-4 transition-transform ${open && focus === i ? "rotate-180" : ""}`} />
           </button>
         ))}
       </div>
       {open && (
-        <div id="mega-panel" className="absolute left-1/2 top-full z-50 w-[46rem] -translate-x-[40%] pt-2">
-          <div className="grid grid-cols-[1.5fr_1fr] gap-2 p-3 bg-white border shadow-xl rounded-3xl border-slate-200 shadow-ink/10">
+        <div id="mega-panel" className="absolute inset-x-0 top-14 z-50 mx-auto max-w-6xl px-5 pt-4">
+          <div className="grid grid-cols-3 gap-2 p-3 bg-white border shadow-xl rounded-3xl border-slate-200 shadow-ink/10">
             {NAV_GROUPS.map((g, i) => (
               <div key={g.name} className={`rounded-2xl p-3 ${i === focus ? "bg-brand-50/60" : ""}`}>
                 <p className="px-3 pb-2 text-xs font-bold tracking-wide uppercase text-slate-500">{g.name}</p>
@@ -68,31 +68,31 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const active = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
-  const link = "py-3 text-lg font-medium whitespace-nowrap transition-colors hover:text-brand-600 aria-[current=page]:font-semibold aria-[current=page]:text-brand-600";
+  const link = "py-3 text-base 2xl:text-lg font-medium whitespace-nowrap transition-colors hover:text-brand-600 aria-[current=page]:font-semibold aria-[current=page]:text-brand-600";
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-chalk/95 backdrop-blur">
       <div className="px-5 mx-auto max-w-6xl">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-16 gap-6 xl:gap-10">
           <Link href="/" className="flex items-center gap-2.5 group" onClick={() => setOpen(false)}>
-            <Image src="/logo-droplet-v5.png" alt="" width={79} height={82} priority className="h-11 w-auto transition-transform group-hover:-rotate-3" />
+            <Image src="/logo-droplet-v5.png" alt="" width={95} height={95} priority className="h-12 w-auto transition-transform group-hover:-rotate-3" />
             <span className="max-w-[10rem] font-heading text-base font-extrabold leading-tight tracking-tight text-brand-700 sm:max-w-none sm:text-lg xl:text-xl">{SITE.name}</span>
           </Link>
 
-          <nav className="hidden gap-5 xl:gap-8 lg:flex" aria-label="Main">
+          <nav className="hidden gap-6 xl:flex xl:ml-auto xl:mr-2" aria-label="Main">
             <MegaMenu pathname={pathname} />
             {NAV_LINKS.map((l) => <Link key={l.href} href={l.href} aria-current={active(l.href) ? "page" : undefined} className={link}>{l.name}</Link>)}
           </nav>
 
-          <div className="hidden lg:block"><Button href="/quote">Request a Quote</Button></div>
+          <div className="hidden xl:block"><Button href="/quote">Request a Quote</Button></div>
 
-          <button className="p-2 -mr-2 rounded-lg lg:hidden hover:bg-slate-100" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Close menu" : "Open menu"}>
+          <button className="p-2 -mr-2 rounded-lg xl:hidden hover:bg-slate-100" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Close menu" : "Open menu"}>
             {open ? <X className="size-6" /> : <Menu className="size-6" />}
           </button>
         </div>
 
         {open && (
-          <nav id="mobile-nav" className="flex flex-col pb-4 lg:hidden" aria-label="Mobile">
+          <nav id="mobile-nav" className="flex flex-col pb-4 xl:hidden" aria-label="Mobile">
             {NAV_GROUPS.map((g) => (
                 <details key={g.name} className="border-b group border-slate-200" open={g.items.some((i) => active(i.href))}>
                   <summary className={`${link} flex cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden`}>
@@ -109,7 +109,6 @@ export default function Header() {
                 </details>
             ))}
             {NAV_LINKS.map((l) => <Link key={l.href} href={l.href} onClick={() => setOpen(false)} aria-current={active(l.href) ? "page" : undefined} className={`${link} border-b border-slate-200`}>{l.name}</Link>)}
-            <Link href="/contact" onClick={() => setOpen(false)} aria-current={active("/contact") ? "page" : undefined} className={`${link} border-b border-slate-200`}>Contact</Link>
             <Button href="/quote" className="mt-4">Request a Quote</Button>
           </nav>
         )}

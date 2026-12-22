@@ -15,7 +15,7 @@ export const productSchema = z.object({
   description: text.min(1),
   image,
   items: list(),
-  details: z.string().max(20000).default(""),
+  details: z.string().max(60000).default(""),
   order: z.number().int().min(0).max(10000).default(0),
   published: z.boolean().default(true),
 });

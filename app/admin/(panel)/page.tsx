@@ -25,10 +25,10 @@ export default async function Dashboard() {
     listEnquiries(1, 5),
   ]);
   const cards = [
-    { href: "/admin/enquiries", label: "Unread enquiries", value: unread, icon: Inbox, tone: "bg-[#bfdfec]", icon_: "bg-sun text-ink" },
-    { href: "/admin/metrics", label: "Visitors, 30 days", value: m.visitors, icon: Users, tone: "bg-[#dcecf4]", icon_: "bg-band text-white" },
-    { href: "/admin/products", label: "Products", value: products, icon: Boxes, tone: "bg-[#cfe5ef]", icon_: "bg-aqua text-white" },
-    { href: "/admin/projects", label: "Projects", value: projects, icon: Briefcase, tone: "bg-lav", icon_: "bg-[#195e7b] text-white" },
+    { href: "/admin/enquiries", label: "Unread enquiries", value: unread, icon: Inbox, tone: "bg-[#bfe6c9]", icon_: "bg-sun text-ink" },
+    { href: "/admin/metrics", label: "Visitors, 30 days", value: m.visitors, icon: Users, tone: "bg-[#dcf0e1]", icon_: "bg-band text-white" },
+    { href: "/admin/products", label: "Products", value: products, icon: Boxes, tone: "bg-[#c9e8d0]", icon_: "bg-aqua text-white" },
+    { href: "/admin/projects", label: "Projects", value: projects, icon: Briefcase, tone: "bg-lav", icon_: "bg-[#1a6e36] text-white" },
   ];
   const actions = [
     { href: "/admin/products/new", label: "Add a product", icon: Boxes },

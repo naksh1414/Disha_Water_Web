@@ -19,22 +19,22 @@ export const metadata: Metadata = {
 };
 
 const features = [
-  { icon: Shield, title: "ISO Certified Quality", description: "Premium water treatment solutions meeting international quality standards with rigorous testing protocols." },
+  { icon: Shield, title: "Reliable Quality", description: "Water treatment solutions built with tested equipment and careful site checks." },
   { icon: Users, title: "Expert Engineering Team", description: "Seasoned professionals with 15+ years of specialized experience in advanced water treatment technologies." },
   { icon: Award, title: "Industry Excellence", description: "Recognized leader serving 500+ satisfied clients across residential, commercial, and industrial sectors." },
   { icon: Zap, title: "24/7 Premium Support", description: "Comprehensive round-the-clock maintenance and technical support for all our advanced systems." },
 ];
 
 const services = [
-  { icon: Factory, title: "Industrial Water Treatment", description: "Comprehensive water treatment plants for industrial and municipal applications with cutting-edge technology.", tone: "bg-[#dcecf4] hover:bg-[#c8dfeb]", mark: "text-band" },
-  { icon: Waves, title: "Advanced Sewage Treatment", description: "State-of-the-art sewage treatment systems ensuring environmental compliance and sustainability.", tone: "bg-[#cfe5ef] hover:bg-[#bcd9e6]", mark: "text-aqua" },
-  { icon: Droplets, title: "Premium Water Purifiers", description: "High-performance home and office purification systems with genuine replacement components.", tone: "bg-[#bfdfec] hover:bg-[#a2d2e3]", mark: "text-ink" },
+  { icon: Factory, title: "Industrial Water Treatment", description: "Comprehensive water treatment plants for industrial and municipal applications with cutting-edge technology.", tone: "bg-[#dcf0e1] hover:bg-[#c8dfeb]", mark: "text-band" },
+  { icon: Waves, title: "Advanced Sewage Treatment", description: "State-of-the-art sewage treatment systems ensuring environmental compliance and sustainability.", tone: "bg-[#c9e8d0] hover:bg-[#bcd9e6]", mark: "text-aqua" },
+  { icon: Droplets, title: "Premium Water Purifiers", description: "High-performance home and office purification systems with genuine replacement components.", tone: "bg-[#bfe6c9] hover:bg-[#aee3b8]", mark: "text-ink" },
 ];
 
 const pillars = [
   { icon: Waves, title: "Pure Treatment", desc: "Advanced filtration systems for crystal clear results" },
   { icon: Shield, title: "Reliable Support", desc: "24/7 maintenance and emergency response" },
-  { icon: Users, title: "Expert Team", desc: "Certified professionals with proven expertise" },
+  { icon: Users, title: "Expert Team", desc: "Experienced professionals with proven expertise" },
   { icon: Zap, title: "Fast Install", desc: "Quick deployment with minimal disruption" },
 ];
 
@@ -54,15 +54,11 @@ export default async function Home() {
   const stats = settings.homeStats;
   return (
     <>
-      <section className="relative overflow-hidden bg-[linear-gradient(135deg,#144a62_0%,#195e7b_40%,#1478a7_100%)] text-white">
+      <section className="relative overflow-hidden bg-[linear-gradient(135deg,#15572c_0%,#1a6e36_40%,#1f8a3f_100%)] text-white">
         <Image src="/images/stock/35627363.webp" alt="" fill priority sizes="100vw" className="object-cover opacity-15 mix-blend-luminosity" />
         <div aria-hidden className="absolute -right-24 -top-24 size-96 rounded-full bg-brand-400/25 blur-3xl" />
         <div aria-hidden className="absolute -bottom-32 -left-16 size-96 rounded-full bg-brand-200/20 blur-3xl" />
-        <div className="relative mx-auto flex min-h-[min(100dvh-4rem,40rem)] max-w-4xl flex-col items-center justify-center px-5 pb-28 pt-14 text-center md:pb-32">
-          <p className="anim-rise mb-5 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-sm font-semibold backdrop-blur">
-            <span aria-hidden className="size-2 rounded-full bg-brand-200" />
-            ISO Certified Quality
-          </p>
+        <div className="relative mt-14 mx-auto flex min-h-[min(100dvh-4rem,40rem)] max-w-4xl flex-col items-center justify-center px-5 pb-28 pt-14 text-center md:pb-32">
           <h1 className="text-[2.5rem] leading-[1.02] font-extrabold tracking-[-0.04em] text-balance sm:text-5xl md:text-6xl lg:text-7xl">
             {headline.split(" ").map((w, i) => (
               <span key={i}>
@@ -71,7 +67,7 @@ export default async function Home() {
             ))}
           </h1>
           <p style={{ "--d": "600ms" } as CSSProperties} className="anim-rise mt-6 max-w-[52ch] text-lg leading-relaxed text-white/85">
-            Engineering excellence with ISO-certified solutions, expert teams and a commitment to environmental sustainability.
+            Engineering excellence with dependable solutions, expert teams and a commitment to environmental sustainability.
           </p>
           <div style={{ "--d": "720ms" } as CSSProperties} className="anim-rise mt-9 flex flex-wrap justify-center gap-3">
             <Button href="/quote" size="lg" variant="light">Request a Quote</Button>
@@ -159,7 +155,7 @@ export default async function Home() {
             <div className="grid gap-x-8 gap-y-8 mt-10 sm:grid-cols-2">
               {pillars.map((p) => (
                 <div key={p.title} className="flex gap-4">
-                  <span aria-hidden className="flex items-center justify-center size-12 shrink-0 rounded-xl bg-[#cfe5ef] text-aqua"><p.icon className="size-6" /></span>
+                  <span aria-hidden className="flex items-center justify-center size-12 shrink-0 rounded-xl bg-[#c9e8d0] text-aqua"><p.icon className="size-6" /></span>
                   <div>
                     <h3 className="text-lg font-bold">{p.title}</h3>
                     <p className="mt-1 text-slate-600">{p.desc}</p>
@@ -190,7 +186,7 @@ export default async function Home() {
                 ))}
               </ul>
               <a href={`tel:${settings.phones[0].replace(/\s/g, "")}`} className="flex items-center gap-4 p-4 mt-10 transition-shadow bg-white shadow-sm group rounded-2xl hover:shadow-md lg:mt-auto">
-                <span aria-hidden className="flex items-center justify-center size-12 shrink-0 rounded-xl bg-[#cfe5ef] text-aqua"><Phone className="size-6" /></span>
+                <span aria-hidden className="flex items-center justify-center size-12 shrink-0 rounded-xl bg-[#c9e8d0] text-aqua"><Phone className="size-6" /></span>
                 <span>
                   <span className="block font-semibold">{settings.phones[0]}</span>
                   <span className="block text-sm text-slate-600">Prefer to talk? Call us.</span>

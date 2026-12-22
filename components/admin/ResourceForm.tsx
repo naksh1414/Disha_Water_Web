@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import ImageUpload from "./ImageUpload";
 import PdfUpload from "./PdfUpload";
-import MarkdownEditor from "./MarkdownEditor";
+import RichTextEditor from "./RichTextEditor";
 import ListEditor from "./ListEditor";
 import { inputCls, Panel } from "./ui";
 import Button from "@/components/Button";
@@ -52,7 +52,7 @@ export default function ResourceForm({ kind, id, initial, fields, backHref, noun
                 </select>
               )}
               {f.type === "image" && <ImageUpload value={String(values[f.name] ?? "")} onChange={(v) => set(f.name, v)} />}
-              {f.type === "richtext" && <MarkdownEditor id={f.name} value={String(values[f.name] ?? "")} onChange={(v) => set(f.name, v)} />}
+              {f.type === "richtext" && <RichTextEditor value={String(values[f.name] ?? "")} onChange={(v) => set(f.name, v)} />}
               {f.type === "pdf" && <PdfUpload value={String(values[f.name] ?? "")} onChange={(v) => set(f.name, v)} />}
               {f.type === "checkbox" && (
                 <label className="inline-flex items-center gap-3">

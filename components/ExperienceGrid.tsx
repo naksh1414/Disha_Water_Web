@@ -41,7 +41,7 @@ export default function ExperienceGrid({ initial }: { initial: Page }) {
 
   if (items.length === 0) return <p className="mx-auto my-12 max-w-6xl px-5 text-slate-600">No certificates to show yet.</p>;
   return (
-    <section aria-label="Experience certificates" className="mx-auto max-w-6xl px-5 py-8 md:py-10">
+    <section aria-label="Achievements" className="mx-auto max-w-6xl px-5 py-8 md:py-10">
       <p className="mb-6 text-lg font-semibold">{initial.total} experience certificates <span className="font-normal text-slate-500">· showing {items.length}</span></p>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
         {items.map((c, i) => (
