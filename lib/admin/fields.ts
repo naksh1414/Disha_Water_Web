@@ -1,6 +1,7 @@
 import type { FieldSpec } from "@/components/admin/ResourceForm";
 import { PROJECT_CATEGORIES } from "@/lib/content/schemas";
 import { SERVICE_GROUPS, SERVICE_ICONS } from "@/lib/service-icons";
+import { SOLUTION_ICONS } from "@/lib/solution-icons";
 
 const order: FieldSpec = { name: "order", label: "Position", type: "number", help: "Smaller numbers appear first." };
 const published: FieldSpec = { name: "published", label: "Visibility", type: "checkbox" };
@@ -70,6 +71,21 @@ export const serviceFields: FieldSpec[] = [
   published,
 ];
 export const serviceDefaults = { title: "", description: "", section: "core", group: "Engineering & Design", icon: "Settings", order: 0, published: true };
+
+export const solutionFields: FieldSpec[] = [
+  { name: "title", label: "Solution name", type: "text", help: "Also becomes the page address, e.g. Sewage Treatment Plant -> /solutions/sewage-treatment-plant." },
+  { name: "short", label: "One-line summary", type: "textarea", max: 200, help: "Shown on the Solutions card." },
+  { name: "image", label: "Photo", type: "image", help: "Shown on the Solutions card and at the top of the solution page." },
+  { name: "icon", label: "Icon", type: "select", options: SOLUTION_ICONS.map((i) => ({ value: i, label: i })) },
+  { name: "intro", label: "Introduction", type: "textarea", max: 1500, help: "First paragraph on the solution page." },
+  { name: "industrial", label: "Industrial points", type: "list", placeholder: "Point", addLabel: "Add point" },
+  { name: "municipal", label: "Municipal points", type: "list", placeholder: "Point", addLabel: "Add point" },
+  { name: "stages", label: "Typical treatment stages", type: "list", placeholder: "Stage", addLabel: "Add stage", help: "Shown as a numbered list, in this order." },
+  { name: "details", label: "More details", type: "richtext", help: "Your own sections: advantages, applications, technical data, anything else. Use the Preview tab to see it as visitors will." },
+  order,
+  published,
+];
+export const solutionDefaults = { title: "", short: "", icon: "Waves", image: "", intro: "", industrial: [] as string[], municipal: [] as string[], stages: [] as string[], details: "", order: 0, published: true };
 
 export const industryFields: FieldSpec[] = [
   { name: "title", label: "Sector name", type: "text" },

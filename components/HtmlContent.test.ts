@@ -18,4 +18,10 @@ describe("HtmlContent", () => {
     expect(html("<p>&lt;script&gt;</p>")).toContain("<p>&lt;script&gt;</p>");
     expect(html("one\n\ntwo")).toContain("<p>one</p><p>two</p>");
   });
+  it("keeps safe images and drops unsafe ones", () => {
+    const out = html('<img src="/uploads/a.png" alt="x"><img src="javascript:alert(1)"><img src="data:image/png;base64,AA"><img src="https://cdn.example.com/b.webp" onerror="x()">');
+    expect(out).toContain('src="/uploads/a.png"');
+    expect(out).toContain('src="https://cdn.example.com/b.webp"');
+    expect(out).not.toMatch(/javascript|data:|onerror/i);
+  });
 });

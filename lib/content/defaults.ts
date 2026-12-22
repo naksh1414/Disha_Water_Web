@@ -1,5 +1,5 @@
 // Built-in content: shown when there is no database, and the source for `npm run seed`.
-import type { CertificateInput, GalleryPhotoInput, IndustryInput, ProductInput, ServiceInput, ProjectInput, SettingsInput } from "./schemas";
+import type { CertificateInput, GalleryPhotoInput, IndustryInput, SolutionInput, ProductInput, ServiceInput, ProjectInput, SettingsInput } from "./schemas";
 
 export const defaultProducts: Omit<ProductInput, "details" | "order" | "published">[] = [
   {
@@ -256,6 +256,176 @@ export const defaultServices: ServiceInput[] = [
   { title: "Maintenance & Support", description: "24/7 maintenance support and regular servicing to keep your systems running at peak efficiency.", section: "additional", group: "", icon: "Shield" },
   { title: "System Upgrades", description: "Modernization and upgrade services to improve efficiency and extend system lifespan.", section: "additional", group: "", icon: "Zap" },
 ].map((r) => ({ order: 0, published: true, ...r })) as ServiceInput[];
+
+export const defaultSolutions = [
+  {
+    "title": "Sewage Treatment Plant",
+    "short": "Biological treatment of sewage so it can be safely discharged or reused.",
+    "icon": "Waves",
+    "image": "/images/stock/19517566.webp",
+    "intro": "A sewage treatment plant (STP) removes solids, organic load and pathogens from domestic sewage. We design and build plants for towns and cities and for industrial townships, campuses and commercial complexes.",
+    "industrial": [
+      "Plants for factory townships, campuses and hotels",
+      "Treated water reused for gardening, flushing and cooling",
+      "Compact designs where space is limited"
+    ],
+    "municipal": [
+      "Town and city sewerage schemes, sized in MLD",
+      "Plants that meet pollution control board discharge norms",
+      "Operation and maintenance support after commissioning"
+    ],
+    "stages": [
+      "Screening and grit removal",
+      "Equalisation",
+      "Biological treatment (ASP, MBBR, SBR or MBR)",
+      "Clarification",
+      "Disinfection",
+      "Sludge handling"
+    ],
+    "order": 0,
+    "details": "",
+    "published": true
+  },
+  {
+    "title": "Effluent Treatment Plant",
+    "short": "Treatment of industrial process wastewater to meet discharge norms or enable reuse.",
+    "icon": "FlaskConical",
+    "image": "/images/stock/2280571.webp",
+    "intro": "An effluent treatment plant (ETP) treats wastewater from industrial processes, which differs in each industry. We study the effluent first, then design the stages it needs.",
+    "industrial": [
+      "Process-specific design for each industry",
+      "Neutralisation, chemical and biological treatment",
+      "Recovery of treated water for process reuse"
+    ],
+    "municipal": [
+      "Common effluent treatment plants (CETP) for industrial clusters",
+      "Shared treatment for groups of small units",
+      "Compliance support with the pollution control board"
+    ],
+    "stages": [
+      "Screening and equalisation",
+      "Neutralisation",
+      "Coagulation and flocculation",
+      "Primary clarification",
+      "Biological treatment",
+      "Polishing and sludge dewatering"
+    ],
+    "order": 1,
+    "details": "",
+    "published": true
+  },
+  {
+    "title": "Water Treatment Plant",
+    "short": "Clarification and filtration of raw water into safe process or drinking water.",
+    "icon": "Droplets",
+    "image": "/gallery/11.webp",
+    "intro": "A water treatment plant (WTP) turns river, canal, bore or tank water into water fit for drinking or for plant use. The stages depend on what is in your raw water, so we begin with a water analysis.",
+    "industrial": [
+      "Pre-treatment for boilers, cooling towers and process lines",
+      "Iron and manganese removal, softening, demineralisation",
+      "Pressure filters and activated carbon filters"
+    ],
+    "municipal": [
+      "Drinking water supply schemes for towns and villages",
+      "Clarifiers, rapid gravity filters and disinfection",
+      "Treated water storage and distribution support"
+    ],
+    "stages": [
+      "Aeration and pre-chlorination",
+      "Coagulation and flocculation",
+      "Clarification",
+      "Filtration",
+      "Disinfection",
+      "Treated water storage"
+    ],
+    "order": 2,
+    "details": "",
+    "published": true
+  },
+  {
+    "title": "Reverse Osmosis Systems",
+    "short": "Membrane desalination and high-purity water for industry and communities.",
+    "icon": "Filter",
+    "image": "/images/stock/416528.webp",
+    "intro": "Reverse osmosis (RO) pushes water through a membrane that holds back dissolved salts and fine contaminants. It is used where water must be much cleaner than filtration alone can make it.",
+    "industrial": [
+      "High-purity water for process, boiler feed and pharma-grade needs",
+      "Reject water reduction and recovery",
+      "Skid-mounted systems for quick installation"
+    ],
+    "municipal": [
+      "Brackish water treatment for drinking supply",
+      "Community RO plants",
+      "Fluoride, nitrate and high-TDS problem waters"
+    ],
+    "stages": [
+      "Pre-treatment (filtration and softening)",
+      "Antiscalant and cartridge filtration",
+      "High-pressure pumping",
+      "RO membrane stage",
+      "Post-treatment and storage",
+      "Membrane cleaning cycle"
+    ],
+    "order": 3,
+    "details": "",
+    "published": true
+  },
+  {
+    "title": "Ultrafiltration Plant",
+    "short": "Fine membrane filtration that removes turbidity, bacteria and suspended particles.",
+    "icon": "ListFilter",
+    "image": "/images/membrane.webp",
+    "intro": "Ultrafiltration (UF) uses hollow-fibre membranes with very small pores. It removes suspended solids, bacteria and many viruses without adding chemicals to the water.",
+    "industrial": [
+      "Protecting RO membranes as pre-treatment",
+      "Polishing treated wastewater for reuse",
+      "Process water that needs low turbidity"
+    ],
+    "municipal": [
+      "Drinking water filtration from surface sources",
+      "Polishing treated sewage for reuse",
+      "Compact alternative to conventional clarification"
+    ],
+    "stages": [
+      "Strainer or screen filtration",
+      "UF membrane filtration",
+      "Backwash and air scour",
+      "Chemical enhanced cleaning",
+      "Treated water tank",
+      "Automation and monitoring"
+    ],
+    "order": 4,
+    "details": "",
+    "published": true
+  },
+  {
+    "title": "Membrane Systems",
+    "short": "MBR, nanofiltration, microfiltration and other membrane-based treatment.",
+    "icon": "Layers",
+    "image": "/images/stock/35627363.webp",
+    "intro": "Membrane systems cover the wider family of membrane treatment: microfiltration, ultrafiltration, nanofiltration and reverse osmosis, and membrane bioreactors (MBR) that combine biological treatment with membrane separation.",
+    "industrial": [
+      "Membrane bioreactors for compact effluent treatment",
+      "Water recovery and reuse in plants",
+      "Selecting the right membrane for the duty"
+    ],
+    "municipal": [
+      "MBR sewage plants where land is scarce",
+      "High-quality treated water for reuse",
+      "Upgrading older plants with membrane stages"
+    ],
+    "stages": [
+      "Feed analysis and membrane selection",
+      "Pre-treatment",
+      "Membrane stage",
+      "Cleaning and maintenance cycle",
+      "Instrumentation and control",
+      "Operator training"
+    ],
+    "order": 5,
+    "published": true
+  }
+] as SolutionInput[];
 
 export const defaultIndustries: IndustryInput[] = [
   { title: "Industrial", text: "Water treatment plants and sewage treatment systems for industrial applications, designed for environmental compliance.", image: "/images/membrane.webp" },

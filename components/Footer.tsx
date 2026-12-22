@@ -1,17 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Phone, Mail, MapPin } from "lucide-react";
-import { NAV_GROUPS, NAV_LINKS } from "@/lib/nav";
+import { NAV_GROUPS, NAV_LAST, NAV_LINKS } from "@/lib/nav";
 import { SITE } from "@/lib/site";
-import { getSettings } from "@/lib/content/store";
+import { getSettings, getSolutions } from "@/lib/content/store";
+import { slug } from "@/lib/content/slug";
 
 const services = ["Water Treatment Plants", "Sewage Treatment Plants", "Water Purifiers", "Filtration Systems", "Maintenance & Support"];
-// Same groups as the header menu; the direct header links (Industries, Products) go under Solutions.
-const groups = NAV_GROUPS.map((g) => (g.name === "Solutions" ? { ...g, items: [...NAV_LINKS, ...g.items] } : g));
+// Same groups as the header menu; Industries and Products go under Leadership, and Solutions is built from the admin-managed list.
+const groups = NAV_GROUPS.map((g) => (g.name === "Leadership" ? { ...g, items: [...[...NAV_LINKS, ...NAV_LAST].filter((l) => l.href !== "/solutions"), ...g.items] } : g));
 const link = "w-fit text-slate-600 transition-colors hover:text-brand-600";
 
 export default async function Footer() {
-  const settings = await getSettings();
+  const [settings, solutions] = await Promise.all([getSettings(), getSolutions()]);
+  const columns = [{ name: "Solutions", items: [{ name: "All Solutions", href: "/solutions" }, ...solutions.map((x) => ({ name: x.title, href: `/solutions/${slug(x.title)}` }))] }, ...groups];
   return (
     <footer className="bg-white">
       <div aria-hidden className="drift h-1 bg-gradient-to-r from-brand-600 via-aqua to-sun" />
@@ -22,7 +24,7 @@ export default async function Footer() {
           </Link>
           <p className="mt-6 max-w-[26ch] font-heading text-2xl font-bold leading-snug tracking-[-0.02em] text-balance">Clean water for homes, industry and cities.</p>
         </div>
-        {groups.map((g) => (
+        {columns.map((g) => (
           <nav key={g.name} aria-label={g.name} className="grid content-start gap-3 md:col-span-2">
             <p className="font-semibold">{g.name}</p>
             {g.items.map((i) => <Link key={i.href} href={i.href} className={link}>{i.name}</Link>)}

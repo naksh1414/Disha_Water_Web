@@ -39,3 +39,11 @@
   .rich li { margin-top: 0.375rem; }
   .rich a { color: theme("colors.brand.600"); font-weight: 600; text-decoration: underline; }
 }
+
+/* Placeholder blocks shown while a page waits for its data. */
+@layer components {
+  .shimmer { position: relative; overflow: hidden; background: #dde8e1; border-radius: 0.375rem; }
+  .shimmer::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.65), transparent); animation: shimmer 1.4s infinite; }
+  @media (prefers-reduced-motion: reduce) { .shimmer::after { animation: none; } }
+}
+@keyframes shimmer { to { transform: translateX(100%); } }

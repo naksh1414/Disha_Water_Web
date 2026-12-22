@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { SERVICE_GROUPS, SERVICE_ICONS } from "@/lib/service-icons";
+import { SOLUTION_ICONS } from "@/lib/solution-icons";
 
 const short = z.string().trim().min(1).max(150);
 const text = z.string().trim().max(4000);
@@ -60,6 +61,20 @@ export const industrySchema = z.object({
   published: z.boolean().default(true),
 });
 
+export const solutionSchema = z.object({
+  title: short,
+  short: z.string().trim().min(1).max(200),
+  icon: z.enum(SOLUTION_ICONS),
+  image: image.default(""),
+  intro: text.min(1).max(1500),
+  industrial: list(10),
+  municipal: list(10),
+  stages: list(12),
+  details: z.string().max(60000).default(""),
+  order: z.number().int().min(0).max(10000).default(0),
+  published: z.boolean().default(true),
+});
+
 export const galleryPhotoSchema = z.object({
   image: z.string().trim().min(1).max(500).refine((s) => s.startsWith("/") || /^https:\/\//.test(s), "Image must be a path or https URL"),
   alt: optional,
@@ -109,6 +124,7 @@ export type ProjectInput = z.infer<typeof projectSchema>;
 export type TestimonialInput = z.infer<typeof testimonialSchema>;
 export type VideoInput = z.infer<typeof videoSchema>;
 export type ServiceInput = z.infer<typeof serviceSchema>;
+export type SolutionInput = z.infer<typeof solutionSchema>;
 export type IndustryInput = z.infer<typeof industrySchema>;
 export type GalleryPhotoInput = z.infer<typeof galleryPhotoSchema>;
 export type CertificateInput = z.infer<typeof certificateSchema>;
@@ -122,3 +138,4 @@ export type Video = WithId<VideoInput>;
 export type Service = WithId<ServiceInput>;
 export type GalleryPhoto = WithId<GalleryPhotoInput>;
 export type Industry = WithId<IndustryInput>;
+export type Solution = WithId<SolutionInput>;

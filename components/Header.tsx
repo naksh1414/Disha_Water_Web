@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
-import { NAV_GROUPS, NAV_LINKS } from "@/lib/nav";
+import { NAV_GROUPS, NAV_LAST, NAV_LINKS } from "@/lib/nav";
 import { SITE } from "@/lib/site";
 import Button from "./Button";
 
@@ -36,12 +36,12 @@ function MegaMenu({ pathname }: { pathname: string }) {
         ))}
       </div>
       {open && (
-        <div id="mega-panel" className="absolute inset-x-0 top-14 z-50 mx-auto max-w-6xl px-5 pt-4">
-          <div className="grid grid-cols-3 gap-2 p-3 bg-white border shadow-xl rounded-xl border-slate-200 shadow-ink/10">
+        <div id="mega-panel" className="absolute inset-x-0 top-14 z-50 mx-auto max-w-4xl px-5 pt-4">
+          <div className="grid gap-2 p-3 bg-white border shadow-xl rounded-xl border-slate-200 shadow-ink/10">
             {NAV_GROUPS.map((g, i) => (
               <div key={g.name} className={`rounded-lg p-3 ${i === focus ? "bg-brand-50/60" : ""}`}>
                 <p className="px-3 pb-2 text-xs font-bold tracking-wide uppercase text-slate-500">{g.name}</p>
-                <ul>
+                <ul className="grid grid-cols-3 auto-rows-fr gap-y-1">
                   {g.items.map((it) => (
                     <li key={it.href}>
                       <Link href={it.href} onClick={() => setOpen(false)} aria-current={on(it.href) ? "page" : undefined}
@@ -80,8 +80,9 @@ export default function Header() {
           </Link>
 
           <nav className="hidden gap-6 xl:flex xl:ml-auto xl:mr-2" aria-label="Main">
-            <MegaMenu pathname={pathname} />
             {NAV_LINKS.map((l) => <Link key={l.href} href={l.href} aria-current={active(l.href) ? "page" : undefined} className={link}>{l.name}</Link>)}
+            <MegaMenu pathname={pathname} />
+            {NAV_LAST.map((l) => <Link key={l.href} href={l.href} aria-current={active(l.href) ? "page" : undefined} className={link}>{l.name}</Link>)}
           </nav>
 
           <div className="hidden xl:block"><Button href="/quote">Request a Quote</Button></div>
@@ -93,22 +94,23 @@ export default function Header() {
 
         {open && (
           <nav id="mobile-nav" className="flex flex-col pb-4 xl:hidden" aria-label="Mobile">
-            {NAV_GROUPS.map((g) => (
-                <details key={g.name} className="border-b group border-slate-200" open={g.items.some((i) => active(i.href))}>
-                  <summary className={`${link} flex cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden`}>
-                    {g.name}
-                    <ChevronDown aria-hidden className="size-4 transition-transform group-open:rotate-180" />
-                  </summary>
-                  <ul className="pb-2 pl-3">
-                    {g.items.map((i) => (
-                      <li key={i.href}>
-                        <Link href={i.href} onClick={() => setOpen(false)} aria-current={active(i.href) ? "page" : undefined} className={`${link} block !py-2.5 !text-base`}>{i.name}</Link>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-            ))}
             {NAV_LINKS.map((l) => <Link key={l.href} href={l.href} onClick={() => setOpen(false)} aria-current={active(l.href) ? "page" : undefined} className={`${link} border-b border-slate-200`}>{l.name}</Link>)}
+            {NAV_GROUPS.map((g) => (
+              <details key={g.name} className="border-b group border-slate-200" open={g.items.some((i) => active(i.href))}>
+                <summary className={`${link} flex cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden`}>
+                  {g.name}
+                  <ChevronDown aria-hidden className="size-4 transition-transform group-open:rotate-180" />
+                </summary>
+                <ul className="pb-2 pl-3">
+                  {g.items.map((i) => (
+                    <li key={i.href}>
+                      <Link href={i.href} onClick={() => setOpen(false)} aria-current={active(i.href) ? "page" : undefined} className={`${link} block !py-2.5 !text-base`}>{i.name}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ))}
+            {NAV_LAST.map((l) => <Link key={l.href} href={l.href} onClick={() => setOpen(false)} aria-current={active(l.href) ? "page" : undefined} className={`${link} border-b border-slate-200`}>{l.name}</Link>)}
             <Button href="/quote" className="mt-4">Request a Quote</Button>
           </nav>
         )}
