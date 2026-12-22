@@ -26,7 +26,7 @@ export default async function ProductPage({ params }: Props) {
       <section className="mx-auto max-w-6xl px-5 pt-8 md:pt-10">
         <Button href="/products" variant="outline" size="sm" icon={ArrowLeft}>All products</Button>
         <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
-          <div className="relative min-h-72 overflow-hidden rounded-l-[2rem] bg-[#dcecf4] lg:min-h-[28rem]">
+          <div className="relative min-h-72 overflow-hidden rounded-l-xl bg-[#dcecf4] lg:min-h-[28rem]">
             {p.image && <Image src={p.image} alt={p.category} fill priority sizes="(min-width: 1024px) 40vw, 100vw" className="object-contain p-8 mix-blend-multiply" />}
           </div>
           <div>

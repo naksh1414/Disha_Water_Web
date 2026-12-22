@@ -39,7 +39,7 @@ const Products = async () => {
     return (
       <div>
         <PageHero title={"Our Product Range"} subtitle={`Our extensive product range covers all aspects of water and wastewater treatment systems engineered for high performance.`} />
-        <section className="mx-auto max-w-6xl px-5 py-8 md:py-10"><p className="rounded-3xl border border-slate-200 bg-white p-8 text-slate-600">Our product list is being updated. Please contact us for details.</p></section>
+        <section className="mx-auto max-w-6xl px-5 py-8 md:py-10"><p className="rounded-xl border border-slate-200 bg-white p-8 text-slate-600">Our product list is being updated. Please contact us for details.</p></section>
       </div>
     );
   }
@@ -63,7 +63,7 @@ const Products = async () => {
         </p>
 
         <Reveal>
-        <article id={slug(featured.category)} className="grid overflow-hidden bg-white border scroll-mt-36 rounded-[2rem] border-slate-200 lg:grid-cols-2">
+        <article id={slug(featured.category)} className="grid overflow-hidden bg-white border scroll-mt-36 rounded-xl border-slate-200 lg:grid-cols-2">
           <Photo product={featured} tone={tones[0]} className="min-h-72 lg:min-h-[26rem]" />
           <div className="flex flex-col justify-center p-8 md:p-12">
             <h2 className="text-3xl font-bold capitalize tracking-[-0.03em] md:text-4xl">{featured.category.toLowerCase()}</h2>
@@ -77,7 +77,7 @@ const Products = async () => {
         <div className="grid gap-4 mt-4 md:grid-cols-2 md:gap-5 md:mt-5">
           {rest.map((product, i) => (
             <Reveal key={product.category} delay={(i % 2) * 0.08} className="h-full">
-            <article id={slug(product.category)} className="flex h-full flex-col overflow-hidden bg-white border scroll-mt-36 rounded-3xl border-slate-200">
+            <article id={slug(product.category)} className="flex h-full flex-col overflow-hidden bg-white border scroll-mt-36 rounded-xl border-slate-200">
               <Photo product={product} tone={tones[(i + 1) % tones.length]} className="h-64" />
               <div className="flex flex-col flex-1 p-7">
                 <h2 className="text-2xl font-bold capitalize tracking-[-0.02em]">{product.category.toLowerCase()}</h2>
@@ -92,7 +92,7 @@ const Products = async () => {
       </section>
 
       <section className="px-5 mx-auto max-w-6xl py-8 md:py-10">
-        <div className="flex flex-col gap-8 p-8 rounded-[2rem] bg-lav md:p-12 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-8 p-8 rounded-xl bg-lav md:p-12 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <h2 className="text-3xl font-bold tracking-[-0.03em] text-balance md:text-4xl">Need Help Choosing the Right Product?</h2>
             <p className="max-w-[48ch] mt-3 text-lg text-ink/75">Let our experts assist you in selecting the most suitable treatment system for your application.</p>

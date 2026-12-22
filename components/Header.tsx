@@ -37,16 +37,16 @@ function MegaMenu({ pathname }: { pathname: string }) {
       </div>
       {open && (
         <div id="mega-panel" className="absolute inset-x-0 top-14 z-50 mx-auto max-w-6xl px-5 pt-4">
-          <div className="grid grid-cols-3 gap-2 p-3 bg-white border shadow-xl rounded-3xl border-slate-200 shadow-ink/10">
+          <div className="grid grid-cols-3 gap-2 p-3 bg-white border shadow-xl rounded-xl border-slate-200 shadow-ink/10">
             {NAV_GROUPS.map((g, i) => (
-              <div key={g.name} className={`rounded-2xl p-3 ${i === focus ? "bg-brand-50/60" : ""}`}>
+              <div key={g.name} className={`rounded-lg p-3 ${i === focus ? "bg-brand-50/60" : ""}`}>
                 <p className="px-3 pb-2 text-xs font-bold tracking-wide uppercase text-slate-500">{g.name}</p>
                 <ul>
                   {g.items.map((it) => (
                     <li key={it.href}>
                       <Link href={it.href} onClick={() => setOpen(false)} aria-current={on(it.href) ? "page" : undefined}
-                        className="flex items-start gap-3 px-3 py-2.5 rounded-xl group hover:bg-white hover:shadow-sm">
-                        {it.icon && <span aria-hidden className="grid mt-0.5 bg-white border rounded-lg size-9 shrink-0 place-items-center text-brand-600 border-slate-200 group-hover:border-brand-200"><it.icon className="size-[18px]" /></span>}
+                        className="flex items-start gap-3 px-3 py-2.5 rounded-md group hover:bg-white hover:shadow-sm">
+                        {it.icon && <span aria-hidden className="grid mt-0.5 bg-white border rounded-md size-9 shrink-0 place-items-center text-brand-600 border-slate-200 group-hover:border-brand-200"><it.icon className="size-[18px]" /></span>}
                         <span>
                           <span className="block text-[15px] font-semibold leading-snug group-hover:text-brand-600 group-aria-[current=page]:text-brand-600">{it.name}</span>
                           {it.desc && <span className="block mt-0.5 text-[13px] leading-snug text-slate-500">{it.desc}</span>}
@@ -86,7 +86,7 @@ export default function Header() {
 
           <div className="hidden xl:block"><Button href="/quote">Request a Quote</Button></div>
 
-          <button className="p-2 -mr-2 rounded-lg xl:hidden hover:bg-slate-100" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Close menu" : "Open menu"}>
+          <button className="p-2 -mr-2 rounded-md xl:hidden hover:bg-slate-100" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Close menu" : "Open menu"}>
             {open ? <X className="size-6" /> : <Menu className="size-6" />}
           </button>
         </div>

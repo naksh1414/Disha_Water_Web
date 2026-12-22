@@ -34,16 +34,6 @@ export const INFO_PAGES: InfoPage[] = [
     sections: [{ heading: "Experience certificates", body: ["Client certificates for completed work are listed on our Achievements page, and each one can be opened as a PDF."] }],
     cta: { label: "Open achievements", href: "/achievements" },
   },
-  {
-    group: "company", slug: "career", title: "Career",
-    subtitle: "Join a team that works for cleaner water.",
-    sections: [
-      { heading: "Job vacancies", body: ["There are no open positions listed right now. We still like to hear from engineers, technicians and site supervisors."] },
-      { heading: "Life at Disha", body: ["You work on real treatment plants, learn from experienced engineers, and see the result of your work in the environment around you."] },
-      { heading: "How to apply", body: ["Send your CV and the role you are interested in through our contact page."] },
-    ],
-    cta: { label: "Send your CV", href: "/contact" },
-  },
 ];
 
 export const findPage = (group: string, slug: string) => INFO_PAGES.find((p) => p.group === group && p.slug === slug);

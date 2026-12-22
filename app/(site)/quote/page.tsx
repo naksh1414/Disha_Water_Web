@@ -21,7 +21,7 @@ export default async function Quote() {
       <PageHero title="Request a quote" subtitle="Tell us about your requirement and we will respond within 24 hours." />
 
       <section aria-labelledby="quote-h" className="mx-auto max-w-6xl px-5 py-8 md:py-10">
-        <div className="grid overflow-hidden rounded-[2rem] border border-slate-200 bg-white lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div className="grid overflow-hidden rounded-xl border border-slate-200 bg-white lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <Reveal direction="left">
             <div className="flex h-full flex-col bg-lav p-8 md:p-12">
               <h2 id="quote-h" className="text-3xl font-bold tracking-[-0.03em] text-balance md:text-4xl">Tell us what you need</h2>
@@ -34,13 +34,13 @@ export default async function Quote() {
               <div className="mt-10 grid gap-3 lg:mt-auto">
                 <p className="font-semibold">Prefer to talk?</p>
                 {settings.phones.map((p) => (
-                  <a key={p} href={`tel:${p.replace(/\s/g, "")}`} className="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-sm transition-shadow hover:shadow-md">
-                    <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#cfe5ef] text-aqua"><Phone className="size-5" /></span>
+                  <a key={p} href={`tel:${p.replace(/\s/g, "")}`} className="flex items-center gap-4 rounded-lg bg-white p-4 shadow-sm transition-shadow hover:shadow-md">
+                    <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-md bg-[#cfe5ef] text-aqua"><Phone className="size-5" /></span>
                     <span className="font-semibold">{p}</span>
                   </a>
                 ))}
-                <a href={`mailto:${settings.email}`} className="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-sm transition-shadow hover:shadow-md">
-                  <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#dcecf4] text-band"><Mail className="size-5" /></span>
+                <a href={`mailto:${settings.email}`} className="flex items-center gap-4 rounded-lg bg-white p-4 shadow-sm transition-shadow hover:shadow-md">
+                  <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-md bg-[#dcecf4] text-band"><Mail className="size-5" /></span>
                   <span className="min-w-0 break-words font-semibold">{settings.email}</span>
                 </a>
               </div>

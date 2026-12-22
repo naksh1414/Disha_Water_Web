@@ -71,7 +71,7 @@ export default function EnquiryForm({ title = "Send Us a Message", bare = false,
               </h2>
 
               {submitStatus === "success" && (
-                <div className="flex items-center p-4 mb-6 border border-green-200 rounded-2xl bg-green-50">
+                <div className="flex items-center p-4 mb-6 border border-green-200 rounded-lg bg-green-50">
                   <CheckCircle className="w-5 h-5 mr-3 text-green-500" />
                   <div>
                     <h3 className="font-medium text-green-800">
@@ -85,7 +85,7 @@ export default function EnquiryForm({ title = "Send Us a Message", bare = false,
               )}
 
               {submitStatus === "error" && (
-                <div className="p-4 mb-6 border border-red-200 rounded-2xl bg-red-50">
+                <div className="p-4 mb-6 border border-red-200 rounded-lg bg-red-50">
                   <h3 className="font-medium text-red-800">
                     Error Sending Message
                   </h3>
@@ -111,7 +111,7 @@ export default function EnquiryForm({ title = "Send Us a Message", bare = false,
                       required
                       value={formData.name}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 transition-all duration-300 border border-slate-300 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-transparent"
+                      className="w-full px-4 py-3 transition-all duration-300 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                       placeholder="Your full name"
                     />
                   </div>
@@ -129,7 +129,7 @@ export default function EnquiryForm({ title = "Send Us a Message", bare = false,
                       required
                       value={formData.email}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 transition-all duration-300 border border-slate-300 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-transparent"
+                      className="w-full px-4 py-3 transition-all duration-300 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                       placeholder="your.email@example.com"
                     />
                   </div>
@@ -149,7 +149,7 @@ export default function EnquiryForm({ title = "Send Us a Message", bare = false,
                       name="phone"
                       value={formData.phone}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 transition-all duration-300 border border-slate-300 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-transparent"
+                      className="w-full px-4 py-3 transition-all duration-300 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                       placeholder="(555) 123-4567"
                     />
                   </div>
@@ -166,7 +166,7 @@ export default function EnquiryForm({ title = "Send Us a Message", bare = false,
                       name="company"
                       value={formData.company}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 transition-all duration-300 border border-slate-300 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-transparent"
+                      className="w-full px-4 py-3 transition-all duration-300 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                       placeholder="Your company name"
                     />
                   </div>
@@ -184,7 +184,7 @@ export default function EnquiryForm({ title = "Send Us a Message", bare = false,
                     name="service"
                     value={formData.service}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 transition-all duration-300 border border-slate-300 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-transparent"
+                    className="w-full px-4 py-3 transition-all duration-300 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                   >
                     <option value="">Select a service</option>
                     {services.map((service) => (
@@ -209,7 +209,7 @@ export default function EnquiryForm({ title = "Send Us a Message", bare = false,
                     rows={6}
                     value={formData.message}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 transition-all duration-300 border border-slate-300 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-transparent resize-vertical"
+                    className="w-full px-4 py-3 transition-all duration-300 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent resize-vertical"
                     placeholder="Please describe your water treatment needs or questions..."
                   ></textarea>
                 </div>

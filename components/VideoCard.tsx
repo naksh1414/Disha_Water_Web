@@ -9,7 +9,7 @@ export default function VideoCard({ video }: { video: Video }) {
   const id = youtubeId(video.url);
   if (!id) return null;
   return (
-    <article className="overflow-hidden rounded-3xl border border-slate-200 bg-white">
+    <article className="overflow-hidden rounded-xl border border-slate-200 bg-white">
       <div className="relative aspect-video bg-brand-950">
         {playing ? (
           <iframe src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`} title={video.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen className="absolute inset-0 size-full" />

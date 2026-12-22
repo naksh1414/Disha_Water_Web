@@ -44,7 +44,7 @@ const Services = async () => {
         </Reveal>
         <div className="mt-10 grid gap-4 md:gap-5">
           {groups.map((g) => (
-            <section key={g.name} id={slug(g.name)} aria-labelledby={`${slug(g.name)}-h`} className={`scroll-mt-36 rounded-[2rem] p-6 md:p-10 ${g.tone}`}>
+            <section key={g.name} id={slug(g.name)} aria-labelledby={`${slug(g.name)}-h`} className={`scroll-mt-36 rounded-xl p-6 md:p-10 ${g.tone}`}>
               <div className="grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-12">
                 <div className="lg:sticky lg:top-40 lg:self-start">
                   <h3 id={`${slug(g.name)}-h`} className="text-3xl font-bold tracking-[-0.03em] text-balance">{g.name}</h3>
@@ -52,8 +52,8 @@ const Services = async () => {
                 </div>
                 <ul className="grid gap-3 sm:grid-cols-2">
                   {g.items.map((service) => (
-                    <li key={service.id} className="rounded-2xl bg-white p-5">
-                      <span aria-hidden className="grid size-10 place-items-center rounded-xl bg-brand-50 text-brand-600"><ServiceIcon name={service.icon} className="size-5" /></span>
+                    <li key={service.id} className="rounded-lg bg-white p-5">
+                      <span aria-hidden className="grid size-10 place-items-center rounded-md bg-brand-50 text-brand-600"><ServiceIcon name={service.icon} className="size-5" /></span>
                       <h4 className="mt-4 font-bold leading-snug">{service.title}</h4>
                       <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{service.description}</p>
                     </li>
@@ -74,8 +74,8 @@ const Services = async () => {
           {additionalServices.map((service, i) => (
             <li key={service.id}>
               <Reveal delay={i * 0.06} className="h-full">
-                <div className="flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-6">
-                  <span aria-hidden className="grid size-14 place-items-center rounded-2xl bg-brand-600 text-white"><ServiceIcon name={service.icon} className="size-7" strokeWidth={1.75} /></span>
+                <div className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-6">
+                  <span aria-hidden className="grid size-14 place-items-center rounded-lg bg-brand-600 text-white"><ServiceIcon name={service.icon} className="size-7" strokeWidth={1.75} /></span>
                   <h3 className="mt-6 text-xl font-bold tracking-[-0.01em]">{service.title}</h3>
                   <p className="mt-2 leading-relaxed text-slate-600">{service.description}</p>
                 </div>
@@ -86,7 +86,7 @@ const Services = async () => {
       </section>
 
       <section aria-labelledby="process-h" className="mx-auto max-w-6xl px-5 py-8 md:py-10">
-        <div className="rounded-[2rem] border border-slate-200 bg-white p-8 md:p-12">
+        <div className="rounded-xl border border-slate-200 bg-white p-8 md:p-12">
           <h2 id="process-h" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Our Process</h2>
           <p className="mt-3 max-w-[52ch] text-lg text-ink/75">From initial consultation to ongoing support, we follow a proven process that ensures successful project delivery every time.</p>
           <ol className="mt-10 grid gap-8 md:grid-cols-3">

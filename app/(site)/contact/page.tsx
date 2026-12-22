@@ -34,15 +34,15 @@ export default async function Contact() {
       <PageHero title="Contact Us" subtitle="Ready to discuss your water treatment needs? Get in touch with our expert team for a free consultation and personalized solution." />
 
       <section aria-labelledby="touch-heading" className="mx-auto max-w-6xl px-5 py-8 md:py-10">
-        <div className="grid overflow-hidden rounded-[2rem] border border-slate-200 bg-white lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div className="grid overflow-hidden rounded-xl border border-slate-200 bg-white lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <Reveal direction="left">
             <div className="flex h-full flex-col bg-lav p-8 md:p-12">
               <h2 id="touch-heading" className="text-3xl font-bold tracking-[-0.03em] text-balance md:text-4xl">Get in Touch</h2>
               <p className="mt-3 max-w-[48ch] text-lg text-ink/75">Have questions about our water treatment solutions? Our expert team is here to help. Contact us through any of the methods below, and we&apos;ll respond promptly.</p>
               <ul className="mt-8 grid gap-3">
                 {contactInfo.map((c) => (
-                  <li key={c.title} className="flex items-start gap-4 rounded-2xl bg-white p-4 shadow-sm">
-                    <span aria-hidden className={`grid size-12 shrink-0 place-items-center rounded-xl ${c.tone}`}><c.icon className="size-6" /></span>
+                  <li key={c.title} className="flex items-start gap-4 rounded-lg bg-white p-4 shadow-sm">
+                    <span aria-hidden className={`grid size-12 shrink-0 place-items-center rounded-md ${c.tone}`}><c.icon className="size-6" /></span>
                     <div className="min-w-0">
                       <h3 className="font-bold">{c.title}</h3>
                       {c.details.map((d) => (
@@ -63,7 +63,7 @@ export default async function Contact() {
 
       <section aria-labelledby="map-heading" className="mx-auto max-w-6xl px-5 py-8 md:py-10">
         <h2 id="map-heading" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Visit Our Office</h2>
-        <div className="mt-8 overflow-hidden rounded-[2rem] border border-slate-200">
+        <div className="mt-8 overflow-hidden rounded-xl border border-slate-200">
           <iframe
             title="Office Location Map"
             src={`https://maps.google.com/maps?q=${mapQuery}&output=embed`}
@@ -82,7 +82,7 @@ export default async function Contact() {
         <p className="mt-3 max-w-[52ch] text-lg text-ink/75">Find quick answers to common questions about our services and processes.</p>
         <ul className="mt-10 grid gap-4 md:grid-cols-2">
           {faqs.map((f) => (
-            <li key={f.question} className="rounded-3xl border border-slate-200 bg-white p-6 md:p-7">
+            <li key={f.question} className="rounded-xl border border-slate-200 bg-white p-6 md:p-7">
               <h3 className="text-lg font-bold">{f.question}</h3>
               <p className="mt-2 text-slate-600">{f.answer}</p>
             </li>

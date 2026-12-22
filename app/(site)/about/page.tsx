@@ -32,10 +32,10 @@ export default function About() {
           </Reveal>
           <Reveal direction="right" delay={0.08}>
             <div className="relative">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem]">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-xl">
                 <Image src="/images/stock/2280571.webp" alt="Water treatment facility" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
               </div>
-              <div className="absolute -bottom-5 left-5 rounded-2xl border border-slate-200 bg-white px-6 py-5 shadow-lg shadow-ink/10">
+              <div className="absolute -bottom-5 left-5 rounded-lg border border-slate-200 bg-white px-6 py-5 shadow-lg shadow-ink/10">
                 <p className="text-4xl font-extrabold tracking-tight text-brand-600 tabular-nums">{years}+</p>
                 <p className="mt-1 text-sm font-medium text-slate-600">Years of Excellence</p>
               </div>
@@ -45,15 +45,15 @@ export default function About() {
       </section>
 
       <section aria-labelledby="values-heading" className="mx-auto max-w-6xl px-5 py-8 md:py-10">
-        <div className="rounded-[2rem] bg-lav p-8 md:p-12">
+        <div className="rounded-xl bg-lav p-8 md:p-12">
           <h2 id="values-heading" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Our Core Values</h2>
           <p className="mt-3 max-w-[52ch] text-lg text-ink/75">These fundamental principles guide everything we do and shape our approach to delivering exceptional water treatment solutions.</p>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2">
             {values.map((v, i) => (
               <li key={v.title}>
                 <Reveal delay={i * 0.06} className="h-full">
-                  <div className="flex h-full gap-5 rounded-3xl border border-slate-200 bg-white p-6 md:p-7">
-                    <span aria-hidden className={`grid size-14 shrink-0 place-items-center rounded-2xl ${v.tone}`}><v.icon className="size-7" strokeWidth={1.75} /></span>
+                  <div className="flex h-full gap-5 rounded-xl border border-slate-200 bg-white p-6 md:p-7">
+                    <span aria-hidden className={`grid size-14 shrink-0 place-items-center rounded-lg ${v.tone}`}><v.icon className="size-7" strokeWidth={1.75} /></span>
                     <div>
                       <h3 className="text-xl font-bold tracking-[-0.01em]">{v.title}</h3>
                       <p className="mt-1.5 leading-relaxed text-slate-600">{v.description}</p>

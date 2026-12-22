@@ -27,7 +27,7 @@ export default async function Industries() {
           {sectors.map((s, i) => (
             <li key={s.id} className={`${AREAS[i % AREAS.length]} ${i % AREAS.length === 0 ? "min-h-[26rem]" : "min-h-[16rem]"}`}>
               <Reveal delay={i * 0.06} className="h-full">
-                <Link href="/quote" className="group relative block h-full min-h-[inherit] overflow-hidden rounded-3xl bg-brand-100">
+                <Link href="/quote" className="group relative block h-full min-h-[inherit] overflow-hidden rounded-xl bg-brand-100">
                   {s.image && <Image src={s.image} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none" />}
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/25 to-transparent" aria-hidden />
                   <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-7 text-white">

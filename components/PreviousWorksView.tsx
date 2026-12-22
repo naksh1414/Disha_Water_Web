@@ -42,13 +42,13 @@ export default function PreviousWorksView({ projects, stats, testimonials }: { p
         </ul>
 
         {shown.length === 0 ? (
-          <p className="mt-10 rounded-3xl border border-slate-200 bg-white p-8 text-slate-600">No projects to show yet.</p>
+          <p className="mt-10 rounded-xl border border-slate-200 bg-white p-8 text-slate-600">No projects to show yet.</p>
         ) : (
           <ul className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
             {shown.map((p, i) => (
               <li key={p.id}>
                 <Reveal delay={(i % 3) * 0.08} className="h-full">
-                <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white">
+                <article className="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white">
                   <div className="relative aspect-[16/10] bg-brand-50">
                     {p.image && <Image src={p.image} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover" />}
                   </div>
@@ -84,7 +84,7 @@ export default function PreviousWorksView({ projects, stats, testimonials }: { p
           <p className="mt-3 max-w-[52ch] text-lg text-ink/75">Don&apos;t just take our word for it - hear from satisfied clients who have experienced the quality of our water treatment solutions.</p>
           <ul className="mt-10 grid gap-4 md:grid-cols-3 md:gap-5">
             {testimonials.map((t) => (
-              <li key={t.id} className="flex flex-col rounded-3xl border border-slate-200 bg-white p-6">
+              <li key={t.id} className="flex flex-col rounded-xl border border-slate-200 bg-white p-6">
                 <p className="flex-1 leading-relaxed text-slate-700">&ldquo;{t.quote}&rdquo;</p>
                 <p className="mt-5 border-t border-slate-200 pt-4 font-semibold">{t.name}</p>
                 {t.role && <p className="text-sm text-slate-500">{t.role}</p>}

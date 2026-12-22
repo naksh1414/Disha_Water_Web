@@ -37,7 +37,7 @@ export default function PhotoGallery({ photos }: { photos: GalleryPhoto[] }) {
         {photos.map((g, i) => (
           <li key={g.id} className="mb-3 break-inside-avoid md:mb-4">
             <Reveal delay={(i % 3) * 0.08}>
-              <button type="button" onClick={() => setOpen(i)} aria-label={g.alt ? `Enlarge photo: ${g.alt}` : "Enlarge photo"} className="group block w-full overflow-hidden rounded-2xl border border-slate-200 bg-brand-50">
+              <button type="button" onClick={() => setOpen(i)} aria-label={g.alt ? `Enlarge photo: ${g.alt}` : "Enlarge photo"} className="group block w-full overflow-hidden rounded-lg border border-slate-200 bg-brand-50">
                 {/* plain img: photos come from R2 or the site itself, already sized */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={g.image} alt={g.alt} loading="lazy" className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none" />
@@ -51,7 +51,7 @@ export default function PhotoGallery({ photos }: { photos: GalleryPhoto[] }) {
         {p && (
           <div className="relative grid size-full place-items-center p-4 md:p-10">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img key={p.id} src={p.image} alt={p.alt} className="max-h-full w-auto max-w-full rounded-xl object-contain" />
+            <img key={p.id} src={p.image} alt={p.alt} className="max-h-full w-auto max-w-full rounded-md object-contain" />
             <button type="button" onClick={() => setOpen(null)} aria-label="Close" className={`${btn} right-4 top-4`}><X className="size-5" aria-hidden /></button>
             <button type="button" onClick={() => step(-1)} aria-label="Previous photo" className={`${btn} left-3 top-1/2 -translate-y-1/2`}><ChevronLeft className="size-5" aria-hidden /></button>
             <button type="button" onClick={() => step(1)} aria-label="Next photo" className={`${btn} right-3 top-1/2 -translate-y-1/2`}><ChevronRight className="size-5" aria-hidden /></button>

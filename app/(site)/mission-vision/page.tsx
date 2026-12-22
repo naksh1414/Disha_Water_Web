@@ -30,7 +30,7 @@ export default function MissionVision() {
       <section className="mx-auto max-w-6xl px-5 py-8 md:py-10">
         <div className="grid gap-4 lg:grid-cols-2 lg:gap-5">
           <Reveal direction="left" className="h-full">
-            <article className="flex h-full flex-col rounded-[2rem] bg-band p-8 text-white md:p-12">
+            <article className="flex h-full flex-col rounded-xl bg-band p-8 text-white md:p-12">
               <Target className="size-14" strokeWidth={1.5} aria-hidden />
               <h2 className="mt-6 text-3xl font-bold tracking-[-0.03em] md:text-4xl">Our Mission</h2>
               <div className="mt-5 space-y-4 text-lg leading-relaxed text-white/85">
@@ -41,7 +41,7 @@ export default function MissionVision() {
             </article>
           </Reveal>
           <Reveal direction="right" delay={0.08} className="h-full">
-            <article className="flex h-full flex-col rounded-[2rem] bg-sun p-8 md:p-12">
+            <article className="flex h-full flex-col rounded-xl bg-sun p-8 md:p-12">
               <Eye className="size-14" strokeWidth={1.5} aria-hidden />
               <h2 className="mt-6 text-3xl font-bold tracking-[-0.03em] md:text-4xl">Our Vision</h2>
               <div className="mt-5 space-y-4 text-lg leading-relaxed text-ink/85">
@@ -63,8 +63,8 @@ export default function MissionVision() {
           {goals.map((g, i) => (
             <li key={g.title}>
               <Reveal delay={i * 0.06} className="h-full">
-                <div className="flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-6">
-                  <span aria-hidden className={`grid size-14 place-items-center rounded-2xl ${g.tone}`}><g.icon className="size-7" strokeWidth={1.75} /></span>
+                <div className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-6">
+                  <span aria-hidden className={`grid size-14 place-items-center rounded-lg ${g.tone}`}><g.icon className="size-7" strokeWidth={1.75} /></span>
                   <h3 className="mt-6 text-xl font-bold tracking-[-0.01em]">{g.title}</h3>
                   <p className="mt-2 leading-relaxed text-slate-600">{g.description}</p>
                 </div>
@@ -75,7 +75,7 @@ export default function MissionVision() {
       </section>
 
       <section aria-labelledby="principles-heading" className="mx-auto max-w-6xl px-5 py-8 md:py-10">
-        <div className="grid gap-10 rounded-[2rem] border border-slate-200 bg-white p-8 md:p-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
+        <div className="grid gap-10 rounded-xl border border-slate-200 bg-white p-8 md:p-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
           <div>
             <h2 id="principles-heading" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Our Core Principles</h2>
             <p className="mt-3 text-lg text-ink/75">The fundamental beliefs that guide our decision-making and shape our company culture every day.</p>

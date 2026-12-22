@@ -47,7 +47,7 @@ export default function ExperienceGrid({ initial }: { initial: Page }) {
         {items.map((c, i) => (
           <li key={c.id}>
             <Reveal delay={(i % 3) * 0.08} className="h-full">
-            <a href={c.file} target="_blank" rel="noopener noreferrer" className="group flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white transition-colors hover:border-brand-600">
+            <a href={c.file} target="_blank" rel="noopener noreferrer" className="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors hover:border-brand-600">
               <div className="relative aspect-[3/4] bg-brand-50">
                 {c.image ? <Image src={c.image} alt={`First page of ${c.title} certificate`} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover object-top" /> : <FileText className="absolute inset-0 m-auto size-12 text-brand-600/40" aria-hidden />}
               </div>

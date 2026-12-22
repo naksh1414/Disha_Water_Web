@@ -27,13 +27,13 @@ export default async function InfoPage({ params }: Props) {
       <div className="mx-auto max-w-6xl px-5 py-8 md:py-10 grid gap-5">
         {p.sections.map((s) => (
           <Reveal key={s.heading}>
-            <section className="rounded-[2rem] border border-slate-200 bg-white p-8 md:p-12">
+            <section className="rounded-xl border border-slate-200 bg-white p-8 md:p-12">
               <h2 className="text-3xl font-bold tracking-[-0.03em]">{s.heading}</h2>
               {s.body?.map((t) => <p key={t} className="mt-4 max-w-[70ch] text-lg leading-relaxed text-slate-700">{t}</p>)}
               {s.points && (
                 <ul className="mt-6 grid gap-3 sm:grid-cols-2">
                   {s.points.map((x) => (
-                    <li key={x} className="flex items-start gap-3 rounded-2xl bg-lav p-4 font-medium"><Leaf aria-hidden className="mt-0.5 size-5 shrink-0 text-brand-600" />{x}</li>
+                    <li key={x} className="flex items-start gap-3 rounded-lg bg-lav p-4 font-medium"><Leaf aria-hidden className="mt-0.5 size-5 shrink-0 text-brand-600" />{x}</li>
                   ))}
                 </ul>
               )}

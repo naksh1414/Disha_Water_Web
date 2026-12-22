@@ -25,7 +25,7 @@ export default function Process() {
       <section className="mx-auto max-w-6xl px-5 py-8 md:py-10">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem]">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-xl">
               <Image src="/images/stock/19281034.webp" alt="Aerial view of a sewage treatment plant" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
             </div>
             <div className="mt-6"><Button href="/quote" size="lg">Start with a Site Assessment</Button></div>
@@ -34,7 +34,7 @@ export default function Process() {
             {steps.map((s, i) => (
               <li key={s.title} className="relative">
                 <Reveal delay={i * 0.06}>
-                  <div className={`flex gap-5 rounded-3xl p-6 md:p-8 ${s.tone}`}>
+                  <div className={`flex gap-5 rounded-xl p-6 md:p-8 ${s.tone}`}>
                     <span className="relative grid size-[3.25rem] shrink-0 place-items-center rounded-full bg-ink font-heading text-xl font-extrabold text-white">{i + 1}</span>
                     <div>
                       <h2 className="text-2xl font-bold tracking-[-0.02em]">{s.title}</h2>

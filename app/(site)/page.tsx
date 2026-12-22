@@ -26,9 +26,9 @@ const features = [
 ];
 
 const services = [
-  { icon: Factory, title: "Industrial Water Treatment", description: "Comprehensive water treatment plants for industrial and municipal applications with cutting-edge technology.", tone: "bg-[#dcf0e1] hover:bg-[#c8dfeb]", mark: "text-band" },
-  { icon: Waves, title: "Advanced Sewage Treatment", description: "State-of-the-art sewage treatment systems ensuring environmental compliance and sustainability.", tone: "bg-[#c9e8d0] hover:bg-[#bcd9e6]", mark: "text-aqua" },
-  { icon: Droplets, title: "Premium Water Purifiers", description: "High-performance home and office purification systems with genuine replacement components.", tone: "bg-[#bfe6c9] hover:bg-[#aee3b8]", mark: "text-ink" },
+  { icon: Factory, title: "Industrial Water Treatment", description: "Comprehensive water treatment plants for industrial and municipal applications with cutting-edge technology.", tone: "bg-[#dcf0e1] hover:bg-[#c9e8d0]", mark: "text-band" },
+  { icon: Waves, title: "Advanced Sewage Treatment", description: "State-of-the-art sewage treatment systems ensuring environmental compliance and sustainability.", tone: "bg-[#d3e9f2] hover:bg-[#bfdfec]", mark: "text-aqua" },
+  { icon: Droplets, title: "Premium Water Purifiers", description: "High-performance home and office purification systems with genuine replacement components.", tone: "bg-[#c9e8d0] hover:bg-[#b4dfbf]", mark: "text-ink" },
 ];
 
 const pillars = [
@@ -54,7 +54,7 @@ export default async function Home() {
   const stats = settings.homeStats;
   return (
     <>
-      <section className="relative overflow-hidden bg-[linear-gradient(135deg,#15572c_0%,#1a6e36_40%,#1f8a3f_100%)] text-white">
+      <section className="relative overflow-hidden bg-[linear-gradient(135deg,#15572c_0%,#1a6e36_55%,#195e7b_100%)] text-white">
         <Image src="/images/stock/35627363.webp" alt="" fill priority sizes="100vw" className="object-cover opacity-15 mix-blend-luminosity" />
         <div aria-hidden className="absolute -right-24 -top-24 size-96 rounded-full bg-brand-400/25 blur-3xl" />
         <div aria-hidden className="absolute -bottom-32 -left-16 size-96 rounded-full bg-brand-200/20 blur-3xl" />
@@ -75,7 +75,7 @@ export default async function Home() {
           </div>
           <ul style={{ "--d": "850ms" } as CSSProperties} className="anim-rise mt-12 grid w-full grid-cols-1 gap-3 sm:grid-cols-3">
             {tiles.map((t) => (
-              <li key={t.label} className="flex items-center justify-center gap-3 rounded-2xl border border-white/20 bg-white/10 px-5 py-4 backdrop-blur">
+              <li key={t.label} className="flex items-center justify-center gap-3 rounded-lg border border-white/20 bg-white/10 px-5 py-4 backdrop-blur">
                 <t.icon aria-hidden className="size-6 shrink-0" strokeWidth={1.75} />
                 <span className="font-semibold">{t.label}</span>
               </li>
@@ -86,7 +86,7 @@ export default async function Home() {
 
       <section aria-label="Track record" className="relative z-10 mx-auto -mt-16 max-w-6xl px-5 md:-mt-20">
         <Reveal>
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-ink/10 md:p-8">
+          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-xl shadow-ink/10 md:p-8">
             <h2 className="text-center text-sm font-bold uppercase tracking-wide text-brand-700">Proven Track Record of Excellence</h2>
             <dl className="mt-5 grid grid-cols-2 gap-y-6 sm:grid-cols-4 sm:divide-x sm:divide-slate-200">
               {stats.map((t) => (
@@ -108,7 +108,7 @@ export default async function Home() {
         <ul className="grid gap-4 mt-12 md:grid-cols-3 md:gap-5">
           {services.map((a) => (
             <li key={a.title}>
-              <Link href="/services" className={`group flex h-full min-h-52 flex-col rounded-3xl p-7 transition-[background-color,transform] duration-300 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:min-h-72 ${a.tone}`}>
+              <Link href="/services" className={`group flex h-full min-h-52 flex-col rounded-xl p-7 transition-[background-color,transform] duration-300 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:min-h-72 ${a.tone}`}>
                 <a.icon className={`size-14 ${a.mark}`} strokeWidth={1.5} aria-hidden />
                 <span className="flex items-center justify-between gap-4 pt-10 mt-auto text-2xl font-bold tracking-[-0.02em]">
                   {a.title}
@@ -124,7 +124,7 @@ export default async function Home() {
       <section aria-labelledby="why-heading" className={wrap}>
         <div className="grid gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-5">
           <Reveal>
-            <div className="flex flex-col h-full p-8 rounded-3xl bg-lav md:p-10">
+            <div className="flex flex-col h-full p-8 rounded-xl bg-lav md:p-10">
               <h2 id="why-heading" className="text-3xl font-bold tracking-[-0.03em] text-balance md:text-4xl">Why Choose Disha Water Treatments?</h2>
               <p className="mt-3 max-w-[48ch] text-base text-ink/75 md:text-lg">Combining cutting-edge technology with decades of expertise to deliver exceptional water solutions that exceed industry standards.</p>
               <Button href="/quote" size="lg" className="mt-10 self-start lg:mt-auto">Request a Quote</Button>
@@ -134,8 +134,8 @@ export default async function Home() {
             {features.map((f, i) => (
               <li key={f.title}>
                 <Reveal delay={i * 0.08}>
-                  <div className="flex items-center gap-5 p-6 bg-white border rounded-3xl border-slate-200 md:p-7">
-                    <span aria-hidden className="flex items-center justify-center size-16 shrink-0 rounded-2xl bg-brand-50 text-brand-600"><f.icon className="size-8" strokeWidth={1.75} /></span>
+                  <div className="flex items-center gap-5 p-6 bg-white border rounded-xl border-slate-200 md:p-7">
+                    <span aria-hidden className="flex items-center justify-center size-16 shrink-0 rounded-lg bg-brand-50 text-brand-600"><f.icon className="size-8" strokeWidth={1.75} /></span>
                     <div>
                       <h3 className="text-xl font-bold tracking-[-0.01em]">{f.title}</h3>
                       <p className="mt-1.5 max-w-[46ch] text-slate-600">{f.description}</p>
@@ -149,13 +149,13 @@ export default async function Home() {
       </section>
 
       <section aria-labelledby="pillars-heading" className={wrap}>
-        <div className="grid overflow-hidden rounded-[2rem] border border-slate-200 bg-white lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+        <div className="grid overflow-hidden rounded-xl border border-slate-200 bg-white lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
           <div className="p-8 md:p-12">
             <h2 id="pillars-heading" className="text-3xl font-bold tracking-[-0.03em] text-balance md:text-4xl">What you get with Disha</h2>
             <div className="grid gap-x-8 gap-y-8 mt-10 sm:grid-cols-2">
               {pillars.map((p) => (
                 <div key={p.title} className="flex gap-4">
-                  <span aria-hidden className="flex items-center justify-center size-12 shrink-0 rounded-xl bg-[#c9e8d0] text-aqua"><p.icon className="size-6" /></span>
+                  <span aria-hidden className="flex items-center justify-center size-12 shrink-0 rounded-md bg-[#d3e9f2] text-aqua"><p.icon className="size-6" /></span>
                   <div>
                     <h3 className="text-lg font-bold">{p.title}</h3>
                     <p className="mt-1 text-slate-600">{p.desc}</p>
@@ -175,7 +175,7 @@ export default async function Home() {
       <PhotoGallery photos={gallery} />
 
       <section id="contact" aria-labelledby="contact-heading" className={wrap}>
-        <div className="grid overflow-hidden rounded-[2rem] border border-slate-200 bg-white lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div className="grid overflow-hidden rounded-xl border border-slate-200 bg-white lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <Reveal direction="left">
             <div className="flex flex-col h-full p-8 bg-lav md:p-12">
               <h2 id="contact-heading" className="text-3xl font-bold tracking-[-0.03em] text-balance md:text-4xl">Ready to Transform Your Water Systems?</h2>
@@ -185,8 +185,8 @@ export default async function Home() {
                   <li key={a} className="flex items-center gap-2 font-medium"><CheckCircle className="size-5 text-brand-600" aria-hidden />{a}</li>
                 ))}
               </ul>
-              <a href={`tel:${settings.phones[0].replace(/\s/g, "")}`} className="flex items-center gap-4 p-4 mt-10 transition-shadow bg-white shadow-sm group rounded-2xl hover:shadow-md lg:mt-auto">
-                <span aria-hidden className="flex items-center justify-center size-12 shrink-0 rounded-xl bg-[#c9e8d0] text-aqua"><Phone className="size-6" /></span>
+              <a href={`tel:${settings.phones[0].replace(/\s/g, "")}`} className="flex items-center gap-4 p-4 mt-10 transition-shadow bg-white shadow-sm group rounded-lg hover:shadow-md lg:mt-auto">
+                <span aria-hidden className="flex items-center justify-center size-12 shrink-0 rounded-md bg-[#d3e9f2] text-aqua"><Phone className="size-6" /></span>
                 <span>
                   <span className="block font-semibold">{settings.phones[0]}</span>
                   <span className="block text-sm text-slate-600">Prefer to talk? Call us.</span>
