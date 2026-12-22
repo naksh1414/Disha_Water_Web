@@ -23,7 +23,7 @@ export default function PdfUpload({ value, onChange }: { value: string; onChange
 
   return (
     <div className="flex flex-wrap items-center gap-4">
-      <div className="grid size-24 shrink-0 place-items-center rounded-2xl border border-slate-200 bg-slate-50 text-slate-400">
+      <div className="grid size-24 shrink-0 place-items-center rounded-md border border-slate-200 bg-slate-50 text-slate-400">
         <FileText className="size-8" aria-hidden />
       </div>
       <div>

@@ -1,4 +1,5 @@
 // Built-in content: shown when there is no database, and the source for `npm run seed`.
+import { FOUNDER_NOTE } from "./schemas";
 import type { CertificateInput, GalleryPhotoInput, IndustryInput, SolutionInput, ProductInput, ServiceInput, ProjectInput, SettingsInput } from "./schemas";
 
 export const defaultProducts: Omit<ProductInput, "details" | "order" | "published">[] = [
@@ -63,7 +64,7 @@ export const defaultProducts: Omit<ProductInput, "details" | "order" | "publishe
     category: "DEIONISERS",
     description:
       "Used to remove ionic impurities from water through ion exchange for ultra-pure applications.",
-    image: "/images/deionizer.webp",
+    image: "/gallery/03.webp",
     items: [
       "Down Flow",
       "Up Flow",
@@ -193,6 +194,10 @@ export const defaultSettings: SettingsInput = {
     { number: "100%", label: "Client Satisfaction" },
   ],
   youtubeChannel: "https://www.youtube.com/@mrgarg7285",
+  founderName: "",
+  founderRole: "Founder",
+  founderPhoto: "",
+  founderNote: FOUNDER_NOTE,
   mapLink: "https://www.google.com/maps/dir//Disha+water+Treatments+Pvt+Ltd,+Block-A-4%2F5,+Sector+80+Rd,+Phase-2,+Noida,+Uttar+Pradesh+201305/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x390cefe3676fd6f7:0x627139d87f312b62",
   phones: ["+91 9899170571", "+91 9873355052"],
   email: "rahulgarg365@yahoo.co.in",
@@ -283,7 +288,7 @@ export const defaultSolutions = [
       "Sludge handling"
     ],
     "order": 0,
-    "details": "",
+    "details": "<h2>How a sewage treatment plant works</h2><p>Sewage from homes, offices and industrial canteens carries organic matter, suspended solids and bacteria. A sewage treatment plant (STP) removes these in stages, so the treated water can be discharged safely or reused for flushing, gardening and cooling.</p><h3>Key advantages</h3><ul><li><strong>Safe discharge:</strong> treated water that meets the norms set for your site.</li><li><strong>Water reuse:</strong> recycle treated water for flushing, landscaping and cooling, and cut fresh-water demand.</li><li><strong>Compact options:</strong> MBBR, SBR and MBR designs fit where space is limited.</li><li><strong>Low odour:</strong> enclosed, aerated process units keep the plant clean around it.</li><li><strong>Automation:</strong> panel-based control reduces day-to-day operator effort.</li></ul><h3>Where it is used</h3><ul><li>Housing societies and apartment complexes</li><li>Hotels, hospitals and institutions</li><li>Industrial campuses and factories</li><li>Towns and municipal sewage schemes</li></ul><h3>What we do for you</h3><p>We study your sewage load and available space, then design, supply and install the plant. After commissioning we stay available for operation, servicing and spare parts. Send us your details to get a quotation matched to your site.</p>",
     "published": true
   },
   {
@@ -428,10 +433,10 @@ export const defaultSolutions = [
 ] as SolutionInput[];
 
 export const defaultIndustries: IndustryInput[] = [
-  { title: "Industrial", text: "Water treatment plants and sewage treatment systems for industrial applications, designed for environmental compliance.", image: "/images/membrane.webp" },
-  { title: "Municipal", text: "Water treatment and sewage treatment plants for municipal and public-health projects.", image: "/images/stock/19281034.webp" },
-  { title: "Commercial", text: "Purification and treatment systems for offices and commercial buildings, with maintenance and support.", image: "/images/stock/2280571.webp" },
-  { title: "Residential", text: "Home water purifiers with genuine replacement components, and sewage treatment for housing societies.", image: "/images/stock/416528.webp" },
+  { title: "Pharma", text: "Effluent and process-water treatment for pharmaceutical units, from purified water systems to effluent plants designed for environmental compliance.", image: "/images/deionizer.webp" },
+  { title: "Dairy", text: "Effluent treatment plants for milk processing and dairy units, handling wash water and process waste, with treated water ready for reuse.", image: "/gallery/09.webp" },
+  { title: "Dyeing", text: "Treatment of dyeing and textile effluent, plus softening and RO systems for the process water these units depend on.", image: "/gallery/05.webp" },
+  { title: "Sugar", text: "Effluent and water treatment plants for sugar mills, sized for seasonal, high-volume flows and built for continuous operation.", image: "/gallery/07.webp" },
 ].map((r) => ({ order: 0, published: true, ...r })) as IndustryInput[];
 
 export const defaultGallery: GalleryPhotoInput[] = [

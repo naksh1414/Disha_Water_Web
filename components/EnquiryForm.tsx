@@ -14,14 +14,14 @@ const services = [
     "Other",
 ];
 
-export default function EnquiryForm({ title = "Send Us a Message", bare = false, source = "contact" }: { title?: string; bare?: boolean; source?: "contact" | "quote" | "home" }) {
+export default function EnquiryForm({ title = "Send Us a Message", bare = false, source = "contact", defaultMessage = "" }: { title?: string; bare?: boolean; source?: "contact" | "quote" | "home"; defaultMessage?: string }) {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
     company: "",
     service: "",
-    message: "",
+    message: defaultMessage,
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<
@@ -111,7 +111,7 @@ export default function EnquiryForm({ title = "Send Us a Message", bare = false,
                       required
                       value={formData.name}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 transition-all duration-300 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
+                      className="w-full px-4 py-3 transition-all duration-300 border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                       placeholder="Your full name"
                     />
                   </div>
@@ -129,7 +129,7 @@ export default function EnquiryForm({ title = "Send Us a Message", bare = false,
                       required
                       value={formData.email}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 transition-all duration-300 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
+                      className="w-full px-4 py-3 transition-all duration-300 border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                       placeholder="your.email@example.com"
                     />
                   </div>
@@ -149,7 +149,7 @@ export default function EnquiryForm({ title = "Send Us a Message", bare = false,
                       name="phone"
                       value={formData.phone}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 transition-all duration-300 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
+                      className="w-full px-4 py-3 transition-all duration-300 border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                       placeholder="(555) 123-4567"
                     />
                   </div>
@@ -166,7 +166,7 @@ export default function EnquiryForm({ title = "Send Us a Message", bare = false,
                       name="company"
                       value={formData.company}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 transition-all duration-300 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
+                      className="w-full px-4 py-3 transition-all duration-300 border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                       placeholder="Your company name"
                     />
                   </div>
@@ -184,7 +184,7 @@ export default function EnquiryForm({ title = "Send Us a Message", bare = false,
                     name="service"
                     value={formData.service}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 transition-all duration-300 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
+                    className="w-full px-4 py-3 transition-all duration-300 border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                   >
                     <option value="">Select a service</option>
                     {services.map((service) => (
@@ -209,7 +209,7 @@ export default function EnquiryForm({ title = "Send Us a Message", bare = false,
                     rows={6}
                     value={formData.message}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 transition-all duration-300 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent resize-vertical"
+                    className="w-full px-4 py-3 transition-all duration-300 border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-brand-500 focus:border-transparent resize-vertical"
                     placeholder="Please describe your water treatment needs or questions..."
                   ></textarea>
                 </div>

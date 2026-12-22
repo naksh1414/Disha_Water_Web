@@ -33,7 +33,7 @@ export default async function Contact() {
     <>
       <PageHero title="Contact Us" subtitle="Ready to discuss your water treatment needs? Get in touch with our expert team for a free consultation and personalized solution." />
 
-      <section aria-labelledby="touch-heading" className="mx-auto max-w-6xl px-5 py-8 md:py-10">
+      <section aria-labelledby="touch-heading" className="section">
         <div className="grid overflow-hidden rounded-xl border border-slate-200 bg-white lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <Reveal direction="left">
             <div className="flex h-full flex-col bg-lav p-8 md:p-12">
@@ -61,8 +61,8 @@ export default async function Contact() {
         </div>
       </section>
 
-      <section aria-labelledby="map-heading" className="mx-auto max-w-6xl px-5 py-8 md:py-10">
-        <h2 id="map-heading" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Visit Our Office</h2>
+      <section aria-labelledby="map-heading" className="section">
+        <h2 id="map-heading" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl text-center">Visit Our Office</h2>
         <div className="mt-8 overflow-hidden rounded-xl border border-slate-200">
           <iframe
             title="Office Location Map"
@@ -77,9 +77,9 @@ export default async function Contact() {
         {settings.mapLink && <div className="mt-6 flex justify-center"><Button href={settings.mapLink} size="lg">Get directions</Button></div>}
       </section>
 
-      <section aria-labelledby="faq-heading" className="mx-auto max-w-6xl px-5 py-8 md:py-10">
-        <h2 id="faq-heading" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Frequently Asked Questions</h2>
-        <p className="mt-3 max-w-[52ch] text-lg text-ink/75">Find quick answers to common questions about our services and processes.</p>
+      <section aria-labelledby="faq-heading" className="section">
+        <h2 id="faq-heading" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl text-center">Frequently Asked Questions</h2>
+        <p className="mx-auto text-center mt-3 max-w-[52ch] text-lg text-ink/75">Find quick answers to common questions about our services and processes.</p>
         <ul className="mt-10 grid gap-4 md:grid-cols-2">
           {faqs.map((f) => (
             <li key={f.question} className="rounded-xl border border-slate-200 bg-white p-6 md:p-7">

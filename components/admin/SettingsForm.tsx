@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import ImageUpload from "./ImageUpload";
 import ListEditor from "./ListEditor";
 import { inputCls, Panel } from "./ui";
 import Button from "@/components/Button";
@@ -56,10 +57,20 @@ export default function SettingsForm({ initial }: { initial: SettingsInput }) {
         <div><p className="mb-2 text-sm font-semibold">Business hours</p><ListEditor value={v.hours} onChange={(x) => set("hours", x)} placeholder="Hours" addLabel="Add line" /></div>
       </Panel>
       <Panel className="space-y-6">
+        <h2 className="text-xl font-bold">Founder&apos;s note</h2>
+        <p className="-mt-3 text-sm text-slate-500">Shown at the top of the About page. Leave a blank line between paragraphs.</p>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div><label htmlFor="fn" className="mb-2 block text-sm font-semibold">Name</label><input id="fn" value={v.founderName} maxLength={100} onChange={(e) => set("founderName", e.target.value)} className={inputCls} /></div>
+          <div><label htmlFor="fr" className="mb-2 block text-sm font-semibold">Role</label><input id="fr" value={v.founderRole} maxLength={100} onChange={(e) => set("founderRole", e.target.value)} className={inputCls} /></div>
+        </div>
+        <div><p className="mb-2 text-sm font-semibold">Photo</p><ImageUpload value={v.founderPhoto} onChange={(x) => set("founderPhoto", x)} /></div>
+        <div><label htmlFor="fnote" className="mb-2 block text-sm font-semibold">Note</label><textarea id="fnote" rows={10} value={v.founderNote} maxLength={4000} onChange={(e) => set("founderNote", e.target.value)} className={inputCls} /></div>
+      </Panel>
+      <Panel className="space-y-6">
         <h2 className="text-xl font-bold">YouTube</h2>
         <div><label htmlFor="yt" className="mb-2 block text-sm font-semibold">Channel link</label><p className="mb-2 text-sm text-slate-500">Shown as a "Visit our YouTube channel" button next to the videos.</p><input id="yt" type="url" placeholder="https://www.youtube.com/@yourchannel" value={v.youtubeChannel} maxLength={200} onChange={(e) => set("youtubeChannel", e.target.value)} className={inputCls} /></div>
       </Panel>
-      {error && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
+      {error && <p role="alert" className="rounded-md bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
       <div className="flex items-center gap-4">
         <Button type="submit" size="lg" disabled={busy}>{busy ? "Saving..." : "Save changes"}</Button>
         {saved && <p role="status" className="text-sm font-medium text-green-700">Saved. The website is updated.</p>}

@@ -20,7 +20,7 @@ export default async function Metrics() {
     <>
       <PageTitle title="Metrics" text="Last 30 days. Your own visits to the admin and bots are not counted. Visitors are counted without storing who they are." />
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {stats.map(([l, v]) => <li key={l} className="rounded-3xl border border-slate-200 bg-white p-6"><p className="text-4xl font-extrabold tracking-tight tabular-nums">{v}</p><p className="mt-1 text-sm text-slate-600">{l}</p></li>)}
+        {stats.map(([l, v]) => <li key={l} className="rounded-lg border border-slate-200 bg-white p-6"><p className="text-4xl font-extrabold tracking-tight tabular-nums">{v}</p><p className="mt-1 text-sm text-slate-600">{l}</p></li>)}
       </ul>
       <Panel className="mt-6"><h2 className="mb-4 text-lg font-bold">Page views per day</h2><BarChart data={m.daily} /></Panel>
       <div className="mt-6 grid gap-6 md:grid-cols-2"><List title="Top pages" rows={m.topPages} /><List title="Devices" rows={m.devices} /></div>

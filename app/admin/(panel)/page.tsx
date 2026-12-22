@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ArrowUpRight, Boxes, Briefcase, Inbox, MessageSquareQuote, Settings, Users } from "lucide-react";
+import { ArrowRight, Boxes, Briefcase, Droplets, Eye, Factory, FileBadge, Images, Inbox, MessageSquareQuote, Settings, Users, Video, Wrench } from "lucide-react";
 import BarChart from "@/components/admin/BarChart";
 import { Panel } from "@/components/admin/ui";
+import { countKinds, type Kind } from "@/lib/content/store";
 import { getDb } from "@/lib/db/mongo";
 import { listEnquiries } from "@/lib/enquiries/repo";
 import { getMetrics } from "@/lib/metrics/repo";
@@ -15,64 +16,77 @@ const ago = (iso: string) => {
   return m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`;
 };
 
+// What the admin can manage, in the order of the sidebar.
+const content: { kind: Kind; label: string; href: string; icon: typeof Boxes }[] = [
+  { kind: "solutions", label: "Solutions", href: "/admin/solutions", icon: Droplets },
+  { kind: "products", label: "Products", href: "/admin/products", icon: Boxes },
+  { kind: "services", label: "Services", href: "/admin/services", icon: Wrench },
+  { kind: "industries", label: "Industries", href: "/admin/industries", icon: Factory },
+  { kind: "projects", label: "Previous works", href: "/admin/projects", icon: Briefcase },
+  { kind: "certificates", label: "Achievements", href: "/admin/certificates", icon: FileBadge },
+  { kind: "gallery", label: "Photo gallery", href: "/admin/gallery", icon: Images },
+  { kind: "videos", label: "Videos", href: "/admin/videos", icon: Video },
+  { kind: "testimonials", label: "Testimonials", href: "/admin/testimonials", icon: MessageSquareQuote },
+];
+
 export default async function Dashboard() {
   const db = await getDb();
-  const [products, projects, unread, m, recent] = await Promise.all([
-    db.collection("products").countDocuments(),
-    db.collection("projects").countDocuments(),
+  const [unread, total, m, recent, counts] = await Promise.all([
     db.collection("enquiries").countDocuments({ read: false }),
+    db.collection("enquiries").countDocuments(),
     getMetrics(30),
     listEnquiries(1, 5),
+    countKinds(content.map((c) => c.kind)),
   ]);
-  const cards = [
-    { href: "/admin/enquiries", label: "Unread enquiries", value: unread, icon: Inbox, tone: "bg-[#bfdfec]", icon_: "bg-sun text-ink" },
-    { href: "/admin/metrics", label: "Visitors, 30 days", value: m.visitors, icon: Users, tone: "bg-[#dcecf4]", icon_: "bg-band text-white" },
-    { href: "/admin/products", label: "Products", value: products, icon: Boxes, tone: "bg-[#cfe5ef]", icon_: "bg-aqua text-white" },
-    { href: "/admin/projects", label: "Projects", value: projects, icon: Briefcase, tone: "bg-lav", icon_: "bg-[#1a6e36] text-white" },
-  ];
-  const actions = [
-    { href: "/admin/products/new", label: "Add a product", icon: Boxes },
-    { href: "/admin/projects/new", label: "Add a project", icon: Briefcase },
-    { href: "/admin/testimonials/new", label: "Add a testimonial", icon: MessageSquareQuote },
-    { href: "/admin/settings", label: "Change the numbers", icon: Settings },
+  const stats = [
+    { href: "/admin/enquiries", label: "Unread enquiries", value: unread, hint: `${total} in total`, icon: Inbox, alert: unread > 0 },
+    { href: "/admin/metrics", label: "Visitors", value: m.visitors, hint: "last 30 days", icon: Users },
+    { href: "/admin/metrics", label: "Page views", value: m.pageViews, hint: "last 30 days", icon: Eye },
+    { href: "/admin/products", label: "Products", value: counts.products, hint: "on the website", icon: Boxes },
   ];
 
   return (
     <>
-      <header className="mb-8">
-        <p className="text-sm font-medium text-slate-500">{new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Kolkata" })}</p>
-        <h1 className="mt-1 text-3xl font-extrabold tracking-tight md:text-4xl">{greeting()}</h1>
-        <p className="mt-1 text-slate-600">{unread > 0 ? `You have ${unread} unread ${unread === 1 ? "enquiry" : "enquiries"}.` : "No unread enquiries. All caught up."}</p>
+      <header className="mb-7 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="text-sm text-slate-500">{new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Kolkata" })}</p>
+          <h1 className="mt-0.5 text-2xl font-bold tracking-tight md:text-[1.7rem]">{greeting()}</h1>
+          <p className="mt-1 text-[15px] text-slate-500">{unread > 0 ? `You have ${unread} unread ${unread === 1 ? "enquiry" : "enquiries"} waiting.` : "No unread enquiries. You are all caught up."}</p>
+        </div>
+        <div className="flex gap-2">
+          <Link href="/admin/products/new" className="inline-flex h-10 items-center rounded-md border border-slate-300 bg-white px-4 text-sm font-semibold hover:border-brand-600 hover:text-brand-700">Add product</Link>
+          <Link href="/admin/solutions/new" className="inline-flex h-10 items-center rounded-md bg-brand-600 px-4 text-sm font-semibold text-white shadow-sm hover:bg-brand-700">Add solution</Link>
+        </div>
       </header>
 
       <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {cards.map((c) => (
+        {stats.map((c) => (
           <li key={c.label}>
-            <Link href={c.href} className={`group block rounded-3xl p-6 transition-transform duration-300 hover:-translate-y-1 ${c.tone}`}>
-              <div className="flex items-start justify-between">
-                <span className={`grid size-12 place-items-center rounded-2xl ${c.icon_}`}><c.icon className="size-6" aria-hidden /></span>
-                <ArrowUpRight className="size-5 text-ink/40 transition-colors group-hover:text-ink" aria-hidden />
+            <Link href={c.href} className="group block rounded-lg border border-slate-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md">
+              <div className="flex items-center justify-between">
+                <p className="text-sm font-medium text-slate-500">{c.label}</p>
+                <span className={`grid size-9 place-items-center rounded-md ${c.alert ? "bg-amber-50 text-amber-600" : "bg-brand-50 text-brand-600"}`}><c.icon className="size-[18px]" aria-hidden /></span>
               </div>
-              <p className="mt-6 text-4xl font-extrabold tracking-tight tabular-nums">{c.value}</p>
-              <p className="mt-1 text-sm font-medium text-ink/70">{c.label}</p>
+              <p className="mt-3 text-3xl font-bold tracking-tight tabular-nums">{c.value}</p>
+              <p className="mt-0.5 text-xs text-slate-400">{c.hint}</p>
             </Link>
           </li>
         ))}
       </ul>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-5">
+      <div className="mt-5 grid gap-5 lg:grid-cols-5">
         <Panel className="lg:col-span-3">
           <div className="flex items-start justify-between gap-4">
-            <div><h2 className="text-lg font-bold">Page views</h2><p className="text-sm text-slate-500">Last 30 days</p></div>
-            <p className="text-3xl font-extrabold tabular-nums">{m.pageViews}</p>
+            <div><h2 className="font-semibold">Visitors</h2><p className="text-sm text-slate-500">Daily page views, last 30 days</p></div>
+            <p className="text-2xl font-bold tabular-nums">{m.pageViews}</p>
           </div>
-          <div className="mt-6"><BarChart data={m.daily} /></div>
+          <div className="mt-5"><BarChart data={m.daily} /></div>
         </Panel>
 
         <Panel className="lg:col-span-2">
-          <div className="flex items-center justify-between"><h2 className="text-lg font-bold">Latest enquiries</h2><Link href="/admin/enquiries" className="text-sm font-semibold text-brand-600 hover:underline">View all</Link></div>
-          {recent.rows.length === 0 ? <p className="mt-6 text-sm text-slate-500">No enquiries yet.</p> : (
-            <ul className="mt-4 divide-y divide-slate-100">
+          <div className="flex items-center justify-between"><h2 className="font-semibold">Latest enquiries</h2><Link href="/admin/enquiries" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline">View all<ArrowRight className="size-3.5" aria-hidden /></Link></div>
+          {recent.rows.length === 0 ? <p className="mt-6 rounded-md border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500">No enquiries yet.</p> : (
+            <ul className="mt-3 divide-y divide-slate-100">
               {recent.rows.map((e) => (
                 <li key={e.id}>
                   <Link href="/admin/enquiries" className="flex items-start gap-3 py-3 hover:opacity-80">
@@ -90,13 +104,14 @@ export default async function Dashboard() {
         </Panel>
       </div>
 
-      <h2 className="mb-4 mt-8 text-lg font-bold">Quick actions</h2>
-      <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {actions.map((a) => (
-          <li key={a.href}>
-            <Link href={a.href} className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 transition-colors hover:border-brand-600">
-              <span className="grid size-11 place-items-center rounded-xl bg-brand-50 text-brand-600"><a.icon className="size-5" aria-hidden /></span>
-              <span className="font-semibold">{a.label}</span>
+      <div className="mt-8 mb-3 flex items-end justify-between"><h2 className="text-lg font-semibold">Manage your website</h2><Link href="/admin/settings" className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-brand-700"><Settings className="size-4" aria-hidden />Site settings</Link></div>
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {content.map((c) => (
+          <li key={c.kind}>
+            <Link href={c.href} className="group flex items-center gap-3 rounded-lg border border-slate-200 bg-white p-4 shadow-sm transition-colors hover:border-brand-300">
+              <span className="grid size-10 shrink-0 place-items-center rounded-md bg-brand-50 text-brand-600 transition-colors group-hover:bg-brand-600 group-hover:text-white"><c.icon className="size-5" aria-hidden /></span>
+              <span className="min-w-0 flex-1"><span className="block font-semibold">{c.label}</span><span className="block text-xs text-slate-500">{counts[c.kind]} {counts[c.kind] === 1 ? "item" : "items"}</span></span>
+              <ArrowRight aria-hidden className="size-4 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-brand-600" />
             </Link>
           </li>
         ))}

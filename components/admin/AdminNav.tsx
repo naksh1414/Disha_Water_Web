@@ -2,23 +2,24 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { BarChart3, Boxes, Briefcase, Gauge, Inbox, KeyRound, LogOut, MessageSquareQuote, ScrollText, FileBadge, Video, Images, Wrench, Droplets, Factory, Settings, ExternalLink } from "lucide-react";
+import { useEffect, useState } from "react";
+import { BarChart3, Boxes, Briefcase, Gauge, Inbox, KeyRound, LogOut, Menu, MessageSquareQuote, ScrollText, FileBadge, Video, Images, Wrench, Droplets, Factory, Settings, ExternalLink, X } from "lucide-react";
 
 const groups = [
   { title: "", links: [{ href: "/admin", label: "Dashboard", icon: Gauge }] },
   {
     title: "Website content",
     links: [
-      { href: "/admin/services", label: "Services", icon: Wrench },
       { href: "/admin/solutions", label: "Solutions", icon: Droplets },
-      { href: "/admin/industries", label: "Industries", icon: Factory },
       { href: "/admin/products", label: "Products", icon: Boxes },
+      { href: "/admin/services", label: "Services", icon: Wrench },
+      { href: "/admin/industries", label: "Industries", icon: Factory },
       { href: "/admin/projects", label: "Previous works", icon: Briefcase },
       { href: "/admin/certificates", label: "Achievements", icon: FileBadge },
       { href: "/admin/gallery", label: "Photo gallery", icon: Images },
       { href: "/admin/videos", label: "Videos", icon: Video },
       { href: "/admin/testimonials", label: "Testimonials", icon: MessageSquareQuote },
-      { href: "/admin/settings", label: "Site numbers", icon: Settings },
+      { href: "/admin/settings", label: "Site settings", icon: Settings },
     ],
   },
   {
@@ -37,49 +38,88 @@ const groups = [
   },
 ];
 
+function Brand() {
+  return (
+    <Link href="/admin" className="flex items-center gap-3">
+      <Image src="/logo-droplet-v5.png" alt="" width={79} height={82} className="h-9 w-auto" />
+      <span className="leading-tight"><span className="block font-heading text-[15px] font-extrabold tracking-tight text-ink">Disha Water</span><span className="block text-xs text-slate-500">Admin panel</span></span>
+    </Link>
+  );
+}
+
 export default function AdminNav({ email, unread }: { email: string; unread: number }) {
   const pathname = usePathname();
   const router = useRouter();
+  const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [pathname]);
   const on = (h: string) => (h === "/admin" ? pathname === "/admin" : pathname.startsWith(h));
   async function out() {
     await fetch("/api/admin/logout", { method: "POST" });
     router.push("/admin/login");
     router.refresh();
   }
-  const item = (active: boolean) => `flex shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium whitespace-nowrap transition-colors ${active ? "bg-brand-600 text-white shadow-lg shadow-brand-600/30" : "text-slate-300 hover:bg-white/10 hover:text-white"}`;
+
+  const links = (
+    <nav aria-label="Admin" className="flex-1 space-y-6 overflow-y-auto px-3 py-4">
+      {groups.map((g, gi) => (
+        <div key={gi}>
+          {g.title && <p className="px-3.5 pb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">{g.title}</p>}
+          <ul className="space-y-1">
+            {g.links.map((l) => {
+              const active = on(l.href);
+              return (
+                <li key={l.href}>
+                  <Link href={l.href} aria-current={active ? "page" : undefined}
+                    className={`group relative flex items-center gap-3 rounded-md px-3.5 py-3 text-base font-medium transition-colors ${active ? "bg-brand-50 text-brand-700" : "text-slate-600 hover:bg-slate-100 hover:text-ink"}`}>
+                    {active && <span aria-hidden className="absolute inset-y-1.5 left-0 w-1 rounded-r-full bg-brand-600" />}
+                    <l.icon className={`size-5 ${active ? "text-brand-600" : "text-slate-400 group-hover:text-slate-600"}`} aria-hidden />
+                    {l.label}
+                    {l.href === "/admin/enquiries" && unread > 0 && <span className="ml-auto rounded-full bg-brand-600 px-2 py-0.5 text-xs font-bold text-white">{unread}</span>}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </nav>
+  );
+
+  const user = (
+    <div className="border-t border-slate-200 p-3">
+      <a href="/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-md px-3 py-2.5 text-base font-medium text-slate-600 hover:bg-slate-100 hover:text-ink"><ExternalLink className="size-5 text-slate-400" aria-hidden />View website</a>
+      <div className="mt-1 flex items-center gap-3 rounded-md px-3 py-2">
+        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand-100 text-sm font-bold uppercase text-brand-700">{email[0]}</span>
+        <p className="min-w-0 flex-1 truncate text-xs text-slate-500">{email}</p>
+        <button onClick={out} className="rounded-md p-1.5 text-slate-500 hover:bg-slate-100 hover:text-red-600" aria-label="Sign out" title="Sign out"><LogOut className="size-4" /></button>
+      </div>
+    </div>
+  );
 
   return (
-    <aside className="bg-ink text-white lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-64 lg:flex-col">
-      <div className="flex items-center justify-between px-5 py-4 lg:py-6">
-        <Link href="/admin" className="flex items-center gap-2.5">
-          <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white"><Image src="/logo-droplet-v5.png" alt="" width={79} height={82} className="h-8 w-auto" /></span>
-          <span className="leading-tight"><span className="block font-heading text-[15px] font-extrabold tracking-tight">Disha Water Treatments Pvt Ltd</span><span className="block text-xs text-slate-400">Admin panel</span></span>
-        </Link>
-        <button onClick={out} className="text-slate-300 hover:text-white lg:hidden" aria-label="Sign out"><LogOut className="size-5" /></button>
-      </div>
+    <>
+      {/* desktop: fixed light sidebar */}
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-72 flex-col border-r border-slate-200 bg-white lg:flex">
+        <div className="px-5 py-5"><Brand /></div>
+        {links}
+        {user}
+      </aside>
 
-      <nav aria-label="Admin" className="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-1 lg:flex-col lg:gap-0 lg:overflow-y-auto lg:pb-0">
-        {groups.map((g, gi) => (
-          <div key={gi} className="flex gap-1 lg:block lg:space-y-1 lg:py-2">
-            {g.title && <p className="hidden px-3 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500 lg:block">{g.title}</p>}
-            {g.links.map((l) => (
-              <Link key={l.href} href={l.href} aria-current={on(l.href) ? "page" : undefined} className={item(on(l.href))}>
-                <l.icon className="size-[18px]" aria-hidden />
-                {l.label}
-                {l.href === "/admin/enquiries" && unread > 0 && <span className="ml-auto rounded-full bg-sun px-2 py-0.5 text-xs font-bold text-ink">{unread}</span>}
-              </Link>
-            ))}
-          </div>
-        ))}
-      </nav>
-
-      <div className="hidden border-t border-white/10 p-4 lg:block">
-        <a href="/" target="_blank" rel="noopener noreferrer" className="mb-3 flex items-center gap-2 text-sm text-slate-300 hover:text-white"><ExternalLink className="size-4" aria-hidden />View website</a>
-        <div className="flex items-center gap-3">
-          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-white/10 text-sm font-bold uppercase">{email[0]}</span>
-          <div className="min-w-0 flex-1"><p className="truncate text-xs text-slate-300">{email}</p><button onClick={out} className="text-sm font-semibold text-white hover:text-accent-300">Sign out</button></div>
+      {/* mobile: top bar with a slide-in drawer */}
+      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 lg:hidden">
+        <Brand />
+        <button onClick={() => setOpen(true)} className="rounded-md p-2 hover:bg-slate-100" aria-label="Open menu" aria-expanded={open}><Menu className="size-5" /></button>
+      </header>
+      {open && (
+        <div className="fixed inset-0 z-40 lg:hidden">
+          <button className="absolute inset-0 bg-ink/40" onClick={() => setOpen(false)} aria-label="Close menu" />
+          <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-white shadow-xl">
+            <div className="flex items-center justify-between px-5 py-4"><Brand /><button onClick={() => setOpen(false)} className="rounded-md p-2 hover:bg-slate-100" aria-label="Close menu"><X className="size-5" /></button></div>
+            {links}
+            {user}
+          </aside>
         </div>
-      </div>
-    </aside>
+      )}
+    </>
   );
 }

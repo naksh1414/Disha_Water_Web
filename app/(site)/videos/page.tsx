@@ -12,7 +12,7 @@ export default async function Page() {
   return (
     <>
       <PageHero title="Videos" subtitle="Watch our plants and ongoing work on site." />
-      <section className="mx-auto max-w-6xl px-5 py-8 md:py-10">
+      <section className="section">
         {videos.length === 0 ? <p className="text-slate-600">No videos yet.</p> : (
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">{videos.map((v) => <li key={v.id}><VideoCard video={v} /></li>)}</ul>
         )}

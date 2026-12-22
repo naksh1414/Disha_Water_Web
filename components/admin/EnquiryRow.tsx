@@ -19,7 +19,7 @@ export default function EnquiryRow({ e }: { e: Enquiry }) {
   }
 
   return (
-    <li className={`rounded-3xl border bg-white ${e.read ? "border-slate-200" : "border-brand-300 shadow-sm"}`}>
+    <li className={`rounded-lg border bg-white ${e.read ? "border-slate-200" : "border-brand-300 shadow-sm"}`}>
       <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex w-full items-center gap-4 p-5 text-left">
         <span aria-hidden className={`size-2.5 shrink-0 rounded-full ${e.read ? "bg-slate-300" : "bg-brand-600"}`} />
         <span className="min-w-0 flex-1">

@@ -3,7 +3,7 @@ export const Shimmer = ({ className = "" }: { className?: string }) => <div aria
 
 export function HeroSkeleton() {
   return (
-    <div role="status" aria-label="Loading" className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+    <div role="status" aria-label="Loading" className="section pt-[70px] md:pt-[106px] md:pb-16">
       <Shimmer className="h-12 w-2/3 max-w-xl md:h-14" />
       <Shimmer className="mt-5 h-5 w-full max-w-md" />
       <Shimmer className="mt-2 h-5 w-3/4 max-w-sm" />
@@ -13,7 +13,7 @@ export function HeroSkeleton() {
 
 export function CardGridSkeleton({ count = 6, image = true }: { count?: number; image?: boolean }) {
   return (
-    <ul aria-hidden className="mx-auto grid max-w-6xl gap-4 px-5 py-8 md:grid-cols-2 md:py-10 lg:grid-cols-3 lg:gap-5">
+    <ul aria-hidden className="section grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
       {Array.from({ length: count }, (_, i) => (
         <li key={i} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
           {image && <Shimmer className="aspect-[16/10] rounded-none" />}
@@ -34,7 +34,7 @@ export function DetailSkeleton() {
   return (
     <>
       <HeroSkeleton />
-      <div aria-hidden className="mx-auto max-w-6xl px-5 pb-10">
+      <div aria-hidden className="section pt-0 md:pt-0">
         <Shimmer className="aspect-[21/9] w-full rounded-xl" />
         <Shimmer className="mt-8 h-5 w-full max-w-2xl" />
         <Shimmer className="mt-2 h-5 w-5/6 max-w-xl" />

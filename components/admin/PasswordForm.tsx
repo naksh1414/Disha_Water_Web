@@ -28,7 +28,7 @@ export default function PasswordForm() {
           <div key={n}><label htmlFor={n} className="mb-2 block text-sm font-semibold">{l}</label><PasswordInput id={n} name={n} autoComplete={a} /></div>
         ))}
         <p className="text-sm text-slate-500">At least 10 characters.</p>
-        {msg && <p role={msg.ok ? "status" : "alert"} className={`rounded-xl px-4 py-3 text-sm ${msg.ok ? "bg-green-50 text-green-700" : "bg-red-50 text-red-700"}`}>{msg.text}</p>}
+        {msg && <p role={msg.ok ? "status" : "alert"} className={`rounded-md px-4 py-3 text-sm ${msg.ok ? "bg-green-50 text-green-700" : "bg-red-50 text-red-700"}`}>{msg.text}</p>}
         <Button type="submit" size="lg" disabled={busy}>{busy ? "Saving..." : "Change password"}</Button>
       </Panel>
     </form>

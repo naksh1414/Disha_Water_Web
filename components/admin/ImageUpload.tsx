@@ -22,7 +22,7 @@ export default function ImageUpload({ value, onChange }: { value: string; onChan
 
   return (
     <div className="flex flex-wrap items-center gap-4">
-      <div className="grid size-24 shrink-0 place-items-center overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 text-xs text-slate-400">
+      <div className="grid size-24 shrink-0 place-items-center overflow-hidden rounded-md border border-slate-200 bg-slate-50 text-xs text-slate-400">
         {/* plain img: preview of any uploaded or built-in path */}
         {value ? <img src={value} alt="" className="size-full object-cover" /> : "No image"}
       </div>

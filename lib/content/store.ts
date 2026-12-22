@@ -108,6 +108,14 @@ async function ensureSeeded(kind: Kind): Promise<void> {
   await db.collection("meta").updateOne(marker, { $set: { at: new Date() } }, { upsert: true });
 }
 
+// Row counts for the admin dashboard. Does not seed: a collection the admin has never opened counts the built-in rows the site shows.
+export async function countKinds(kinds: Kind[]): Promise<Record<string, number>> {
+  const db = await getDb();
+  const seeded = new Set((await db.collection("meta").find({ _id: { $in: kinds.map((k) => `seeded:${k}`) } as never }).toArray()).map((d) => String(d._id)));
+  const entries = await Promise.all(kinds.map(async (k) => [k, seeded.has(`seeded:${k}`) ? await db.collection(k).countDocuments() : KINDS[k].defaults.length] as const));
+  return Object.fromEntries(entries);
+}
+
 // ---- admin side: includes unpublished rows, throws on DB errors ----
 export async function listAll<T>(kind: Kind): Promise<WithId<T>[]> {
   await ensureSeeded(kind);

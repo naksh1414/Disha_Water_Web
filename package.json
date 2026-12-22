@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "seed": "tsx --env-file=.env.local scripts/seed.ts",
+    "reset-industries": "tsx --env-file=.env.local scripts/reset-industries.ts",
     "seed-admin": "tsx --env-file=.env.local scripts/seed-admin.ts"
   },
   "dependencies": {

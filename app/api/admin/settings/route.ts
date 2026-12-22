@@ -10,7 +10,7 @@ export async function PUT(request: Request): Promise<Response> {
   if ("error" in body) return body.error;
   try {
     await saveSettings(body.data);
-    await audit(request, auth, "settings_updated", { type: "settings", label: "Site numbers and contact details" });
+    await audit(request, auth, "settings_updated", { type: "settings", label: "Site settings" });
     refreshSite();
     return Response.json({ ok: true });
   } catch (err) {

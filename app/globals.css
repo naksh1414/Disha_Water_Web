@@ -4,6 +4,8 @@
 
 @layer base {
   html { scroll-behavior: smooth; }
+  html, body { overflow-x: clip; }
+  body { -webkit-text-size-adjust: 100%; }
   h1, h2, h3, h4 { font-family: var(--font-bricolage), var(--font-figtree), ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.02em; text-wrap: balance; }
   p { text-wrap: pretty; }
   button:not(:disabled), [role="button"], summary, label[for], select { cursor: pointer; }
@@ -47,3 +49,9 @@
   @media (prefers-reduced-motion: reduce) { .shimmer::after { animation: none; } }
 }
 @keyframes shimmer { to { transform: translateX(100%); } }
+
+/* One vertical rhythm for every page section: change it here and the whole site follows. */
+@layer components {
+  .section { margin-inline: auto; max-width: 72rem; padding: 2.2rem 1.25rem; }
+  @media (min-width: 768px) { .section { padding-block: 2.75rem; } }
+}

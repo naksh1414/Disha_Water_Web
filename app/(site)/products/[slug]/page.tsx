@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
+import { CheckCircle2, ChevronRight } from "lucide-react";
 import Button from "@/components/Button";
 import CtaPanel from "@/components/CtaPanel";
 import HtmlContent from "@/components/HtmlContent";
+import ProductCard from "@/components/ProductCard";
+import { Reveal } from "@/components/Reveal";
 import { getProducts } from "@/lib/content/store";
 import { slug } from "@/lib/content/slug";
 
@@ -21,34 +24,70 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ProductPage({ params }: Props) {
   const p = await find((await params).slug);
   if (!p) notFound();
+  const others = (await getProducts()).filter((x) => x.category !== p.category).slice(0, 3);
+  const quote = `/quote?solution=${encodeURIComponent(p.category)}`;
   return (
     <>
-      <section className="mx-auto max-w-6xl px-5 pt-8 md:pt-10">
-        <Button href="/products" variant="outline" size="sm" icon={ArrowLeft}>All products</Button>
-        <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
-          <div className="relative min-h-72 overflow-hidden rounded-l-xl bg-[#dcecf4] lg:min-h-[28rem]">
-            {p.image && <Image src={p.image} alt={p.category} fill priority sizes="(min-width: 1024px) 40vw, 100vw" className="object-contain p-8 mix-blend-multiply" />}
+      <section className="section pt-6 md:pt-8">
+        <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-1.5 text-sm font-medium text-slate-600">
+          <Link href="/products" className="hover:text-brand-700 hover:underline">Products</Link>
+          <ChevronRight aria-hidden className="size-4" />
+          <span aria-current="page" className="capitalize text-ink">{p.category.toLowerCase()}</span>
+        </nav>
+        <div className="grid overflow-hidden rounded-xl border border-slate-200 bg-white/80 backdrop-blur-sm lg:grid-cols-2">
+          <div className="relative min-h-72 bg-gradient-to-br from-brand-50 via-white to-water-100 lg:min-h-[28rem]">
+            {p.image && <Image src={p.image} alt={p.category} fill priority sizes="(min-width: 1024px) 45vw, 100vw" className="object-contain p-8 mix-blend-multiply" />}
           </div>
-          <div>
-            <h1 className="text-4xl font-extrabold capitalize tracking-[-0.03em] md:text-5xl">{p.category.toLowerCase()}</h1>
-            <p className="mt-4 text-lg leading-relaxed text-slate-600 text-justify">{p.description}</p>
-            {p.items.length > 0 && (
-              <ul className="mt-6 flex flex-wrap gap-2">
-                {p.items.map((item) => <li key={item} className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium">{item}</li>)}
-              </ul>
-            )}
+          <div className="flex flex-col justify-center p-8 md:p-12">
+            <p className="inline-flex items-center gap-2 text-sm font-bold tracking-wide uppercase text-brand-600"><span aria-hidden className="h-0.5 w-8 bg-brand-600" />Product</p>
+            <h1 className="mt-3 text-4xl font-extrabold capitalize leading-[1.05] tracking-[-0.03em] text-balance md:text-5xl">{p.category.toLowerCase()}</h1>
+            <p className="mt-4 text-lg leading-relaxed text-slate-600">{p.description}</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Button href={quote} size="lg">Get a quotation</Button>
+              <Button href="/contact" size="lg" variant="outline" className="!border-brand-600 !text-brand-600 hover:!bg-brand-50">Talk to our team</Button>
+            </div>
           </div>
         </div>
       </section>
 
       {(p.details ?? "").trim() && (
-        <section aria-label="Product details" className="mx-auto max-w-4xl px-5 py-8 md:py-10">
-          <HtmlContent html={p.details} className="text-lg" />
+        <section aria-label="Product details" className="section">
+          <div className="rounded-xl border border-slate-200 bg-white/80 p-8 backdrop-blur-sm md:p-12">
+            <HtmlContent html={p.details} className="text-lg" />
+          </div>
         </section>
       )}
 
-      <div className="mt-8 flex justify-center items-center"><Button href="/quote" size="lg">Get a quote for this product</Button></div>
-      <CtaPanel title="Need help choosing?" text="Tell us your requirement and our engineers will recommend the right system." />
+      {p.items.length > 0 && (
+        <section aria-labelledby="types-heading" className="section">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <h2 id="types-heading" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Types available</h2>
+            <p className="mt-3 text-lg text-ink/75">Options in this range. Tell us your requirement and we will suggest the right one.</p>
+          </Reveal>
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+            {p.items.map((item, i) => (
+              <li key={item}>
+                <Reveal delay={(i % 3) * 0.05} className="h-full">
+                  <div className="flex h-full items-center gap-3 rounded-lg border border-slate-200 bg-white/80 p-5 font-semibold backdrop-blur-sm">
+                    <CheckCircle2 aria-hidden className={`size-6 shrink-0 ${i % 2 ? "text-water-600" : "text-brand-600"}`} />{item}
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {others.length > 0 && (
+        <section aria-labelledby="other-heading" className="section">
+          <h2 id="other-heading" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl text-center">Other products</h2>
+          <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+            {others.map((x, i) => <li key={x.category}><Reveal delay={i * 0.06} className="h-full"><ProductCard product={x} /></Reveal></li>)}
+          </ul>
+        </section>
+      )}
+
+      <CtaPanel title={`Need ${p.category.toLowerCase()}?`} text="Tell us your requirement and our engineers will recommend the right system." quoteHref={quote} quoteLabel="Get a quotation" />
     </>
   );
 }

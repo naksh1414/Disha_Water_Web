@@ -25,7 +25,7 @@ const Services = async () => {
 
   return (
     <>
-      <PageHero title="Our Services" image="/images/stock/19517566.webp" subtitle="Comprehensive water treatment solutions designed to meet your specific needs, from residential purifiers to large-scale industrial systems." />
+      <PageHero title="Our Services" subtitle="Comprehensive water treatment solutions designed to meet your specific needs, from residential purifiers to large-scale industrial systems." />
 
       <nav aria-label="Service groups" className="sticky top-16 z-40 border-b border-slate-200 bg-chalk/95 backdrop-blur">
         <ul className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-5 py-3">
@@ -37,10 +37,10 @@ const Services = async () => {
         </ul>
       </nav>
 
-      <section className="mx-auto max-w-6xl px-5 py-8 md:py-10">
+      <section className="section">
         <Reveal>
-          <h2 className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Core Services</h2>
-          <p className="mt-3 max-w-[52ch] text-lg text-ink/75">Our comprehensive range of water treatment solutions covers every aspect of water purification and management.</p>
+          <h2 className="text-3xl font-bold tracking-[-0.03em] md:text-4xl text-center">Core Services</h2>
+          <p className="mx-auto text-center mt-3 max-w-[52ch] text-lg text-ink/75">Our comprehensive range of water treatment solutions covers every aspect of water purification and management.</p>
         </Reveal>
         <div className="mt-10 grid gap-4 md:gap-5">
           {groups.map((g) => (
@@ -65,10 +65,10 @@ const Services = async () => {
         </div>
       </section>
 
-      <section aria-labelledby="additional-h" className="mx-auto max-w-6xl px-5 py-8 md:py-10">
+      <section aria-labelledby="additional-h" className="section">
         <Reveal>
-          <h2 id="additional-h" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Additional Services</h2>
-          <p className="mt-3 max-w-[52ch] text-lg text-ink/75">Comprehensive support services to ensure your water treatment systems operate at peak performance throughout their lifecycle.</p>
+          <h2 id="additional-h" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl text-center">Additional Services</h2>
+          <p className="mx-auto text-center mt-3 max-w-[52ch] text-lg text-ink/75">Comprehensive support services to ensure your water treatment systems operate at peak performance throughout their lifecycle.</p>
         </Reveal>
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
           {additionalServices.map((service, i) => (
@@ -85,10 +85,10 @@ const Services = async () => {
         </ul>
       </section>
 
-      <section aria-labelledby="process-h" className="mx-auto max-w-6xl px-5 py-8 md:py-10">
+      <section aria-labelledby="process-h" className="section">
         <div className="rounded-xl border border-slate-200 bg-white p-8 md:p-12">
-          <h2 id="process-h" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Our Process</h2>
-          <p className="mt-3 max-w-[52ch] text-lg text-ink/75">From initial consultation to ongoing support, we follow a proven process that ensures successful project delivery every time.</p>
+          <h2 id="process-h" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl text-center">Our Process</h2>
+          <p className="mx-auto text-center mt-3 max-w-[52ch] text-lg text-ink/75">From initial consultation to ongoing support, we follow a proven process that ensures successful project delivery every time.</p>
           <ol className="mt-10 grid gap-8 md:grid-cols-3">
             {steps.map((st, i) => (
               <li key={st.title} className="border-t-2 border-brand-600 pt-5">

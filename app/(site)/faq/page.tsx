@@ -34,33 +34,34 @@ export default async function FAQ() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <PageHero title="Frequently asked questions" subtitle="Quick answers before you get in touch." />
 
-      <section className="mx-auto max-w-6xl px-5 py-8 md:py-10">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
-          <aside className="lg:sticky lg:top-28 lg:self-start">
-            <div className="rounded-xl bg-lav p-7">
-              <h2 className="text-2xl font-bold tracking-[-0.02em]">Still have a question?</h2>
-              <p className="mt-2 text-ink/75">Our team replies within 24 hours.</p>
-              <a href={`tel:${settings.phones[0].replace(/\s/g, "")}`} className="mt-6 flex items-center gap-3 rounded-lg bg-white p-4 font-semibold shadow-sm hover:shadow-md">
-                <span aria-hidden className="grid size-11 place-items-center rounded-md bg-[#cfe5ef] text-aqua"><Phone className="size-5" /></span>
-                {settings.phones[0]}
-              </a>
-              <Button href="/contact" variant="outline" className="mt-3 w-full">Contact us</Button>
-            </div>
-          </aside>
-          <div className="grid gap-3">
-            {faqs.map((f, i) => (
-              <Reveal key={f.q} delay={Math.min(i, 5) * 0.05}>
-              <details open={i === 0} className="group rounded-xl border border-slate-200 bg-white p-6 open:border-brand-200">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold [&::-webkit-details-marker]:hidden">
-                  {f.q}
-                  <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-600"><Plus className="size-5 transition-transform group-open:rotate-45" /></span>
+      <section aria-label="Questions" className="section">
+        <div className="mx-auto max-w-3xl divide-y divide-brand-600/20 border-y border-brand-600/20">
+          {faqs.map((f, i) => (
+            <Reveal key={f.q} delay={Math.min(i, 5) * 0.05}>
+              <details open={i === 0} className="group py-2">
+                <summary className="flex cursor-pointer list-none items-center gap-5 py-5 [&::-webkit-details-marker]:hidden">
+                  <span aria-hidden className="font-heading text-2xl font-extrabold text-brand-600/60 tabular-nums transition-colors group-open:text-brand-600">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="flex-1 text-lg font-bold leading-snug md:text-xl">{f.q}</span>
+                  <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full border border-brand-600/40 text-brand-700 transition-colors group-open:border-brand-600 group-open:bg-brand-600 group-open:text-white"><Plus className="size-5 transition-transform group-open:rotate-45" /></span>
                 </summary>
-                <p className="mt-3 max-w-[60ch] leading-relaxed text-slate-600">{f.a}</p>
+                <p className="max-w-[60ch] pb-5 pl-[3.25rem] pr-4 leading-relaxed text-slate-600 md:pl-[3.75rem]">{f.a}</p>
               </details>
-              </Reveal>
-            ))}
-          </div>
+            </Reveal>
+          ))}
         </div>
+      </section>
+
+      <section aria-labelledby="ask-heading" className="section">
+        <Reveal>
+          <div className="flex flex-col items-center gap-6 rounded-xl bg-band p-8 text-center text-white md:p-12">
+            <h2 id="ask-heading" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Still have a question?</h2>
+            <p className="max-w-[44ch] text-lg text-white/80">Our team replies within 24 hours.</p>
+            <div className="flex flex-wrap justify-center gap-3">
+              <a href={`tel:${settings.phones[0].replace(/\s/g, "")}`} className="inline-flex items-center gap-2.5 rounded-md bg-white px-6 py-3.5 font-semibold text-band transition-colors hover:bg-lav"><Phone aria-hidden className="size-5" />{settings.phones[0]}</a>
+              <Button href="/contact" variant="glass" size="lg">Contact us</Button>
+            </div>
+          </div>
+        </Reveal>
       </section>
     </>
   );

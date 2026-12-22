@@ -1,8 +1,9 @@
 // REVIEW COPY: drafted from existing site wording only; owner to confirm before publishing.
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import Button from "@/components/Button";
+import { slug } from "@/lib/content/slug";
 import PageHero from "@/components/PageHero";
 import CtaPanel from "@/components/CtaPanel";
 import { Reveal } from "@/components/Reveal";
@@ -11,34 +12,40 @@ import { getIndustries } from "@/lib/content/store";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Industries We Serve",
-  description: "Water and sewage treatment for residential, commercial, industrial and municipal clients.",
+  description: "Effluent and water treatment plants for pharma, dairy, dyeing and sugar industries.",
 };
-
-const AREAS = ["lg:col-span-3 lg:row-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-5"];
 
 export default async function Industries() {
   const sectors = await getIndustries();
   return (
     <>
-      <PageHero title="Solutions for every sector" image="/images/stock/19517566.webp" subtitle="From homes to industrial plants, we design, supply and maintain water treatment systems matched to your needs." />
+      <PageHero title="Industries we serve" subtitle="Treatment plants designed around the effluent and water needs of your sector." />
 
-      <section aria-label="Sectors" className="mx-auto max-w-6xl px-5 py-8 md:py-10">
-        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-5 lg:gap-5">
+      <section aria-label="Sectors" className="section">
+        <nav aria-label="Jump to a sector" className="mb-10 flex flex-wrap justify-center gap-2">
+          {sectors.map((s) => (
+            <a key={s.id} href={`#${slug(s.title)}`} className="rounded-full border border-brand-600/30 bg-white/60 px-5 py-2 font-semibold text-brand-700 backdrop-blur-sm transition-colors hover:bg-brand-600 hover:text-white">{s.title}</a>
+          ))}
+        </nav>
+        <ul className="grid gap-12 md:gap-16">
           {sectors.map((s, i) => (
-            <li key={s.id} className={`${AREAS[i % AREAS.length]} ${i % AREAS.length === 0 ? "min-h-[26rem]" : "min-h-[16rem]"}`}>
-              <Reveal delay={i * 0.06} className="h-full">
-                <Link href="/quote" className="group relative block h-full min-h-[inherit] overflow-hidden rounded-xl bg-brand-100">
-                  {s.image && <Image src={s.image} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none" />}
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/25 to-transparent" aria-hidden />
-                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-7 text-white">
-                    <div>
-                      <h2 className="text-2xl font-bold tracking-[-0.02em] md:text-3xl">{s.title}</h2>
-                      <p className="mt-1.5 max-w-md text-sm text-white/85">{s.text}</p>
-                    </div>
-                    <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-ink transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"><ArrowUpRight className="size-5" aria-hidden /><span className="sr-only">Request a quote for {s.title}</span></span>
+            <li key={s.id} id={slug(s.title)} className="scroll-mt-28">
+              <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+                <Reveal direction={i % 2 ? "right" : "left"} className={i % 2 ? "lg:order-2" : ""}>
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-brand-100">
+                    {s.image && <div data-parallax="0.1" className="absolute inset-x-0 -inset-y-[12%]"><Image src={s.image} alt={`${s.title} industry water treatment`} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" /></div>}
                   </div>
-                </Link>
-              </Reveal>
+                </Reveal>
+                <Reveal direction={i % 2 ? "left" : "right"} delay={0.08}>
+                  <p className="font-heading text-6xl font-extrabold leading-none text-brand-200 tabular-nums" aria-hidden>{String(i + 1).padStart(2, "0")}</p>
+                  <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] md:text-4xl">{s.title}</h2>
+                  <p className="mt-4 max-w-[52ch] text-base leading-relaxed text-slate-600 md:text-lg">{s.text}</p>
+                  <div className="mt-7 flex flex-wrap gap-3">
+                    <Button href={`/quote?solution=${encodeURIComponent(`${s.title} industry treatment plant`)}`} size="lg" icon={ArrowRight} iconPosition="right">Get a quotation</Button>
+                    <Button href="/solutions" size="lg" variant="outline" className="!border-brand-600 !text-brand-600 hover:!bg-brand-50">View solutions</Button>
+                  </div>
+                </Reveal>
+              </div>
             </li>
           ))}
         </ul>

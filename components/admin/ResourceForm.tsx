@@ -64,7 +64,7 @@ export default function ResourceForm({ kind, id, initial, fields, backHref, noun
             </div>
           </div>
         ))}
-        {error && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
+        {error && <p role="alert" className="rounded-md bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
         <div className="flex flex-wrap items-center gap-3 border-t border-slate-200 pt-6">
           <Button type="submit" size="lg" disabled={busy}>{busy ? "Saving..." : id ? "Save changes" : `Add ${noun}`}</Button>
           <Button href={backHref} variant="outline" size="lg">Cancel</Button>

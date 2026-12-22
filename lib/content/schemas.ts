@@ -2,6 +2,13 @@ import { z } from "zod";
 import { SERVICE_GROUPS, SERVICE_ICONS } from "@/lib/service-icons";
 import { SOLUTION_ICONS } from "@/lib/solution-icons";
 
+// Draft founder's note, written from what the site already says. The owner edits it in Admin -> Site settings.
+export const FOUNDER_NOTE = [
+  "When we started in 2005 as Disha Enterprises, our goal was simple: give every customer water treatment equipment that works, at a fair price, and stand behind it after the sale. Today, as Disha Water Treatments Pvt. Ltd., we design and supply effluent, sewage and water treatment plants, reverse osmosis systems, softeners and the chemicals that keep them running, for industry and for municipal bodies.",
+  "Water is the one resource every community, farm and factory depends on, and returning it clean to nature matters as much as drawing it. That belief shapes how we work: we study your site and your water first, recommend only what you need, and stay with you through installation, commissioning and maintenance.",
+  "We hold to the \"I OWE YOU\" principle: we owe you honest advice, dependable equipment and prompt support. Many of our customers have stayed with us for years, and that is the best measure of our work. Thank you for trusting us with your water.",
+].join("\n\n");
+
 const short = z.string().trim().min(1).max(150);
 const text = z.string().trim().max(4000);
 const optional = z.string().trim().max(150).default("");
@@ -117,6 +124,10 @@ export const settingsSchema = z.object({
   hours: list(4),
   youtubeChannel: channelUrl,
   mapLink,
+  founderName: z.string().trim().max(100).default(""),
+  founderRole: z.string().trim().max(100).default("Founder"),
+  founderPhoto: image.default(""),
+  founderNote: z.string().trim().max(4000).default(FOUNDER_NOTE),
 });
 
 export type ProductInput = z.infer<typeof productSchema>;

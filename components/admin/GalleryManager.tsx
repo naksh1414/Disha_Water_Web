@@ -77,13 +77,13 @@ export default function GalleryManager({ initial }: { initial: Row[] }) {
           <input type="file" multiple accept="image/jpeg,image/png,image/webp" onChange={add} disabled={!!busy} className="sr-only" />
         </label>
         <p className="mt-2 text-sm text-slate-500">JPEG, PNG or WebP, up to 5 MB each. Select several files at once.</p>
-        {error && <p role="alert" className="mt-3 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
+        {error && <p role="alert" className="mt-3 rounded-md bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
       </Panel>
 
-      {rows.length === 0 ? <p className="rounded-3xl border border-slate-200 bg-white p-8 text-slate-600">No photos yet. Add the first ones above.</p> : (
+      {rows.length === 0 ? <p className="rounded-lg border border-slate-200 bg-white p-8 text-slate-600">No photos yet. Add the first ones above.</p> : (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {rows.map((r, i) => (
-            <li key={r.id} className="overflow-hidden rounded-3xl border border-slate-200 bg-white">
+            <li key={r.id} className="overflow-hidden rounded-lg border border-slate-200 bg-white">
               <div className="relative aspect-[4/3] bg-slate-100">
                 {/* plain img: photos come from R2 or the site itself */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}

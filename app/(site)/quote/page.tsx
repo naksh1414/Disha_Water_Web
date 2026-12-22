@@ -14,13 +14,14 @@ export const metadata: Metadata = {
 
 const assurances = ["Free Site Assessment", "Lifetime Support Guarantee", "24/7 Emergency Service"];
 
-export default async function Quote() {
+export default async function Quote({ searchParams }: { searchParams: Promise<{ solution?: string }> }) {
   const settings = await getSettings();
+  const solution = ((await searchParams).solution ?? "").slice(0, 100).trim();
   return (
     <>
       <PageHero title="Request a quote" subtitle="Tell us about your requirement and we will respond within 24 hours." />
 
-      <section aria-labelledby="quote-h" className="mx-auto max-w-6xl px-5 py-8 md:py-10">
+      <section aria-labelledby="quote-h" className="section">
         <div className="grid overflow-hidden rounded-xl border border-slate-200 bg-white lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <Reveal direction="left">
             <div className="flex h-full flex-col bg-lav p-8 md:p-12">
@@ -47,7 +48,7 @@ export default async function Quote() {
             </div>
           </Reveal>
           <Reveal direction="right" delay={0.08}>
-            <div className="p-8 md:p-12"><EnquiryForm title="Request a Quote" bare source="quote" /></div>
+            <div className="p-8 md:p-12"><EnquiryForm title="Request a Quote" bare source="quote" defaultMessage={solution ? `I would like a quotation for: ${solution}.\n\nSite and requirement details: ` : ""} /></div>
           </Reveal>
         </div>
       </section>

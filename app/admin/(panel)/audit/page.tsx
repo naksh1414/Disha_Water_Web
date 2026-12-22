@@ -15,7 +15,7 @@ export default async function Audit({ searchParams }: { searchParams: Promise<{ 
       <p role="status" className={`mb-6 inline-block rounded-full px-4 py-1.5 text-sm font-semibold ${chain.ok ? "bg-green-50 text-green-700" : "bg-red-50 text-red-700"}`}>
         {chain.ok ? `Log intact (${chain.count} entries)` : `Log broken at entry #${chain.brokenAt}`}
       </p>
-      <div className="overflow-x-auto rounded-3xl border border-slate-200 bg-white">
+      <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
         <table className="w-full min-w-[40rem] text-left text-sm">
           <thead className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500"><tr><th className="p-4">When</th><th className="p-4">Who</th><th className="p-4">Action</th><th className="p-4">Detail</th><th className="p-4">IP</th></tr></thead>
           <tbody className="divide-y divide-slate-100">
