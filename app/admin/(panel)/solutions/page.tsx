@@ -8,7 +8,7 @@ export default async function List() {
   return (
     <>
       <PageTitle title="Solutions" text="Treatment solutions shown on the Solutions page and in the menu." action={{ href: "/admin/solutions/new", label: "Add solution" }} />
-      <ResourceList basePath="/admin/solutions" empty="Nothing here yet. Add the first solution." rows={rows.map((r) => ({ id: r.id, title: r.title, subtitle: r.short, published: r.published }))} />
+      <ResourceList basePath="/admin/solutions" empty="Nothing here yet. Add the first solution." rows={rows.map((r) => ({ id: r.id, title: r.title, subtitle: r.short, image: r.image || undefined, published: r.published }))} />
     </>
   );
 }

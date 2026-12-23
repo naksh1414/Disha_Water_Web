@@ -3,7 +3,7 @@ import { ChevronRight } from "lucide-react";
 
 export type Row = { id: string; title: string; subtitle?: string; image?: string; published: boolean };
 
-export default function ResourceList({ rows, basePath, empty }: { rows: Row[]; basePath: string; empty: string }) {
+export default function ResourceList({ rows, basePath, empty, thumbs = true }: { rows: Row[]; basePath: string; empty: string; thumbs?: boolean }) {
   if (rows.length === 0) return <p className="rounded-lg border border-dashed border-slate-300 bg-white p-10 text-center text-slate-500">{empty}</p>;
   const shown = rows.filter((r) => r.published).length;
   return (
@@ -13,9 +13,11 @@ export default function ResourceList({ rows, basePath, empty }: { rows: Row[]; b
         {rows.map((r) => (
           <li key={r.id}>
             <Link href={`${basePath}/${r.id}`} className="group flex items-center gap-4 px-5 py-3.5 transition-colors hover:bg-brand-50/50">
-              <span className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-md bg-slate-100 text-[10px] text-slate-400">
-                {r.image ? <img src={r.image} alt="" className="size-full object-cover" /> : "No photo"}
-              </span>
+              {thumbs && (
+                <span className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-md bg-slate-100 text-[10px] text-slate-400">
+                  {r.image ? <img src={r.image} alt="" className="size-full object-cover" /> : "No photo"}
+                </span>
+              )}
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-semibold text-ink">{r.title}</span>
                 {r.subtitle && <span className="block truncate text-sm text-slate-500">{r.subtitle}</span>}
