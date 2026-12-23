@@ -8,25 +8,25 @@ import { getSettings } from "@/lib/content/store";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Request a Quote",
-  description: "Request a quote or free site assessment for water or sewage treatment from Disha Water Treatments.",
+  title: "STP, ETP & WTP Quotation", alternates: { canonical: "/quote" },
+  description: "Request a quotation for an STP, ETP, WTP, plant upgrade or O&M contract from Disha Water Treatments Pvt Ltd, Noida.",
 };
 
-const assurances = ["Free Site Assessment", "Lifetime Support Guarantee", "24/7 Emergency Service"];
+const assurances = ["Design, supply and construction", "Lifetime support (terms and conditions apply)", "24/7 maintenance support"];
 
 export default async function Quote({ searchParams }: { searchParams: Promise<{ solution?: string }> }) {
   const settings = await getSettings();
   const solution = ((await searchParams).solution ?? "").slice(0, 100).trim();
   return (
     <>
-      <PageHero title="Request a quote" subtitle="Tell us about your requirement and we will respond within 24 hours." />
+      <PageHero title="Request an STP, ETP or WTP quote" subtitle="Tell us about your requirement and we will respond within 48 hours." />
 
       <section aria-labelledby="quote-h" className="section">
         <div className="grid overflow-hidden rounded-xl border border-slate-200 bg-white lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <Reveal direction="left">
             <div className="flex h-full flex-col bg-lav p-8 md:p-12">
               <h2 id="quote-h" className="text-3xl font-bold tracking-[-0.03em] text-balance md:text-4xl">Tell us what you need</h2>
-              <p className="mt-3 max-w-[44ch] text-lg text-ink/75">Share a few details about your site and requirement. We will come back with a clear proposal.</p>
+              <p className="mt-3 max-w-[44ch] text-lg text-ink/75">Include the plant type, capacity in KLD or MLD, location and treated water standard. Mention any tender deadline.</p>
               <ul className="mt-6 grid gap-2">
                 {assurances.map((a) => (
                   <li key={a} className="flex items-center gap-2 font-medium"><CheckCircle className="size-5 text-brand-600" aria-hidden />{a}</li>

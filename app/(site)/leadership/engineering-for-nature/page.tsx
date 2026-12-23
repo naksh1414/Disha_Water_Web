@@ -7,20 +7,20 @@ import CtaPanel from "@/components/CtaPanel";
 import IndiaMap from "@/components/IndiaMap";
 import { Reveal } from "@/components/Reveal";
 
-export const metadata: Metadata = { title: "Engineering for Nature", description: "Innovation and sustainability: cleaner water, better engineering and a lighter footprint." };
+export const metadata: Metadata = { title: "Wastewater Reuse & Plant Design", alternates: { canonical: "/leadership/engineering-for-nature" }, description: "How we approach wastewater treatment, water reuse, automation and plant upkeep in the treatment plants we design." };
 
 const innovations = [
-  { title: "Compact and modular designs", text: "Plants sized to fit your site, built in units that are quick to install and easy to extend." },
-  { title: "Membrane and advanced filtration", text: "Modern membrane systems for finer treatment and more water ready to reuse." },
-  { title: "Monitoring and simple automation", text: "Controls that reduce day-to-day effort and help keep the plant running steadily." },
-  { title: "Lessons from past projects", text: "What we learn on each site goes back into how we design, build and maintain the next one." },
+  { title: "Compact and modular designs", text: "Where land is limited, we look at compact processes and layouts that leave room to expand." },
+  { title: "Membrane and advanced filtration", text: "Membrane stages give finer treatment where water is to be reused." },
+  { title: "Monitoring and simple automation", text: "PLC and SCADA controls help operators see problems early and keep the process steady." },
+  { title: "Pilot plant studies", text: "Trials on the actual water or effluent show how a process will behave before it is built." },
 ];
 
 const pillars = [
-  { title: "Treat at the source", text: "Every plant we build exists to return cleaner water to the environment, so wastewater is treated where it is made." },
-  { title: "Reuse treated water", text: "Treated water can serve gardens, cooling and cleaning instead of fresh supply. We help clients plan reuse into their design." },
-  { title: "Built to last", text: "We choose long-lasting equipment and design for easy upkeep, with low energy use in mind." },
-  { title: "Compliance first", text: "We support clients in meeting environmental norms, designing for compliance before anything else." },
+  { title: "Treat at the source", text: "Treating wastewater close to where it is produced keeps untreated discharge out of drains and rivers." },
+  { title: "Reuse treated water", text: "Treated water can serve gardens, cooling and cleaning in place of fresh supply. We raise reuse at the design stage, when it is easiest to plan." },
+  { title: "Built to last", text: "A plant protects the environment only while it is running. We plan for access, servicing and operator training." },
+  { title: "Compliance first", text: "The discharge standard for the site sets the design. We also offer ISO 14000 and environmental management consultancy." },
 ];
 
 // States and cities where we have delivered work (from the Previous Works list).
@@ -36,15 +36,15 @@ const PINS = REGIONS.flatMap((r) => r.cities);
 export default function Sustainability() {
   return (
     <>
-      <PageHero title="Engineering for Nature" subtitle="Innovation and sustainability: better engineering for cleaner water and a lighter footprint." />
+      <PageHero title="Engineering for Nature" subtitle="How we plan treatment plants for clean discharge, water reuse and simple upkeep." />
 
       <section aria-labelledby="approach-heading" className="section">
         <div className="grid gap-10 rounded-xl bg-band p-8 text-white md:p-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <Reveal direction="left" className="lg:self-start">
             <Leaf aria-hidden className="size-12 text-sun" strokeWidth={1.5} />
             <p className="mt-6 text-sm font-bold tracking-wide uppercase text-sun">Our approach</p>
-            <h2 id="approach-heading" className="mt-2 text-3xl font-bold tracking-[-0.03em] text-balance md:text-4xl">Every plant returns cleaner water to nature</h2>
-            <p className="mt-4 text-lg leading-relaxed text-white/80">We design for compliance first, then for low energy use and easy upkeep.</p>
+            <h2 id="approach-heading" className="mt-2 text-3xl font-bold tracking-[-0.03em] text-balance md:text-4xl">Clean discharge begins with sound design</h2>
+            <p className="mt-4 text-lg leading-relaxed text-white/80">We start with the outlet standard, then work back through the process, equipment and layout.</p>
           </Reveal>
           <ol className="divide-y divide-white/15 border-y border-white/15">
             {pillars.map((p, i) => (
@@ -68,15 +68,15 @@ export default function Sustainability() {
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <Reveal direction="left">
             <div className="relative aspect-[4/5] overflow-hidden rounded-xl">
-              <div data-parallax="0.1" className="absolute inset-x-0 -inset-y-[12%]"><Image src="/images/membrane.webp" alt="Membrane filtration skid inside a treatment plant" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" /></div>
+              <div data-parallax="0.1" className="absolute inset-x-0 -inset-y-[12%]"><Image src="/gallery/05.webp" alt="Pumps, valves and pipework beside a treatment tank" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" /></div>
               <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" />
-              <p className="absolute bottom-5 left-5 flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-sm font-bold text-brand-800"><Lightbulb aria-hidden className="size-4" />Engineering that keeps improving</p>
+              <p className="absolute bottom-5 left-5 flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-sm font-bold text-brand-800"><Lightbulb aria-hidden className="size-4" />Built for daily operation</p>
             </div>
           </Reveal>
           <Reveal direction="right" delay={0.08}>
             <p className="inline-flex items-center gap-2 text-sm font-bold tracking-wide uppercase text-brand-600"><span aria-hidden className="h-0.5 w-8 bg-brand-600" />Innovation</p>
-            <h2 id="innovation-heading" className="mt-3 text-3xl font-bold tracking-[-0.03em] text-balance md:text-4xl">Plants that use less energy and need less attention</h2>
-            <p className="mt-4 max-w-[54ch] text-lg leading-relaxed text-slate-600">We keep improving how our plants are designed, built and maintained, through careful engineering and steady improvement.</p>
+            <h2 id="innovation-heading" className="mt-3 text-3xl font-bold tracking-[-0.03em] text-balance md:text-4xl">Plants that are practical to run</h2>
+            <p className="mt-4 max-w-[54ch] text-lg leading-relaxed text-slate-600">Process selection, controls and layout all affect how a plant performs once the operators take over.</p>
             <dl className="mt-8 grid gap-x-8 gap-y-7 sm:grid-cols-2">
               {innovations.map((x, i) => (
                 <div key={x.title} className={`border-l-4 pl-5 ${i % 2 ? "border-water-600" : "border-brand-600"}`}>
@@ -93,8 +93,8 @@ export default function Sustainability() {
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
           <Reveal direction="left">
             <p className="inline-flex items-center gap-2 text-sm font-bold tracking-wide uppercase text-brand-600"><span aria-hidden className="h-0.5 w-8 bg-brand-600" />Across India</p>
-            <h2 id="map-heading" className="mt-3 text-3xl font-bold tracking-[-0.03em] text-balance md:text-4xl">Cleaner water where we have worked</h2>
-            <p className="mt-4 max-w-[52ch] text-lg leading-relaxed text-slate-600">From our base in Noida, our plants treat sewage and wastewater for municipal bodies, institutions and industry across northern India.</p>
+            <h2 id="map-heading" className="mt-3 text-3xl font-bold tracking-[-0.03em] text-balance md:text-4xl">Where we have worked</h2>
+            <p className="mt-4 max-w-[52ch] text-lg leading-relaxed text-slate-600">From our office in Noida, we have worked for government departments, institutions and companies in northern India.</p>
             <ul className="mt-8 grid gap-3">
               {REGIONS.map((r) => (
                 <li key={r.state} className="flex items-start gap-4 rounded-lg border border-brand-600/15 bg-white/60 p-4 backdrop-blur-sm">
@@ -111,7 +111,7 @@ export default function Sustainability() {
         </div>
       </section>
 
-      <CtaPanel title="Let's keep nature clean, together" text="Talk to our team about water and wastewater treatment for your site." quoteLabel="Plan a greener plant" />
+      <CtaPanel title="Planning for discharge or reuse?" text="Tell us the outlet standard you need to meet, and we will discuss a suitable process." />
     </>
   );
 }

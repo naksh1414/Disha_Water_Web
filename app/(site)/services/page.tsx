@@ -7,7 +7,7 @@ import { getServices } from "@/lib/content/store";
 import { SERVICE_GROUPS } from "@/lib/service-icons";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Services", description: "Water treatment plants, sewage treatment plants, purifiers, filtration and maintenance services." };
+export const metadata: Metadata = { title: "STP, ETP & WTP Services in Noida", alternates: { canonical: "/services" }, description: "Design, procurement, construction, commissioning, O&M, audits, automation and BOT/BOO/BOOT projects for STP, ETP and WTP plants." };
 
 const TONES = ["bg-[#dcecf4]", "bg-[#cfe5ef]", "bg-[#bfdfec]", "bg-lav"];
 
@@ -18,14 +18,14 @@ const Services = async () => {
 
   const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   const steps = [
-    { title: "Consultation & Assessment", text: "We analyze your water quality, usage requirements, and site conditions to design the perfect solution." },
-    { title: "Design & Installation", text: "Our expert team designs, manufactures, and installs your water treatment system with precision." },
-    { title: "Support & Maintenance", text: "We provide ongoing maintenance, monitoring, and support to ensure optimal system performance." },
+    { title: "Consultation & Assessment", text: "We review your water analysis, flow, site conditions and the treated water quality you need." },
+    { title: "Design & Construction", text: "We prepare the engineering, supply equipment, build and erect the plant, then commission it." },
+    { title: "Support & Maintenance", text: "We train operators, take up O&M contracts and provide 24/7 maintenance support." },
   ];
 
   return (
     <>
-      <PageHero title="Our Services" subtitle="Comprehensive water treatment solutions designed to meet your specific needs, from residential purifiers to large-scale industrial systems." />
+      <PageHero title="STP, ETP and WTP services" subtitle="Design, supply, installation, testing, commissioning and O&amp;M of treatment plants, from our office in Noida, Delhi NCR." />
 
       <nav aria-label="Service groups" className="sticky top-16 z-40 border-b border-slate-200 bg-chalk/95 backdrop-blur">
         <ul className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-5 py-3">
@@ -40,7 +40,7 @@ const Services = async () => {
       <section className="section">
         <Reveal>
           <h2 className="text-3xl font-bold tracking-[-0.03em] md:text-4xl text-center">Core Services</h2>
-          <p className="mx-auto text-center mt-3 max-w-[52ch] text-lg text-ink/75">Our comprehensive range of water treatment solutions covers every aspect of water purification and management.</p>
+          <p className="mx-auto text-center mt-3 max-w-[52ch] text-lg text-ink/75">Appoint us for the full project, or for a single package such as design, supply or O&amp;M.</p>
         </Reveal>
         <div className="mt-10 grid gap-4 md:gap-5">
           {groups.map((g) => (
@@ -68,7 +68,7 @@ const Services = async () => {
       <section aria-labelledby="additional-h" className="section">
         <Reveal>
           <h2 id="additional-h" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl text-center">Additional Services</h2>
-          <p className="mx-auto text-center mt-3 max-w-[52ch] text-lg text-ink/75">Comprehensive support services to ensure your water treatment systems operate at peak performance throughout their lifecycle.</p>
+          <p className="mx-auto text-center mt-3 max-w-[52ch] text-lg text-ink/75">Support for plants that are already built or in operation.</p>
         </Reveal>
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
           {additionalServices.map((service, i) => (
@@ -88,7 +88,7 @@ const Services = async () => {
       <section aria-labelledby="process-h" className="section">
         <div className="rounded-xl border border-slate-200 bg-white p-8 md:p-12">
           <h2 id="process-h" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl text-center">Our Process</h2>
-          <p className="mx-auto text-center mt-3 max-w-[52ch] text-lg text-ink/75">From initial consultation to ongoing support, we follow a proven process that ensures successful project delivery every time.</p>
+          <p className="mx-auto text-center mt-3 max-w-[52ch] text-lg text-ink/75">Each project moves through three stages, with the scope agreed before work begins.</p>
           <ol className="mt-10 grid gap-8 md:grid-cols-3">
             {steps.map((st, i) => (
               <li key={st.title} className="border-t-2 border-brand-600 pt-5">
@@ -101,7 +101,7 @@ const Services = async () => {
         </div>
       </section>
 
-      <CtaPanel title="Ready to Get Started?" text="Contact us today for a free consultation and let us help you find the perfect water treatment solution for your needs." />
+      <CtaPanel title="Have a tender or a plant in mind?" text="Send us the scope, capacity and location, and we will tell you how we can help." />
     </>
   );
 };

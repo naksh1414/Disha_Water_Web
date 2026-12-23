@@ -9,14 +9,19 @@ import HtmlContent from "@/components/HtmlContent";
 import { Reveal } from "@/components/Reveal";
 import { getSolutions } from "@/lib/content/store";
 import { slug as slugOf } from "@/lib/content/slug";
+import JsonLd, { breadcrumbs } from "@/components/JsonLd";
+import { SITE } from "@/lib/site";
 
+const ABBR: Record<string, string> = { "sewage-treatment-plant": "STP", "effluent-treatment-plant": "ETP", "water-treatment-plant": "WTP", "reverse-osmosis-systems": "RO", "ultrafiltration-plant": "UF", "membrane-systems": "MBR" };
 type Props = { params: Promise<{ slug: string }> };
 export const dynamic = "force-dynamic";
 const find = async (slug: string) => (await getSolutions()).find((s) => slugOf(s.title) === slug);
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = await find((await params).slug);
-  return s ? { title: s.title, description: s.short } : {};
+  if (!s) return {};
+  const abbr = ABBR[slugOf(s.title)];
+  return { title: `${s.title}${abbr ? ` (${abbr})` : ""} in Noida`, description: `${s.short} Design, supply, installation and O&M from Noida.`, alternates: { canonical: `/solutions/${slugOf(s.title)}` } };
 }
 
 export default async function SolutionPage({ params }: Props) {
@@ -26,6 +31,10 @@ export default async function SolutionPage({ params }: Props) {
   if (!s) notFound();
   return (
     <>
+      <JsonLd data={[
+        breadcrumbs([["Solutions", "/solutions"], [s.title, `/solutions/${slug}`]]),
+        { "@context": "https://schema.org", "@type": "Service", name: s.title, serviceType: s.title, description: s.short, url: `${SITE.url}/solutions/${slug}`, provider: { "@id": `${SITE.url}/#business` } },
+      ]} />
       <section aria-label={s.title} className="section pt-6 md:pt-8">
         <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-1.5 text-sm font-medium text-slate-600">
           <Link href="/solutions" className="hover:text-brand-700 hover:underline">Solutions</Link>
@@ -63,7 +72,7 @@ export default async function SolutionPage({ params }: Props) {
       <section aria-labelledby="scales-heading" className="section">
         <Reveal className="mx-auto max-w-2xl text-center">
           <h2 id="scales-heading" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Where it is used</h2>
-          <p className="mt-3 text-lg text-ink/75">What this solution means for industry and for municipal projects.</p>
+          <p className="mt-3 text-lg text-ink/75">Typical applications in industry and in public projects.</p>
         </Reveal>
         <div className="mt-8 grid gap-4 lg:grid-cols-2 lg:gap-5">
           {([["Industrial", Factory, s.industrial, "bg-brand-700", "text-brand-600"], ["Municipal", Building2, s.municipal, "bg-water-700", "text-water-600"]] as const).map(([title, Icon, points, head, tick], i) => (
@@ -114,7 +123,7 @@ export default async function SolutionPage({ params }: Props) {
         <div className="mt-8 flex justify-center"><Button href="/solutions" variant="outline" size="lg">All solutions</Button></div>
       </section>
 
-      <CtaPanel title={`Need a ${s.title.toLowerCase()}?`} text="Share your site details and we will propose a design and quote." quoteHref={`/quote?solution=${encodeURIComponent(s.title)}`} quoteLabel="Get a quotation" />
+      <CtaPanel title={`${s.title}: discuss your project`} text="Share the capacity, location and water analysis so that we can prepare a proposal." quoteHref={`/quote?solution=${encodeURIComponent(s.title)}`} quoteLabel="Get a quotation" />
     </>
   );
 }

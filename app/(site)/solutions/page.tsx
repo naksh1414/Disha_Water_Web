@@ -12,8 +12,8 @@ export const dynamic = "force-dynamic";
 const PAGE_SIZE = 6;
 
 export const metadata: Metadata = {
-  title: "Solutions",
-  description: "Sewage, effluent and water treatment plants, reverse osmosis, ultrafiltration and membrane systems for industry and municipal use.",
+  title: "STP, ETP, WTP, RO & MBR Plants", alternates: { canonical: "/solutions" },
+  description: "Compare sewage (STP), effluent (ETP) and water treatment plants (WTP), reverse osmosis, ultrafiltration and MBR systems for public and industrial projects.",
 };
 
 export default async function Solutions({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
@@ -23,7 +23,7 @@ export default async function Solutions({ searchParams }: { searchParams: Promis
   const solutions = all.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
   return (
     <>
-      <PageHero title="Treatment Solutions" subtitle="Sewage, effluent and water treatment, reverse osmosis, ultrafiltration and membrane systems, built for industry, municipalities and homes." />
+      <PageHero title="Water and wastewater treatment plants" subtitle="STP, ETP and WTP plants sized in KLD or MLD, with RO, ultrafiltration and MBR systems for sites that need finer treatment." />
 
       <section aria-labelledby="sol-heading" className="section">
         <h2 id="sol-heading" className="sr-only">Our solutions</h2>
@@ -41,29 +41,29 @@ export default async function Solutions({ searchParams }: { searchParams: Promis
 
       <section aria-labelledby="scale-heading" className="section">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <h2 id="scale-heading" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Built for three scales</h2>
-          <p className="mt-3 text-lg text-ink/75">Our solutions are available for industry, for municipal authorities and for homes. The treatment science is the same; the design, approvals and operation are not.</p>
+          <h2 id="scale-heading" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Planned around who will use it</h2>
+          <p className="mt-3 text-lg text-ink/75">A municipal sewage plant and a factory effluent plant share the same science. Their loads, approvals and operation are different, and the design has to reflect that.</p>
         </Reveal>
         <div className="mt-8 grid gap-4 lg:grid-cols-3 lg:gap-5">
           <Reveal direction="left" className="h-full">
             <article className="h-full rounded-xl bg-band p-8 text-white md:p-10">
               <Factory aria-hidden className="size-10" strokeWidth={1.5} />
               <h3 className="mt-5 text-2xl font-bold">Industrial</h3>
-              <ul className="mt-4 grid gap-2 text-white/90"><li>Designed around your process and your effluent or raw water</li><li>Discharge compliance and water reuse inside the plant</li><li>Fast installation with minimal shutdown</li></ul>
+              <ul className="mt-4 grid gap-2 text-white/90"><li>Designed around your process and your effluent or raw water</li><li>Discharge limits and water reuse considered from the start</li><li>Upgrades and automation for existing plants</li></ul>
             </article>
           </Reveal>
           <Reveal delay={0.08} className="h-full">
             <article className="h-full rounded-xl bg-water-700 p-8 text-white md:p-10">
               <Building2 aria-hidden className="size-10" strokeWidth={1.5} />
               <h3 className="mt-5 text-2xl font-bold">Municipal</h3>
-              <ul className="mt-4 grid gap-2 text-white/90"><li>Plants for towns and cities, sized for the population served</li><li>Tender-ready design and documentation</li><li>Operation and maintenance support after handover</li></ul>
+              <ul className="mt-4 grid gap-2 text-white/90"><li>STPs, WTPs and water distribution for public bodies</li><li>Experience certificates available for tender review</li><li>Operation and maintenance contracts after commissioning</li></ul>
             </article>
           </Reveal>
           <Reveal direction="right" delay={0.16} className="h-full">
             <article className="h-full rounded-xl bg-lav p-8 md:p-10">
               <Home aria-hidden className="size-10 text-brand-700" strokeWidth={1.5} />
-              <h3 className="mt-5 text-2xl font-bold">Homes</h3>
-              <ul className="mt-4 grid gap-2 text-ink/80"><li>Water purifiers with genuine replacement components</li><li>Sewage treatment for housing societies and apartments</li><li>Servicing and maintenance after installation</li></ul>
+              <h3 className="mt-5 text-2xl font-bold">Institutions</h3>
+              <ul className="mt-4 grid gap-2 text-ink/80"><li>Water treatment for schools, hospitals and offices</li><li>Water purifiers and water management systems</li><li>Maintenance support after installation</li></ul>
             </article>
           </Reveal>
         </div>
@@ -73,7 +73,7 @@ export default async function Solutions({ searchParams }: { searchParams: Promis
         </div>
       </section>
 
-      <CtaPanel title="Not sure which plant you need?" text="Tell us about your water or wastewater and we will recommend the right treatment." />
+      <CtaPanel title="Not sure which plant you need?" text="Send us your water or wastewater analysis and flow. We will suggest a suitable treatment process." />
     </>
   );
 }

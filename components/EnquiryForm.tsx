@@ -6,11 +6,13 @@ import Button from "@/components/Button";
 import { sendEnquiry } from "@/lib/sendEnquiry";
 
 const services = [
-    "Water Treatment Plants",
-    "Sewage Treatment Plants",
-    "Water Purifiers & Parts",
-    "System Maintenance",
-    "Consultation Services",
+    "Sewage Treatment Plant (STP)",
+    "Effluent Treatment Plant (ETP)",
+    "Water Treatment Plant (WTP)",
+    "Water Purifiers",
+    "Operation & Maintenance",
+    "Plant Upgrade or Automation",
+    "Audit, Survey or Consultancy",
     "Other",
 ];
 
@@ -78,7 +80,7 @@ export default function EnquiryForm({ title = "Send Us a Message", bare = false,
                       Message Sent Successfully!
                     </h3>
                     <p className="text-sm text-green-600">
-                      We'll get back to you within 24 hours.
+                      We will get back to you within 48 hours.
                     </p>
                   </div>
                 </div>
@@ -150,7 +152,7 @@ export default function EnquiryForm({ title = "Send Us a Message", bare = false,
                       value={formData.phone}
                       onChange={handleChange}
                       className="w-full px-4 py-3 transition-all duration-300 border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-brand-500 focus:border-transparent"
-                      placeholder="(555) 123-4567"
+                      placeholder="+91 and 10-digit number"
                     />
                   </div>
                   <div>
@@ -210,7 +212,7 @@ export default function EnquiryForm({ title = "Send Us a Message", bare = false,
                     value={formData.message}
                     onChange={handleChange}
                     className="w-full px-4 py-3 transition-all duration-300 border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-brand-500 focus:border-transparent resize-vertical"
-                    placeholder="Please describe your water treatment needs or questions..."
+                    placeholder="Plant type, capacity (KLD or MLD), site location and any deadline"
                   ></textarea>
                 </div>
 

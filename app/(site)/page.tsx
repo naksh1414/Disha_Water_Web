@@ -15,33 +15,33 @@ import { getAllVideos } from "@/lib/content/youtube";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: { absolute: `${SITE.name} - Water Treatment & Purification Experts` },
+  title: { absolute: "STP, ETP & WTP Contractor in Noida | Disha Water Treatments" }, alternates: { canonical: "/" },
   description: SITE.description,
 };
 
 const features = [
-  { icon: Shield, title: "Reliable quality", description: "Tested equipment and a careful site check before we recommend anything." },
-  { icon: Users, title: "In-house engineers", description: "Design and development engineers who customise each plant to your requirement." },
-  { icon: Layers, title: "Industrial and municipal", description: "Effluent, sewage and water treatment plants, RO and softeners at both scales." },
-  { icon: Zap, title: "Support after install", description: "We stay with you through commissioning and long-term maintenance." },
+  { icon: Shield, title: "Full project scope", description: "Design, procurement, fabrication, construction, erection and commissioning." },
+  { icon: Users, title: "Public sector experience", description: "STP projects for departments in Himachal Pradesh, with experience certificates on this site." },
+  { icon: Layers, title: "Studies before design", description: "Audits, surveys, treatability tests and pilot plants where the process needs proof." },
+  { icon: Zap, title: "Support after handover", description: "O&M contracts, operator training and 24/7 maintenance support." },
 ];
 
 const services = [
-  { icon: Factory, title: "Industrial Water Treatment", description: "Comprehensive water treatment plants for industrial and municipal applications with cutting-edge technology.", tone: "bg-[#dcf0e1] hover:bg-[#c9e8d0]", mark: "text-band" },
-  { icon: Waves, title: "Advanced Sewage Treatment", description: "State-of-the-art sewage treatment systems ensuring environmental compliance and sustainability.", tone: "bg-[#d3e9f2] hover:bg-[#bfdfec]", mark: "text-aqua" },
-  { icon: Droplets, title: "Premium Water Purifiers", description: "High-performance home and office purification systems with genuine replacement components.", tone: "bg-[#bfdfec] hover:bg-[#a9d3e4]", mark: "text-water-800" },
+  { icon: Factory, title: "Water and Effluent Treatment", description: "WTPs for drinking and process water, and ETPs designed around the effluent from your process.", tone: "bg-[#dcf0e1] hover:bg-[#c9e8d0]", mark: "text-band" },
+  { icon: Waves, title: "Sewage Treatment Plants", description: "STPs for towns, institutions and campuses, from design and construction to operation and maintenance.", tone: "bg-[#d3e9f2] hover:bg-[#bfdfec]", mark: "text-aqua" },
+  { icon: Droplets, title: "Purifiers and Water Systems", description: "Water purifiers and water management systems for institutions, offices and other facilities.", tone: "bg-[#bfdfec] hover:bg-[#a9d3e4]", mark: "text-water-800" },
 ];
 
 
-const assurances = ["Free Site Assessment", "Lifetime Support Guarantee", "24/7 Emergency Service"];
+const assurances = ["Design, supply and construction", "Lifetime support (terms and conditions apply)", "24/7 maintenance support"];
 
 const tiles = [
-  { icon: Factory, label: "Water treatment", tone: "bg-band text-white", area: "col-start-1 row-start-1" },
-  { icon: Waves, label: "Sewage treatment", tone: "bg-aqua text-white", area: "col-start-1 row-start-2" },
-  { icon: Droplets, label: "Purifiers and filtration", tone: "bg-sun text-ink", area: "col-start-2 row-span-2 row-start-1" },
+  { icon: Factory, label: "Water and effluent plants", tone: "bg-band text-white", area: "col-start-1 row-start-1" },
+  { icon: Waves, label: "Sewage treatment plants", tone: "bg-aqua text-white", area: "col-start-1 row-start-2" },
+  { icon: Droplets, label: "Purifiers and filters", tone: "bg-sun text-ink", area: "col-start-2 row-span-2 row-start-1" },
 ];
 
-const headline = "Clean water for cities, industry and homes.";
+const headline = "Engineering that gives back to nature.";
 const wrap = "section";
 
 export default async function Home() {
@@ -62,7 +62,7 @@ export default async function Home() {
             ))}
           </h1>
           <p style={{ "--d": "600ms" } as CSSProperties} className="anim-rise mt-6 max-w-[52ch] text-lg leading-relaxed text-white/85">
-            Engineering excellence with dependable solutions, expert teams and a commitment to environmental sustainability.
+            From clean drinking water to treated sewage and industrial effluent, we design, build and run treatment plants that help protect rivers, soil and the communities around them. Based in Noida, Delhi NCR.
           </p>
           <div style={{ "--d": "720ms" } as CSSProperties} className="anim-rise mt-9 flex flex-wrap justify-center gap-3">
             <Button href="/quote" size="lg" variant="light">Request a Quote</Button>
@@ -91,13 +91,13 @@ export default async function Home() {
         <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-16">
           <Reveal direction="left">
             <p className="inline-flex items-center gap-2 text-sm font-bold tracking-wide uppercase text-brand-600"><span aria-hidden className="h-0.5 w-8 bg-brand-600" />About Disha</p>
-            <h2 id="about-heading" className="mt-3 text-3xl font-bold tracking-[-0.03em] text-balance md:text-5xl md:leading-[1.05]">Water treatment, <span className="text-brand-600">engineered</span> for industry and nature.</h2>
-            <p className="mt-5 max-w-[54ch] text-base leading-relaxed text-slate-600 md:text-lg">Established in 2005 as Disha Enterprises, now Disha Water Treatments Pvt. Ltd. We design, build and maintain effluent, sewage and water treatment plants, reverse osmosis systems and softeners for industry and municipal bodies.</p>
+            <h2 id="about-heading" className="mt-3 text-3xl font-bold tracking-[-0.03em] text-balance md:text-5xl md:leading-[1.05]">Treatment plants, <span className="text-brand-600">engineered</span> for your site.</h2>
+            <p className="mt-5 max-w-[54ch] text-base leading-relaxed text-slate-600 md:text-lg">Disha Water Treatments Pvt Ltd was founded in 2005 and is based in Noida, Uttar Pradesh. We take up sewage, effluent and water treatment projects from engineering and procurement to construction, commissioning and O&amp;M. Our clients include the Irrigation &amp; Public Health Department and Jal Shakti Division Baijnath in Himachal Pradesh.</p>
             <ul className="mt-8 grid gap-3 sm:grid-cols-3">
               {[
-                { icon: Wrench, title: "Made for your site", text: "Plants customised to your water" },
-                { icon: Users, title: "In-house engineers", text: "Design and development team", blue: true },
-                { icon: Shield, title: "Lasting support", text: "From commissioning onward" },
+                { icon: Wrench, title: "Made for your site", text: "Designed from your water analysis" },
+                { icon: Users, title: "One project team", text: "Civil, mechanical and electrical", blue: true },
+                { icon: Shield, title: "Ongoing support", text: "O&M and operator training" },
               ].map((f) => (
                 <li key={f.title} className="flex items-center gap-4 rounded-lg border border-brand-600/15 bg-white/60 p-4 backdrop-blur-sm sm:block">
                   <span aria-hidden className={`grid size-10 shrink-0 place-items-center rounded-md text-white ${f.blue ? "bg-water-600" : "bg-brand-600"}`}><f.icon className="size-5" strokeWidth={1.75} /></span>
@@ -113,11 +113,11 @@ export default async function Home() {
             <div className="relative mx-auto max-w-md pb-12 pr-10 lg:max-w-none">
               <div aria-hidden className="absolute -left-4 -top-4 size-2/3 rounded-xl border-2 border-brand-600/30" />
               <div className="relative aspect-[4/5] overflow-hidden rounded-xl">
-                <div data-parallax="0.1" className="absolute inset-x-0 -inset-y-[12%]"><Image src="/STP.jpeg" alt="Aerial view of a water treatment plant" fill sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover" /></div>
+                <div data-parallax="0.1" className="absolute inset-x-0 -inset-y-[12%]"><Image src="/gallery/11.webp" alt="Two blue pressure filter vessels at a treatment plant site" fill sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover" /></div>
               </div>
               <div data-parallax="-0.07" className="absolute bottom-0 right-0 w-1/2 overflow-hidden rounded-xl border-4 border-chalk shadow-xl shadow-ink/20">
                 <div className="relative aspect-square">
-                  <Image src="/Filter.jpeg" alt="Clarifier tank at one of our plants" fill sizes="(min-width: 1024px) 20vw, 45vw" className="object-cover" />
+                  <Image src="/gallery/03.webp" alt="Aeration tank with yellow air pipework" fill sizes="(min-width: 1024px) 20vw, 45vw" className="object-cover" />
                 </div>
               </div>
               <div className="absolute left-5 top-5 rounded-lg bg-brand-600 px-5 py-3 text-white shadow-lg shadow-ink/20">
@@ -131,8 +131,8 @@ export default async function Home() {
 
       <section aria-labelledby="services-heading" className={wrap}>
         <Reveal className="mx-auto max-w-2xl text-center">
-          <h2 id="services-heading" className="text-3xl font-bold tracking-[-0.03em] text-balance md:text-4xl">Our Premium Service Portfolio</h2>
-          <p className="mx-auto mt-3 max-w-[48ch] text-base text-ink/75 md:text-lg">From residential purifiers to industrial-scale treatment plants, we deliver comprehensive water solutions tailored to your needs.</p>
+          <h2 id="services-heading" className="text-3xl font-bold tracking-[-0.03em] text-balance md:text-4xl">What we design and build</h2>
+          <p className="mx-auto mt-3 max-w-[48ch] text-base text-ink/75 md:text-lg">New plants, upgrades to existing plants, and long-term operation and maintenance.</p>
         </Reveal>
         <ul className="grid gap-4 mt-12 md:grid-cols-3 md:gap-5">
           {services.map((a) => (
@@ -155,8 +155,8 @@ export default async function Home() {
           <div className="grid items-end gap-6 p-8 md:p-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
             <Reveal>
               <p className="text-sm font-bold tracking-wide uppercase text-sun">Why Disha</p>
-              <h2 id="why-heading" className="mt-2 text-3xl font-bold tracking-[-0.03em] text-balance md:text-4xl">Why choose Disha Water Treatments?</h2>
-              <p className="mt-3 max-w-[52ch] text-base text-white/80 md:text-lg">Practical engineering, honest advice and dependable service, since 2005.</p>
+              <h2 id="why-heading" className="mt-2 text-3xl font-bold tracking-[-0.03em] text-balance md:text-4xl">One team from design to operation</h2>
+              <p className="mt-3 max-w-[52ch] text-base text-white/80 md:text-lg">Fewer handovers between designer, supplier, contractor and operator.</p>
             </Reveal>
             <Reveal delay={0.08} className="lg:justify-self-end">
               <Button href="/quote" size="lg" variant="outline" className="!border-white !bg-white !text-band hover:!bg-lav">Request a Quote</Button>
@@ -186,8 +186,8 @@ export default async function Home() {
         <div className="grid overflow-hidden rounded-xl border border-slate-200 bg-white lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <Reveal direction="left">
             <div className="flex flex-col h-full p-8 bg-lav md:p-12">
-              <h2 id="contact-heading" className="text-3xl font-bold tracking-[-0.03em] text-balance md:text-4xl">Ready to Transform Your Water Systems?</h2>
-              <p className="mt-3 max-w-[48ch] text-base text-ink/75 md:text-lg">Connect with our water treatment experts today and discover how Disha Water Treatment can revolutionize your water infrastructure with sustainable, cutting-edge solutions.</p>
+              <h2 id="contact-heading" className="text-3xl font-bold tracking-[-0.03em] text-balance md:text-4xl">Discuss your project with us</h2>
+              <p className="mt-3 max-w-[48ch] text-base text-ink/75 md:text-lg">Tell us the plant type, capacity and location. If you have a water analysis or tender document, mention it in your message.</p>
               <ul className="grid gap-2 mt-6">
                 {assurances.map((a) => (
                   <li key={a} className="flex items-center gap-2 font-medium"><CheckCircle className="size-5 text-brand-600" aria-hidden />{a}</li>
@@ -203,7 +203,7 @@ export default async function Home() {
             </div>
           </Reveal>
           <Reveal direction="right" delay={0.08}>
-            <div className="p-8 md:p-12"><EnquiryForm title="Schedule Consultation" bare source="home" /></div>
+            <div className="p-8 md:p-12"><EnquiryForm title="Send an Enquiry" bare source="home" /></div>
           </Reveal>
         </div>
       </section>
