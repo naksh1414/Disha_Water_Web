@@ -64,7 +64,11 @@ export default async function Footer() {
           ))}
         </div>
 
-        <p className="pt-6 mt-12 text-sm text-center border-t border-white/15 text-white/65">&copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-6 mt-12 text-sm text-center border-t border-white/15 text-white/65">
+          <p>&copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
+          <Link href="/privacy-policy" className="transition-colors hover:text-white">Privacy Policy</Link>
+          <Link href="/terms-and-conditions" className="transition-colors hover:text-white">Terms &amp; Conditions</Link>
+        </div>
       </div>
     </footer>
   );
