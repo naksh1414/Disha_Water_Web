@@ -9,7 +9,7 @@ export default async function Panel({ children }: { children: React.ReactNode })
   return (
     <>
       <AdminNav email={admin.email} unread={await countUnread()} />
-      <div className="lg:pl-72"><div className="mx-auto max-w-5xl px-5 py-7 md:px-8 md:py-9">{children}</div></div>
+      <div className="lg:pl-72"><div className="mx-auto max-w-[1800px] px-3 py-6 md:px-4 md:py-7">{children}</div></div>
     </>
   );
 }

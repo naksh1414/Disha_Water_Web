@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff, Trash2, ChevronLeft, ChevronRight } from "lucide-react";
 import { inputCls, Panel } from "./ui";
@@ -15,7 +16,11 @@ export default function GalleryManager({ initial }: { initial: Row[] }) {
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
 
-  const fail = async (res: Response) => setError(((await res.json().catch(() => null)) as { error?: string } | null)?.error ?? "Something went wrong.");
+  const fail = async (res: Response) => {
+    const msg = ((await res.json().catch(() => null)) as { error?: string } | null)?.error ?? "Something went wrong.";
+    setError(msg);
+    toast.error(msg);
+  };
 
   async function add(e: React.ChangeEvent<HTMLInputElement>) {
     const files = Array.from(e.target.files ?? []);
@@ -30,13 +35,14 @@ export default function GalleryManager({ initial }: { initial: Row[] }) {
       form.set("file", file);
       const up = await fetch("/api/admin/upload", { method: "POST", body: form });
       const json = (await up.json().catch(() => ({}))) as { url?: string; error?: string };
-      if (!up.ok || !json.url) { setError(`${file.name}: ${json.error ?? "Upload failed."}`); continue; }
+      if (!up.ok || !json.url) { setError(`${file.name}: ${json.error ?? "Upload failed."}`); toast.error(`${file.name}: ${json.error ?? "Upload failed."}`); continue; }
       const row = { image: json.url, alt: "", order: next++, published: true };
       const res = await fetch("/api/admin/gallery", { method: "POST", headers: JSON_HEADERS, body: JSON.stringify(row) });
       if (!res.ok) { await fail(res); continue; }
       added.push({ ...row, id: ((await res.json()) as { id: string }).id });
     }
     setRows((s) => [...s, ...added]);
+    if (added.length) toast.success(`${added.length} ${added.length === 1 ? "photo" : "photos"} added.`);
     setBusy("");
     router.refresh();
   }
@@ -45,7 +51,7 @@ export default function GalleryManager({ initial }: { initial: Row[] }) {
     setRows((s) => s.map((r) => (r.id === next.id ? next : r)));
     const res = await fetch(`/api/admin/gallery/${next.id}`, { method: "PATCH", headers: JSON_HEADERS, body: body(next) });
     if (!res.ok) await fail(res);
-    else router.refresh();
+    else { toast.success("Photo updated."); router.refresh(); }
   }
 
   async function move(i: number, d: -1 | 1) {
@@ -66,6 +72,7 @@ export default function GalleryManager({ initial }: { initial: Row[] }) {
     const res = await fetch(`/api/admin/gallery/${r.id}`, { method: "DELETE" });
     if (!res.ok) return fail(res);
     setRows((s) => s.filter((x) => x.id !== r.id));
+    toast.success("Photo deleted.");
     router.refresh();
   }
 

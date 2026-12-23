@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { toast } from "sonner";
 import { FileText } from "lucide-react";
 
 export default function PdfUpload({ value, onChange }: { value: string; onChange: (url: string) => void }) {
@@ -15,8 +16,8 @@ export default function PdfUpload({ value, onChange }: { value: string; onChange
     body.set("file", file);
     const res = await fetch("/api/admin/upload?type=pdf", { method: "POST", body });
     const json = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
-    if (res.ok && json.url) onChange(json.url);
-    else setError(json.error ?? "Upload failed.");
+    if (res.ok && json.url) { onChange(json.url); toast.success("Uploaded."); }
+    else { setError(json.error ?? "Upload failed."); toast.error(json.error ?? "Upload failed."); }
     setBusy(false);
     e.target.value = "";
   }

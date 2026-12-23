@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { toast } from "sonner";
 import HtmlContent from "@/components/HtmlContent";
 import { ImagePlus, Bold, Heading2, Heading3, Italic, Link2, Link2Off, List, ListOrdered, Pilcrow, Redo2, RemoveFormatting, Underline, Undo2 } from "lucide-react";
 
@@ -55,7 +56,7 @@ export default function RichTextEditor({ value, onChange }: { value: string; onC
     const json = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
     setUploading(false);
     if (res.ok && json.url) exec("insertImage", json.url);
-    else setErr(json.error ?? "Upload failed.");
+    else { setErr(json.error ?? "Upload failed."); toast.error(json.error ?? "Upload failed."); }
   }
   // Toggling a heading that is already applied turns it back into a normal paragraph.
   const heading = (tag: "h2" | "h3") => exec("formatBlock", block === tag ? "p" : tag);

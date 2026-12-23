@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { toast } from "sonner";
 import PasswordInput from "./PasswordInput";
 import { Panel } from "./ui";
 import Button from "@/components/Button";
@@ -12,11 +13,13 @@ export default function PasswordForm() {
     e.preventDefault();
     const form = e.currentTarget;
     const f = new FormData(form);
-    if (f.get("next") !== f.get("again")) return setMsg({ ok: false, text: "The new passwords do not match." });
+    if (f.get("next") !== f.get("again")) { toast.error("The new passwords do not match."); return setMsg({ ok: false, text: "The new passwords do not match." }); }
     setBusy(true);
     const res = await fetch("/api/admin/password", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ current: f.get("current"), next: f.get("next") }) });
     const json = (await res.json().catch(() => ({}))) as { error?: string };
-    setMsg(res.ok ? { ok: true, text: "Password changed." } : { ok: false, text: json.error ?? "Could not change the password." });
+    const text = res.ok ? "Password changed." : json.error ?? "Could not change the password.";
+    setMsg({ ok: res.ok, text });
+    if (res.ok) toast.success(text); else toast.error(text);
     if (res.ok) form.reset();
     setBusy(false);
   }

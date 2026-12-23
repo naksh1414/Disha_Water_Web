@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import ImageUpload from "./ImageUpload";
 import PdfUpload from "./PdfUpload";
@@ -27,11 +28,14 @@ export default function ResourceForm({ kind, id, initial, fields, backHref, noun
     setError("");
     const res = await fetch(`/api/admin/${kind}${id ? `/${id}` : ""}`, { method, headers: { "content-type": "application/json" }, body: method === "DELETE" ? undefined : JSON.stringify(values) });
     if (res.ok) {
+      toast.success(method === "DELETE" ? `${noun} deleted.` : method === "POST" ? `${noun} added.` : "Changes saved.");
       router.push(backHref);
       router.refresh();
       return;
     }
-    setError(((await res.json().catch(() => null)) as { error?: string } | null)?.error ?? "Something went wrong.");
+    const msg = ((await res.json().catch(() => null)) as { error?: string } | null)?.error ?? "Something went wrong.";
+    setError(msg);
+    toast.error(msg);
     setBusy(false);
   }
 

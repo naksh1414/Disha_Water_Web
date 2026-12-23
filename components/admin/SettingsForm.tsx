@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import ImageUpload from "./ImageUpload";
 import ListEditor from "./ListEditor";
@@ -39,8 +40,12 @@ export default function SettingsForm({ initial }: { initial: SettingsInput }) {
     setBusy(true);
     setError("");
     const res = await fetch("/api/admin/settings", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...v, phones: v.phones.filter(Boolean), hours: v.hours.filter(Boolean) }) });
-    if (res.ok) { setSaved(true); router.refresh(); }
-    else setError(((await res.json().catch(() => null)) as { error?: string } | null)?.error ?? "Something went wrong.");
+    if (res.ok) { setSaved(true); toast.success("Settings saved."); router.refresh(); }
+    else {
+      const msg = ((await res.json().catch(() => null)) as { error?: string } | null)?.error ?? "Something went wrong.";
+      setError(msg);
+      toast.error(msg);
+    }
     setBusy(false);
   }
 

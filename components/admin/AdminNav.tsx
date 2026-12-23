@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { toast } from "sonner";
 import { BarChart3, Boxes, Briefcase, Gauge, Inbox, KeyRound, LogOut, Menu, MessageSquareQuote, ScrollText, FileBadge, Video, Images, Wrench, Droplets, Factory, Settings, ExternalLink, X } from "lucide-react";
 
 const groups = [
@@ -55,6 +56,7 @@ export default function AdminNav({ email, unread }: { email: string; unread: num
   const on = (h: string) => (h === "/admin" ? pathname === "/admin" : pathname.startsWith(h));
   async function out() {
     await fetch("/api/admin/logout", { method: "POST" });
+    toast.success("Signed out.");
     router.push("/admin/login");
     router.refresh();
   }

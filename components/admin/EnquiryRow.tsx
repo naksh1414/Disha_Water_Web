@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { Mail, Phone, Building2 } from "lucide-react";
 import type { Enquiry } from "@/lib/enquiries/repo";
@@ -13,7 +14,9 @@ export default function EnquiryRow({ e }: { e: Enquiry }) {
 
   async function toggle() {
     setBusy(true);
-    await fetch(`/api/admin/enquiries/${e.id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ read: !e.read }) });
+    const res = await fetch(`/api/admin/enquiries/${e.id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ read: !e.read }) });
+    if (res.ok) toast.success(e.read ? "Marked as unread." : "Marked as read.");
+    else toast.error("Could not update the enquiry.");
     router.refresh();
     setBusy(false);
   }

@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { toast } from "sonner";
 
 export default function ImageUpload({ value, onChange }: { value: string; onChange: (url: string) => void }) {
   const [busy, setBusy] = useState(false);
@@ -14,8 +15,8 @@ export default function ImageUpload({ value, onChange }: { value: string; onChan
     body.set("file", file);
     const res = await fetch("/api/admin/upload", { method: "POST", body });
     const json = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
-    if (res.ok && json.url) onChange(json.url);
-    else setError(json.error ?? "Upload failed.");
+    if (res.ok && json.url) { onChange(json.url); toast.success("Uploaded."); }
+    else { setError(json.error ?? "Upload failed."); toast.error(json.error ?? "Upload failed."); }
     setBusy(false);
     e.target.value = "";
   }
