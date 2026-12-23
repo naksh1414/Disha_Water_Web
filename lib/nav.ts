@@ -2,7 +2,7 @@ import { Briefcase, Video, LayoutGrid, Leaf, Phone, Waves, Package, Factory, Bui
 
 export type NavItem = { name: string; href: string; icon?: LucideIcon; desc?: string };
 
-const services = { name: "Cleaner Water (Services)", href: "/services", icon: Waves, desc: "Design, supply and maintenance" };
+const services = { name: "Services", href: "/services", icon: Waves, desc: "Design, supply and maintenance" };
 const solutions = { name: "Solutions", href: "/solutions", icon: LayoutGrid, desc: "Industrial and municipal treatment plants" };
 const products = { name: "Products", href: "/products", icon: Package, desc: "Screens, clarifiers, filters, membranes, softeners" };
 const industries = { name: "Industries", href: "/industries", icon: Factory, desc: "Pharma, dairy, dyeing, sugar" };
@@ -20,8 +20,8 @@ export const NAV_GROUPS: { name: string; items: NavItem[] }[] = [
   { name: "About us", items: [about, videos, faq, contact] },
   { name: "Leadership", items: [experience, works, nature] },
 ];
-// header order: About us, NAV_LINKS (Solutions, Products), Leadership, NAV_LAST (Industries)
-export const NAV_LINKS: NavItem[] = [solutions, products];
+// header order: About us, NAV_LINKS (Solutions, Services, Products), Leadership, NAV_LAST (Industries)
+export const NAV_LINKS: NavItem[] = [solutions, services, products];
 export const NAV_LAST: NavItem[] = [industries];
 
 export const ALL_LINKS = [
