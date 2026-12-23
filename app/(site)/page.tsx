@@ -113,11 +113,11 @@ export default async function Home() {
             <div className="relative mx-auto max-w-md pb-12 pr-10 lg:max-w-none">
               <div aria-hidden className="absolute -left-4 -top-4 size-2/3 rounded-xl border-2 border-brand-600/30" />
               <div className="relative aspect-[4/5] overflow-hidden rounded-xl">
-                <div data-parallax="0.1" className="absolute inset-x-0 -inset-y-[12%]"><Image src="/images/stock/19517566.webp" alt="Aerial view of a water treatment plant" fill sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover" /></div>
+                <div data-parallax="0.1" className="absolute inset-x-0 -inset-y-[12%]"><Image src="/STP.jpeg" alt="Aerial view of a water treatment plant" fill sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover" /></div>
               </div>
               <div data-parallax="-0.07" className="absolute bottom-0 right-0 w-1/2 overflow-hidden rounded-xl border-4 border-chalk shadow-xl shadow-ink/20">
                 <div className="relative aspect-square">
-                  <Image src="/gallery/09.webp" alt="Clarifier tank at one of our plants" fill sizes="(min-width: 1024px) 20vw, 45vw" className="object-cover" />
+                  <Image src="/Filter.jpeg" alt="Clarifier tank at one of our plants" fill sizes="(min-width: 1024px) 20vw, 45vw" className="object-cover" />
                 </div>
               </div>
               <div className="absolute left-5 top-5 rounded-lg bg-brand-600 px-5 py-3 text-white shadow-lg shadow-ink/20">
