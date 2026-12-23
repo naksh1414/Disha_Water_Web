@@ -9,7 +9,17 @@ import { SITE } from "@/lib/site";
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
+  "@id": `${SITE.url}/#business`,
   name: SITE.name,
+  image: `${SITE.url}/opengraph-image.jpg`,
+  logo: `${SITE.url}/logo.png`,
+  foundingDate: "2005",
+  address: { "@type": "PostalAddress", streetAddress: "A 4/5, Sector 80, Phase II", addressLocality: "Noida", addressRegion: "Uttar Pradesh", postalCode: "201305", addressCountry: "IN" },
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "18:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "09:00", closes: "17:00" },
+  ],
+  areaServed: ["Uttar Pradesh", "Delhi", "Haryana", "Himachal Pradesh", "Uttarakhand"],
   telephone: SITE.phone[0],
   email: SITE.email,
   url: SITE.url,

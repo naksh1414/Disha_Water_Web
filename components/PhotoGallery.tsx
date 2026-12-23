@@ -35,8 +35,8 @@ export default function PhotoGallery({ photos }: { photos: GalleryPhoto[] }) {
     <section aria-labelledby="gallery-heading" className="section">
       <Reveal className="mx-auto max-w-2xl text-center">
         <p className="text-sm font-bold tracking-wide uppercase text-brand-600">Gallery</p>
-        <h2 id="gallery-heading" className="mt-2 text-3xl font-bold tracking-[-0.03em] md:text-4xl">From Our Sites</h2>
-        <p className="mt-3 text-base text-ink/75 md:text-lg">Photos of treatment plants we have built and maintain. Tap a photo to enlarge it.</p>
+        <h2 id="gallery-heading" className="mt-2 text-3xl font-bold tracking-[-0.03em] md:text-4xl">Photos from site</h2>
+        <p className="mt-3 text-base text-ink/75 md:text-lg">Tanks, filters, pumps and pipework at our treatment plant sites. Select a photo to enlarge it.</p>
       </Reveal>
       <ul className="mt-10 grid auto-rows-[9rem] grid-cols-2 gap-3 sm:auto-rows-[11rem] md:grid-cols-4 md:auto-rows-[13rem] md:gap-4">
         {shown.map((g, i) => {

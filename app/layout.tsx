@@ -8,10 +8,11 @@ const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-br
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: `${SITE.name} - Water Treatment & Purification Experts`, template: `%s | ${SITE.name}` },
+  title: { default: `STP, ETP & WTP Contractor in Noida | ${SITE.short}`, template: `%s | ${SITE.short}` },
   description: SITE.description,
-  keywords: ["water treatment", "sewage treatment", "water purifiers", "water management", "industrial water solutions"],
-  openGraph: { title: SITE.name, description: SITE.description, type: "website", siteName: SITE.name },
+  keywords: ["sewage treatment plant", "effluent treatment plant", "water treatment plant", "STP contractor", "ETP for industry", "O&M contract", "Noida"],
+  openGraph: { type: "website", siteName: SITE.name, locale: "en_IN" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

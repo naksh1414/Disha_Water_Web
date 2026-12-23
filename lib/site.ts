@@ -6,5 +6,5 @@ export const SITE = {
   address: "A 4/5, Sector 80, Phase II Noida 201305 U.P. INDIA",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.dishawater.com",
   description:
-    "Leading water treatment solutions provider - sewage treatment plants, water purifiers, and comprehensive water management systems.",
+    "Design, supply, construction and O&M of sewage, effluent and water treatment plants for government departments, institutions and industry. Based in Noida, India.",
 };

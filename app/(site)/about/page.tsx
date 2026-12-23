@@ -8,35 +8,35 @@ import { Reveal } from "@/components/Reveal";
 import { getSettings, getSolutions } from "@/lib/content/store";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "About Us", description: "About Disha Water Treatments: our story, founder's note, mission, vision and values." };
+export const metadata: Metadata = { title: "About Our STP, ETP & WTP Company", alternates: { canonical: "/about" }, description: "Disha Water Treatments Pvt Ltd, Noida: who we are, how we take up STP, ETP and WTP projects, and the principles we work by." };
 
 const values = [
-  { icon: Target, title: "Performance", description: "We are committed to provide our clients the value for their money." },
-  { icon: Heart, title: "Trust", description: "We are reliable, fair and honest, and we earn the loyalty of our customers." },
-  { icon: Users, title: "Teamwork", description: "Our dedicated team works together to provide you only the best." },
-  { icon: Award, title: "Innovation", description: "We constantly look for better ways to give our clients a competitive advantage." },
+  { icon: Target, title: "Performance", description: "Plants are designed for the duty they have to perform, and checked at commissioning." },
+  { icon: Heart, title: "Trust", description: "Clear scope, clear drawings and straight answers, from the first meeting to handover." },
+  { icon: Users, title: "Teamwork", description: "Design, procurement, site and maintenance teams work to one project plan." },
+  { icon: Award, title: "Innovation", description: "Treatability and pilot plant studies let us test a process before it is built." },
 ];
 
 const steps = [
-  { icon: ClipboardCheck, title: "Site Assessment", text: "We visit your site and assess your water source, quality and requirement. Free site assessment.", points: ["Site visit", "Water source and quality review", "Requirement discussion"] },
-  { icon: PencilRuler, title: "Design & Proposal", text: "Our engineers design a treatment solution suited to your site and share a clear proposal.", points: ["Plant design for your site", "Clear proposal and quotation"] },
-  { icon: Wrench, title: "Installation", text: "We supply and install the plant or system with minimal disruption to your operations.", points: ["Supply of equipment", "Installation and commissioning"] },
-  { icon: LifeBuoy, title: "Maintenance & Support", text: "Ongoing maintenance, genuine spares and technical support for your system.", points: ["Routine maintenance", "Genuine spares", "Technical support"] },
+  { icon: ClipboardCheck, title: "Site Assessment", text: "We study your site, your water or wastewater, and the treated water quality you need.", points: ["Site visit", "Water source and quality review", "Requirement discussion"] },
+  { icon: PencilRuler, title: "Design & Proposal", text: "We select the treatment process, prepare the engineering and set out the scope in a proposal.", points: ["Process selection and layout", "Scope and quotation"] },
+  { icon: Wrench, title: "Build & Commission", text: "We supply equipment, carry out construction and erection, and commission the plant.", points: ["Equipment and fabrication", "Site supervision", "Start-up and commissioning"] },
+  { icon: LifeBuoy, title: "Operate & Support", text: "We train your operators and can run or maintain the plant under an O&M contract.", points: ["Operator training", "O&M contracts", "24/7 maintenance support"] },
 ];
 
 const story = [
-  { label: "2005", title: "Where we began", text: "We started under the banner of Disha Enterprises, with a simple aim: water treatment equipment that works, backed by honest service." },
-  { label: "Growth", title: "Disha Water Treatments Pvt. Ltd.", text: "As the work grew, the enterprise became a company, with design and development engineers who customise each plant to the client's requirement." },
-  { label: "Today", title: "A full range, for two scales", text: "Effluent, sewage and water treatment plants, reverse osmosis systems, softeners and their chemicals, for industry and for municipal bodies." },
+  { label: "2005", title: "Where we began", text: "We started in 2005 as Disha Enterprises, working in water treatment." },
+  { label: "Growth", title: "Disha Water Treatments Pvt. Ltd.", text: "The business grew into Disha Water Treatments Pvt. Ltd. Its scope covers engineering, procurement, construction, commissioning and O&M." },
+  { label: "Today", title: "Public and industrial projects", text: "Our work includes STPs in Himachal Pradesh, water treatment plants for schools and a hospital, and water distribution for the UP Irrigation Department." },
 ];
 
 const principles = [
-  { icon: Leaf, title: "Environment first", text: "Every plant we build is meant to return cleaner water to nature." },
-  { icon: Scale, title: "Honest dealings", text: "Transparent, ethical business practice with every client." },
-  { icon: GraduationCap, title: "Always learning", text: "Continuous learning and professional development for our team." },
-  { icon: HandHeart, title: "Community minded", text: "Community engagement and social responsibility in our work." },
-  { icon: BadgeCheck, title: "Quality, no compromise", text: "We hold our equipment and service to a high standard." },
-  { icon: Lightbulb, title: "Built on innovation", text: "Solutions developed through ideas, not habit." },
+  { icon: Leaf, title: "Environment first", text: "Treated water should be safe to discharge and, where practical, reused." },
+  { icon: Scale, title: "Honest dealings", text: "We state what is in our scope and what is not." },
+  { icon: GraduationCap, title: "Always learning", text: "We carry what we learn on one site into the design of the next." },
+  { icon: HandHeart, title: "Community minded", text: "Our plants serve towns, schools and hospitals, and we design with those users in mind." },
+  { icon: BadgeCheck, title: "Quality checked", text: "Equipment and site work are inspected against drawings and specifications." },
+  { icon: Lightbulb, title: "Tested ideas", text: "We use R&D and pilot trials to check a process before recommending it." },
 ];
 
 export default async function About() {
@@ -50,21 +50,21 @@ export default async function About() {
 
   return (
     <>
-      <PageHero title="About Disha Water Treatments" subtitle="Water treatment engineered for industry, municipalities and nature, since 2005." />
+      <PageHero title="About Disha Water Treatments" subtitle="An engineering and contracting company for sewage, effluent and water treatment. Based in Noida, at work since 2005." />
 
       {/* Story */}
       <section aria-labelledby="story-heading" className="section">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-bold tracking-wide uppercase text-brand-600">Since 2005</p>
+          <p className="text-sm font-bold tracking-wide uppercase text-brand-600">Who we are</p>
           <h2 id="story-heading" className="mt-2 text-3xl font-bold tracking-[-0.03em] md:text-4xl">Our story</h2>
-          <p className="mt-3 text-lg text-ink/75">From a small enterprise to a team that designs, builds and maintains treatment plants for industry and municipalities.</p>
+          <p className="mt-3 text-lg text-ink/75">We design, build and maintain treatment plants for government departments, institutions and industry.</p>
         </Reveal>
 
         <div className="mt-10 grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
           <Reveal direction="left">
             <div className="relative">
               <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
-                <div data-parallax="0.1" className="absolute inset-x-0 -inset-y-[12%]"><Image src="/images/stock/19517566.webp" alt="Aerial view of a water treatment plant" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" /></div>
+                <div data-parallax="0.1" className="absolute inset-x-0 -inset-y-[12%]"><Image src="/STP.jpeg" alt="Blue pressure filters, pumps and pipework at a treatment plant" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" /></div>
                 <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
               </div>
               <div className="absolute -bottom-5 right-5 rounded-lg bg-brand-600 px-6 py-4 text-white shadow-lg shadow-ink/20">
@@ -104,7 +104,7 @@ export default async function About() {
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-bold tracking-wide uppercase text-brand-600">Our process</p>
           <h2 id="process-heading" className="mt-2 text-3xl font-bold tracking-[-0.03em] md:text-4xl">How we work</h2>
-          <p className="mt-3 text-lg text-ink/75">A clear path from your first call to a running system.</p>
+          <p className="mt-3 text-lg text-ink/75">Four stages, from the first site study to a plant in regular operation.</p>
         </Reveal>
         <ol className="mt-10 grid gap-4 lg:grid-cols-4 lg:gap-5">
           {steps.map((s, i) => (
@@ -130,23 +130,23 @@ export default async function About() {
       <section aria-labelledby="mv-heading" className="section">
         <Reveal>
           <h2 id="mv-heading" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl text-center">Mission &amp; vision</h2>
-          <p className="mx-auto text-center mt-3 max-w-[56ch] text-lg text-ink/75">Driven by purpose and guided by a clear picture of the future we want to help build.</p>
+          <p className="mx-auto text-center mt-3 max-w-[56ch] text-lg text-ink/75">What we work towards on every project.</p>
         </Reveal>
         <div className="mt-8 grid gap-4 lg:grid-cols-2 lg:gap-5">
           <Reveal direction="left" className="h-full">
             <article className="flex h-full flex-col rounded-xl bg-brand-700 p-8 text-white md:p-10">
               <Target aria-hidden className="size-12" strokeWidth={1.5} />
               <h3 className="mt-5 text-2xl font-bold">Our mission</h3>
-              <p className="mt-3 text-lg leading-relaxed text-white/90">To provide innovative, sustainable and reliable water treatment solutions that give communities, industries and individuals access to clean, safe water.</p>
-              <p className="mt-3 leading-relaxed text-white/80">We use proven technology, environmental best practice and expert engineering to meet water challenges while keeping our standards of quality and service high.</p>
+              <p className="mt-3 text-lg leading-relaxed text-white/90">To build treatment plants that work reliably for the communities, institutions and industries that depend on them.</p>
+              <p className="mt-3 leading-relaxed text-white/80">We do this through sound engineering, careful site work and support that continues after commissioning.</p>
             </article>
           </Reveal>
           <Reveal direction="right" delay={0.08} className="h-full">
             <article className="flex h-full flex-col rounded-xl bg-water-700 p-8 text-white md:p-10">
               <Eye aria-hidden className="size-12" strokeWidth={1.5} />
               <h3 className="mt-5 text-2xl font-bold">Our vision</h3>
-              <p className="mt-3 text-lg leading-relaxed text-white/90">A future where every person has access to clean, safe water, and where industrial processes run in harmony with the environment.</p>
-              <p className="mt-3 leading-relaxed text-white/80">We want advanced treatment to be accessible, affordable and environmentally responsible, so that treated water goes back to nature clean.</p>
+              <p className="mt-3 text-lg leading-relaxed text-white/90">Towns and industries where wastewater is treated properly and treated water is put to good use.</p>
+              <p className="mt-3 leading-relaxed text-white/80">We want good treatment to be practical to build, simple to operate and responsible towards the environment.</p>
             </article>
           </Reveal>
         </div>
@@ -183,7 +183,7 @@ export default async function About() {
       <section aria-labelledby="values-heading" className="section">
         <div className="rounded-xl bg-lav p-8 md:p-12">
           <h2 id="values-heading" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl text-center">What we stand for</h2>
-          <p className="mx-auto text-center mt-3 max-w-[52ch] text-lg text-ink/75">These principles guide everything we do and shape how we deliver water treatment.</p>
+          <p className="mx-auto text-center mt-3 max-w-[52ch] text-lg text-ink/75">Four values that shape how we plan and deliver a project.</p>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2">
             {values.map((v, i) => (
               <li key={v.title}>

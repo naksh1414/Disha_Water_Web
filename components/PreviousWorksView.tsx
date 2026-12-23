@@ -24,7 +24,7 @@ export default function PreviousWorksView({ projects, stats, testimonials }: { p
 
   return (
     <>
-      <PageHero center title="Previous Works" subtitle="Explore our portfolio of successful water treatment projects across municipal, industrial, commercial, and residential sectors." />
+      <PageHero center title="STP, ETP and WTP projects" subtitle="Sewage, effluent and water treatment projects for government departments, municipal bodies, schools, a hospital and corporate clients." />
 
       <section aria-label="Track record" className="section">
         <dl className="grid grid-cols-2 gap-y-6 border-y border-brand-600/20 py-8 sm:grid-cols-4 sm:divide-x sm:divide-brand-600/20">
@@ -58,7 +58,7 @@ export default function PreviousWorksView({ projects, stats, testimonials }: { p
                 <Reveal delay={(i % 3) * 0.08} className="h-full">
                 <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white/80 backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-brand-300 hover:shadow-xl hover:shadow-ink/10">
                   <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-brand-100 to-water-100">
-                    {p.image && <Image src={p.image} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none" />}
+                    {p.image && <Image src={p.image} alt={p.title} fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none" />}
                     <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent" />
                     <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-bold tracking-wide text-brand-800 uppercase">{label(p.category)}</span>
                     <span className={`absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold text-white ${p.status === "Completed" ? "bg-brand-600" : "bg-water-600"}`}>
@@ -95,7 +95,7 @@ export default function PreviousWorksView({ projects, stats, testimonials }: { p
         <section aria-labelledby="say-h" className="section">
           <Reveal className="mx-auto max-w-2xl text-center">
             <h2 id="say-h" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">What Our Clients Say</h2>
-            <p className="mt-3 text-lg text-ink/75">Hear from clients who have experienced the quality of our water treatment solutions.</p>
+            <p className="mt-3 text-lg text-ink/75">Feedback from the clients we have worked with.</p>
           </Reveal>
           <ul className="mt-10 grid gap-4 md:grid-cols-3 md:gap-5">
             {testimonials.map((t, i) => (

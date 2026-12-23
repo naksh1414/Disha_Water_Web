@@ -7,7 +7,7 @@ import { SITE } from "@/lib/site";
 import { getSettings, getSolutions } from "@/lib/content/store";
 import { slug } from "@/lib/content/slug";
 
-const services = ["Water Treatment Plants", "Sewage Treatment Plants", "Water Purifiers", "Filtration Systems", "Maintenance & Support"];
+const services = [{ name: "Plant Design & Engineering", href: "/services#engineering-design" }, { name: "Supply & Construction", href: "/services#supply-construction" }, { name: "O&M and 24/7 Support", href: "/services#operation-support" }, { name: "Audits & Consultancy", href: "/services#projects-studies-consultancy" }];
 // Same groups as the header menu; Industries and Products go under Leadership, and Solutions is built from the admin-managed list.
 const groups = NAV_GROUPS.map((g) => (g.name === "Leadership" ? { ...g, items: [...[...NAV_LINKS, ...NAV_LAST].filter((l) => l.href !== "/solutions"), ...g.items] } : g));
 // The footer lists only the first few solutions; the rest are one click away on the Solutions page.
@@ -21,7 +21,7 @@ export default async function Footer() {
     { icon: Mail, label: "Email us", text: settings.email, href: `mailto:${settings.email}`, external: false },
     { icon: MapPin, label: "Visit us", text: settings.address, href: settings.mapLink || undefined, external: true },
   ];
-  const cols = [...columns, { name: "Our Services", items: services.map((x) => ({ name: x, href: "" })) }];
+  const cols = [...columns, { name: "Our Services", items: services }];
   return (
     <footer className="mt-10 bg-band text-white">
       <div aria-hidden className="drift h-1 bg-gradient-to-r from-sun via-aqua to-brand-300" />
@@ -35,7 +35,7 @@ export default async function Footer() {
                 <span aria-hidden>Treatments Pvt Ltd</span>
               </span>
             </Link>
-            <p className="mt-5 max-w-[30ch] font-heading text-2xl font-bold leading-snug tracking-[-0.02em] text-balance md:text-3xl">Clean water for cities, industry and homes.</p>
+            <p className="mt-5 max-w-[30ch] font-heading text-2xl font-bold leading-snug tracking-[-0.02em] text-balance md:text-3xl">Treatment plants for cities, institutions and industry.</p>
           </div>
           <Button href="/quote" size="lg" variant="light" className="self-start md:self-auto">Request a Quote</Button>
         </div>

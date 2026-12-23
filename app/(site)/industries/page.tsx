@@ -11,15 +11,15 @@ import { getIndustries } from "@/lib/content/store";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Industries We Serve",
-  description: "Effluent and water treatment plants for pharma, dairy, dyeing and sugar industries.",
+  title: "ETP for Pharma, Dairy, Textile & Sugar", alternates: { canonical: "/industries" },
+  description: "Effluent and water treatment for pharma, dairy, dyeing and textile, and sugar units, designed from a water and effluent analysis.",
 };
 
 export default async function Industries() {
   const sectors = await getIndustries();
   return (
     <>
-      <PageHero title="Industries we serve" subtitle="Treatment plants designed around the effluent and water needs of your sector." />
+      <PageHero title="Effluent treatment by industry" subtitle="Effluent treatment plants for pharma, dairy, dyeing and textile, and sugar units, each designed around the process that creates the wastewater." />
 
       <section aria-label="Sectors" className="section">
         <nav aria-label="Jump to a sector" className="mb-10 flex flex-wrap justify-center gap-2">

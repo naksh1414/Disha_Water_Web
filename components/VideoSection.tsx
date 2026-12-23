@@ -19,8 +19,8 @@ export default function VideoSection({ videos, channel }: { videos: Video[]; cha
     <section aria-labelledby="videos-heading" className="section">
       <Reveal className="mx-auto max-w-2xl text-center">
         <p className="text-sm font-bold tracking-wide uppercase text-brand-600">On site</p>
-        <h2 id="videos-heading" className="mt-2 text-3xl font-bold tracking-[-0.03em] md:text-4xl">Our Plants in Action</h2>
-        <p className="mt-3 text-base text-ink/75 md:text-lg">Watch videos of our ongoing work on site.</p>
+        <h2 id="videos-heading" className="mt-2 text-3xl font-bold tracking-[-0.03em] md:text-4xl">Our plants on video</h2>
+        <p className="mt-3 text-base text-ink/75 md:text-lg">See treatment plants and work in progress at our sites.</p>
       </Reveal>
 
       {cur && curId && (

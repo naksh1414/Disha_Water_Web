@@ -10,6 +10,7 @@ import ProductCard from "@/components/ProductCard";
 import { Reveal } from "@/components/Reveal";
 import { getProducts } from "@/lib/content/store";
 import { slug } from "@/lib/content/slug";
+import JsonLd, { breadcrumbs } from "@/components/JsonLd";
 
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
@@ -18,7 +19,10 @@ const find = async (s: string) => (await getProducts()).find((p) => slug(p.categ
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await find((await params).slug);
-  return p ? { title: p.category, description: p.description.slice(0, 160) } : { title: "Product not found" };
+  if (!p) return { title: "Product not found" };
+  const name = p.category.toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase()).replace(/s$/, "");
+  const description = p.description.length > 160 ? `${p.description.slice(0, 157).replace(/\s+\S*$/, "")}...` : p.description;
+  return { title: `${name} Supplier in Noida`, description, alternates: { canonical: `/products/${slug(p.category)}` } };
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -28,6 +32,7 @@ export default async function ProductPage({ params }: Props) {
   const quote = `/quote?solution=${encodeURIComponent(p.category)}`;
   return (
     <>
+      <JsonLd data={breadcrumbs([["Products", "/products"], [p.category, `/products/${slug(p.category)}`]])} />
       <section className="section pt-6 md:pt-8">
         <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-1.5 text-sm font-medium text-slate-600">
           <Link href="/products" className="hover:text-brand-700 hover:underline">Products</Link>
@@ -62,7 +67,7 @@ export default async function ProductPage({ params }: Props) {
         <section aria-labelledby="types-heading" className="section">
           <Reveal className="mx-auto max-w-2xl text-center">
             <h2 id="types-heading" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">Types available</h2>
-            <p className="mt-3 text-lg text-ink/75">Options in this range. Tell us your requirement and we will suggest the right one.</p>
+            <p className="mt-3 text-lg text-ink/75">The right type depends on flow, water quality and the space available at your site.</p>
           </Reveal>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
             {p.items.map((item, i) => (
@@ -87,7 +92,7 @@ export default async function ProductPage({ params }: Props) {
         </section>
       )}
 
-      <CtaPanel title={`Need ${p.category.toLowerCase()}?`} text="Tell us your requirement and our engineers will recommend the right system." quoteHref={quote} quoteLabel="Get a quotation" />
+      <CtaPanel title={`Need ${p.category.toLowerCase()}?`} text="Share your flow rate and water analysis, and we will recommend a suitable type and size." quoteHref={quote} quoteLabel="Get a quotation" />
     </>
   );
 }
