@@ -8,7 +8,7 @@ export default async function List() {
   return (
     <>
       <PageTitle title="Services" text="Core services (grouped) and additional services shown on the Services page." action={{ href: "/admin/services/new", label: "Add service" }} />
-      <ResourceList basePath="/admin/services" empty="Nothing here yet. Add the first service." rows={rows.map((r) => ({ id: r.id, title: r.title, subtitle: r.section === "core" ? r.group : "Additional service", published: r.published }))} />
+      <ResourceList basePath="/admin/services" empty="Nothing here yet. Add the first service." thumbs={false} rows={rows.map((r) => ({ id: r.id, title: r.title, subtitle: r.section === "core" ? r.group : "Additional service", published: r.published }))} />
     </>
   );
 }

@@ -8,7 +8,7 @@ export default async function List() {
   return (
     <>
       <PageTitle title="Testimonials" text="Client quotes shown on the Previous Works page. The section stays hidden until you add one." action={{ href: "/admin/testimonials/new", label: "Add testimonial" }} />
-      <ResourceList basePath="/admin/testimonials" empty="Nothing here yet. Add the first testimonial." rows={rows.map((r) => ({ id: r.id, title: r.name, subtitle: r.role, image: undefined, published: r.published }))} />
+      <ResourceList basePath="/admin/testimonials" empty="Nothing here yet. Add the first testimonial." thumbs={false} rows={rows.map((r) => ({ id: r.id, title: r.name, subtitle: r.role, published: r.published }))} />
     </>
   );
 }
