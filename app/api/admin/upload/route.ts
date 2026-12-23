@@ -65,7 +65,8 @@ export async function POST(request: Request): Promise<Response> {
     const res = await client.fetch(`https://${account}.r2.cloudflarestorage.com/${bucket}/${key}`, {
       method: "PUT",
       body: bytes,
-      headers: { "content-type": contentType, "cache-control": "public, max-age=31536000, immutable" },
+      // R2 answers 411 when the PUT arrives without a Content-Length (chunked body), so set it explicitly.
+      headers: { "content-type": contentType, "content-length": String(bytes.byteLength),"cache-control": "public, max-age=31536000, immutable" },
     })
     if (!res.ok) throw new Error(`R2 responded ${res.status}`)
     return Response.json({ url: `${publicUrl!.replace(/\/$/, "")}/${key}` })
