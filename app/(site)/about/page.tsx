@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Droplets, Filter, Gauge, MapPin, PencilRuler, Wrench } from "lucide-react";
+import { ArrowRight, Droplets, Filter, Gauge, MapPin, PencilRuler, Quote, Wrench } from "lucide-react";
+import WorkMap from "@/components/WorkMap";
 import PageHero from "@/components/PageHero";
 import CtaPanel from "@/components/CtaPanel";
 import { Reveal } from "@/components/Reveal";
+import { getSettings } from "@/lib/content/store";
 
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: { absolute: "About Us | Disha Water Treatments Pvt. Ltd. – STP, ETP, CETP, WTP & Industrial RO Experts" },
   alternates: { canonical: "/about" },
@@ -31,13 +34,34 @@ const lifecycle = [
 ];
 
 const presence = [
-  { state: "Uttar Pradesh", body: "UP Jal Nigam" },
-  { state: "Uttarakhand", body: "Uttarakhand Peyjal Nigam" },
-  { state: "Himachal Pradesh", body: "Jal Shakti Vibhag (formerly Irrigation & Public Health – IPH)" },
-  { state: "Delhi", body: "Municipal Corporation of Delhi (MCD)" },
+  { state: "Uttar Pradesh", body: "UP Jal Nigam", places: "incl. Noida, Aligarh" },
+  { state: "Uttarakhand", body: "Uttarakhand Peyjal Nigam", places: "incl. Dehradun" },
+  { state: "Himachal Pradesh", body: "Jal Shakti Vibhag (formerly Irrigation & Public Health – IPH)", places: "incl. Shimla" },
+  { state: "Delhi", body: "Municipal Corporation of Delhi (MCD)", places: "" },
+  { state: "Madhya Pradesh", body: "", places: "incl. Bhopal" },
+  { state: "Haryana", body: "", places: "incl. Hisar" },
+  { state: "Assam", body: "", places: "" },
+  { state: "Ladakh", body: "", places: "incl. Leh" },
+];
+const mapCities = ["Delhi", "Aligarh", "Bhopal", "Dehradun", "Shimla", "Leh"];
+
+const noteIntro = [
+  "When I started this journey in 2005 under the name Disha Enterprises, my vision was straightforward: to deliver honest, dependable, and technically sound water solutions that clients could truly rely on. Coming from a family with deep roots in water engineering, I had seen firsthand how critical reliable water infrastructure is—not just for industries, but for entire communities.",
+  "Over the past two decades, we have grown steadily from small domestic and institutional RO systems into a full-scale water and wastewater engineering enterprise—Disha Water Treatments Private Limited. What sets us apart is not just the technology we deliver, but the long-term reliability and accountability we bring to every project. We do not simply hand over a plant; we build enduring partnerships backed by sound design consultancy, timely execution, and dedicated after-sales Operation & Maintenance (O&M) support.",
+  "Today, our work spans across multiple states—building on our strong active presence with UP Jal Nigam (Uttar Pradesh), Uttarakhand Peyjal Nigam (Uttarakhand), Jal Shakti Vibhag (Himachal Pradesh), and the Municipal Corporation of Delhi (MCD), along with proven project deliveries in Haryana, Madhya Pradesh, and Assam.",
 ];
 
-export default function About() {
+const milestones = [
+  { title: "Municipal Sewage Treatment Plants (STPs)", where: "UP, Uttarakhand, Himachal Pradesh & Delhi", text: "Delivered and executed Sewage Treatment Plants (STPs) and water infrastructure works across key government departments, including UP Jal Nigam, Uttarakhand Peyjal Nigam, Jal Shakti Vibhag (Himachal Pradesh), and the Municipal Corporation of Delhi (MCD)." },
+  { title: "Municipal Corporation, Hisar", where: "Haryana, 2013–14", text: "Executed a specialised Slaughterhouse Effluent Treatment Plant (ETP) built to handle high organic loads and meet strict environmental compliance norms." },
+  { title: "Excel Foods Private Limited", where: "Assam, 2013", text: "Supplied and delivered a high-efficiency Food-Processing Effluent Treatment Plant (ETP), marking our expanding footprint in industrial wastewater treatment across India." },
+  { title: "Bhopal Municipal Corporation / Nagar Nigam", where: "Madhya Pradesh", text: "Designed and completed a Slaughterhouse Effluent Treatment Plant (ETP) based on Extended Aeration Technology, specifically engineered to treat high BOD/COD wastewater (5,000–10,000 mg/L BOD), further strengthening our technical track record with urban local bodies." },
+  { title: "Aligarh Municipal Corporation / Nagar Nigam", where: "Uttar Pradesh", text: "Provided complete technical design and consultancy for a Slaughterhouse Effluent Treatment Plant (ETP) tailored for continuous municipal operation and regulatory discharge standards." },
+];
+
+
+export default async function About() {
+  const settings = await getSettings();
   return (
     <>
       <PageHero title="About Disha Water Treatments Private Limited" subtitle="Four generations of water and wastewater engineering." />
@@ -124,28 +148,73 @@ export default function About() {
         <Reveal className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-bold tracking-wide uppercase text-brand-600">Where we work</p>
           <h2 id="presence-heading" className="mt-2 text-3xl font-bold tracking-[-0.03em] md:text-4xl">Our Presence Across North India</h2>
-          <p className="text-justify [hyphens:auto] mt-3 text-lg text-ink/75">Disha Water Treatments Private Limited actively bids for and executes government, municipal, and public health water infrastructure projects across four key states and departments.</p>
+          <p className="text-justify [hyphens:auto] mt-3 text-lg text-ink/75">Disha Water Treatments Private Limited actively bids for and executes government, municipal, and public health water infrastructure projects across North and Central India, from Ladakh to Madhya Pradesh.</p>
         </Reveal>
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-          {presence.map((p, i) => (
-            <li key={p.state}>
-              <Reveal delay={i * 0.06} className="h-full">
-                <div className="h-full rounded-lg border border-slate-200 bg-white p-6">
-                  <MapPin aria-hidden className="size-6 text-brand-600" strokeWidth={1.75} />
-                  <h3 className="mt-3 text-xl font-bold tracking-[-0.01em]">{p.state}</h3>
-                  <p className="text-justify [hyphens:auto] mt-1.5 leading-relaxed text-slate-600">{p.body}</p>
-                </div>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-10 grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+          <Reveal direction="left"><WorkMap active={presence.map((p) => p.state)} cities={mapCities} /></Reveal>
+          <Reveal direction="right" delay={0.08}>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {presence.map((p) => (
+                <li key={p.state} className="rounded-lg border border-slate-200 bg-white p-5">
+                  <h3 className="flex items-center gap-2 text-lg font-bold tracking-[-0.01em]"><MapPin aria-hidden className="size-5 shrink-0 text-brand-600" strokeWidth={1.75} />{p.state}</h3>
+                  {p.body && <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{p.body}</p>}
+                  {p.places && <p className="mt-1 text-sm font-medium text-brand-700">{p.places}</p>}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
         <Reveal className="mx-auto mt-12 max-w-3xl text-center">
           <p className="text-justify [hyphens:auto] text-lg text-ink/75">At Disha Water Treatments Private Limited, we combine four generations of on-ground engineering wisdom with modern membrane and wastewater treatment technologies to build reliable, sustainable water solutions for communities and industries.</p>
           <Link href="/solutions" className="mt-6 inline-flex items-center gap-2 font-semibold text-brand-700 hover:underline">See our solutions<ArrowRight aria-hidden className="size-4" /></Link>
         </Reveal>
       </section>
 
-      <CtaPanel title="Looking for reliable STP, ETP, CETP, WTP, or Industrial RO solutions?" text="Contact our engineering team today for technical consultancy and project support." quoteHref="/contact" quoteLabel="Contact Us" />
+      {/* Founder's note */}
+      <section aria-labelledby="founder-heading" className="section">
+        <div className="overflow-hidden rounded-xl bg-band text-white">
+          <div className="grid lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+            <div className="relative min-h-72 bg-brand-800 lg:min-h-full">
+              {settings.founderPhoto ? (
+                // plain img: admin uploads can come from any https host
+                <img src={settings.founderPhoto} alt="Rahul Garg, Founder & Director" className="absolute inset-0 size-full object-cover" />
+              ) : (
+                <div className="absolute inset-0 grid place-items-center p-8"><Image src="/logo-droplet-v5.png" alt="" width={79} height={82} className="h-28 w-auto opacity-80 brightness-0 invert" /></div>
+              )}
+            </div>
+            <div className="p-8 md:p-12">
+              <Quote aria-hidden className="size-10 text-white/40" strokeWidth={1.5} />
+              <h2 id="founder-heading" className="mt-3 text-3xl font-bold tracking-[-0.03em] md:text-4xl">Founder&rsquo;s Note</h2>
+              <div className="mt-6 max-w-[64ch] space-y-4 text-lg leading-relaxed text-white/90">
+                {noteIntro.map((t) => <p key={t.slice(0, 30)} className="text-justify [hyphens:auto]">{t}</p>)}
+              </div>
+            </div>
+          </div>
+
+          <div className="border-t border-white/15 p-8 md:p-12">
+            <h3 className="text-2xl font-bold tracking-[-0.02em]">Some of the key municipal and industrial milestones that reflect our engineering capabilities</h3>
+            <ul className="mt-6 grid gap-4 md:grid-cols-2">
+              {milestones.map((m) => (
+                <li key={m.title} className="rounded-lg border border-white/15 bg-white/10 p-6 last:odd:md:col-span-2">
+                  <p className="text-sm font-bold tracking-wide uppercase text-white/70">{m.where}</p>
+                  <h4 className="mt-1 text-xl font-bold tracking-[-0.01em]">{m.title}</h4>
+                  <p className="mt-2 leading-relaxed text-white/85 text-justify [hyphens:auto]">{m.text}</p>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 max-w-[80ch] space-y-4 text-lg leading-relaxed text-white/90">
+              <p className="text-justify [hyphens:auto]">Along with these landmark municipal and institutional assignments, we have successfully served numerous private industries across food processing, manufacturing, and commercial sectors.</p>
+              <p className="text-justify [hyphens:auto]">Today, with the strength of our experienced team and the fourth generation joining our leadership, our commitment remains unchanged: to engineer sustainable, compliant, and cost-effective STP, ETP, CETP, WTP, UF, and Industrial RO systems that stand the test of time.</p>
+            </div>
+            <div className="mt-8 border-t border-white/20 pt-5">
+              <p className="font-heading text-xl font-bold">Rahul Garg</p>
+              <p className="text-white/75">Founder &amp; Director, Disha Water Treatments Private Limited</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <CtaPanel title="Looking for reliable STP, ETP, CETP, WTP, or Industrial RO solutions?" text="Contact our engineering team today for technical consultancy and project support." />
     </>
   );
 }
