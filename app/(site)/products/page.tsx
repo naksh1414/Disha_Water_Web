@@ -16,7 +16,7 @@ const Products = async () => {
   const productRange = await getProducts();
   return (
     <div>
-      <PageHero title="Water treatment equipment" subtitle={SUBTITLE} />
+      <PageHero title="Water Treatment Plants" subtitle={SUBTITLE} />
 
       {productRange.length === 0 ? (
         <section className="section"><p className="rounded-xl border border-slate-200 bg-white/80 p-8 text-slate-600">Our product list is being updated. Please contact us for details.</p></section>

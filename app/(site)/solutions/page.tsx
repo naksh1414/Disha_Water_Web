@@ -23,7 +23,7 @@ export default async function Solutions({ searchParams }: { searchParams: Promis
   const solutions = all.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
   return (
     <>
-      <PageHero title="Water and wastewater treatment plants" subtitle="STP, ETP and WTP plants sized in KLD or MLD, with RO, ultrafiltration and MBR systems for sites that need finer treatment." />
+      <PageHero title="Water and WasteWater Treatment Plants" subtitle="STP, ETP and WTP plants sized in KLD or MLD, with RO, ultrafiltration and MBR systems for sites that need finer treatment." />
 
       <section aria-labelledby="sol-heading" className="section">
         <h2 id="sol-heading" className="sr-only">Our solutions</h2>
