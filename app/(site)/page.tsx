@@ -50,7 +50,7 @@ export default async function Home() {
   return (
     <>
       <section className="relative -mt-[76px] overflow-hidden bg-[linear-gradient(135deg,#15572c_0%,#1a6e36_55%,#195e7b_100%)] text-white">
-        <div data-parallax="0.2" className="absolute inset-x-0 -inset-y-[30%]"><Image src="/images/stock/35627363.webp" alt="" fill priority sizes="100vw" className="object-cover opacity-15 mix-blend-luminosity" /></div>
+        <div data-parallax="0.2" suppressHydrationWarning className="absolute inset-x-0 -inset-y-[30%]"><Image src="/images/stock/35627363.webp" alt="" fill priority sizes="100vw" className="object-cover opacity-15 mix-blend-luminosity" /></div>
         <div aria-hidden className="absolute -right-24 -top-24 size-96 rounded-full bg-brand-400/25 blur-3xl" />
         <div aria-hidden className="absolute -bottom-32 -left-16 size-96 rounded-full bg-brand-200/20 blur-3xl" />
         <div className="relative mx-auto flex min-h-[min(100dvh,44rem)] max-w-5xl flex-col items-center justify-center px-5 pb-[70px] pt-[8.5rem] md:pt-[11.75rem] text-center md:pb-[88px]">
@@ -113,9 +113,9 @@ export default async function Home() {
             <div className="relative mx-auto max-w-md pb-12 pr-10 lg:max-w-none">
               <div aria-hidden className="absolute -left-4 -top-4 size-2/3 rounded-xl border-2 border-brand-600/30" />
               <div className="relative aspect-[4/5] overflow-hidden rounded-xl">
-                <div data-parallax="0.1" className="absolute inset-x-0 -inset-y-[12%]"><Image src="/gallery/11.webp" alt="Two blue pressure filter vessels at a treatment plant site" fill sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover" /></div>
+                <div data-parallax="0.1" suppressHydrationWarning className="absolute inset-x-0 -inset-y-[12%]"><Image src="/gallery/11.webp" alt="Two blue pressure filter vessels at a treatment plant site" fill sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover" /></div>
               </div>
-              <div data-parallax="-0.07" className="absolute bottom-0 right-0 w-1/2 overflow-hidden rounded-xl border-4 border-chalk shadow-xl shadow-ink/20">
+              <div data-parallax="-0.07" suppressHydrationWarning className="absolute bottom-0 right-0 w-1/2 overflow-hidden rounded-xl border-4 border-chalk shadow-xl shadow-ink/20">
                 <div className="relative aspect-square">
                   <Image src="/gallery/03.webp" alt="Aeration tank with yellow air pipework" fill sizes="(min-width: 1024px) 20vw, 45vw" className="object-cover" />
                 </div>

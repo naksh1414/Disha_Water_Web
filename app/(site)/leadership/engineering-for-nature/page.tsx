@@ -68,7 +68,7 @@ export default function Sustainability() {
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <Reveal direction="left">
             <div className="relative aspect-[4/5] overflow-hidden rounded-xl">
-              <div data-parallax="0.1" className="absolute inset-x-0 -inset-y-[12%]"><Image src="/gallery/05.webp" alt="Pumps, valves and pipework beside a treatment tank" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" /></div>
+              <div data-parallax="0.1" suppressHydrationWarning className="absolute inset-x-0 -inset-y-[12%]"><Image src="/gallery/05.webp" alt="Pumps, valves and pipework beside a treatment tank" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" /></div>
               <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" />
               <p className="absolute bottom-5 left-5 flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-sm font-bold text-brand-800"><Lightbulb aria-hidden className="size-4" />Built for daily operation</p>
             </div>
