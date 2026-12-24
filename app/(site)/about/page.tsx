@@ -47,7 +47,7 @@ export default function About() {
         <Reveal className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-bold tracking-wide uppercase text-brand-600">Who we are</p>
           <h2 id="story-heading" className="mt-2 text-3xl font-bold tracking-[-0.03em] md:text-4xl">Four Generations of Water &amp; Wastewater Engineering</h2>
-          <p className="mt-3 text-lg text-ink/75">Disha Water Treatments Private Limited is a leading water and wastewater engineering company carrying forward a proud, four-generation legacy in water infrastructure. Rooted in deep technical expertise and driven by continuous innovation, we deliver end-to-end municipal Sewage Treatment Plants (STPs), Effluent Treatment Plants (ETPs), Common Effluent Treatment Plants (CETPs), Water Treatment Plants (WTPs), and turnkey water supply solutions across government, industrial, and institutional sectors.</p>
+          <p className="text-justify [hyphens:auto] mt-3 text-lg text-ink/75">Disha Water Treatments Private Limited is a leading water and wastewater engineering company carrying forward a proud, four-generation legacy in water infrastructure. Rooted in deep technical expertise and driven by continuous innovation, we deliver end-to-end municipal Sewage Treatment Plants (STPs), Effluent Treatment Plants (ETPs), Common Effluent Treatment Plants (CETPs), Water Treatment Plants (WTPs), and turnkey water supply solutions across government, industrial, and institutional sectors.</p>
         </Reveal>
 
         <Reveal className="mt-12">
@@ -56,7 +56,7 @@ export default function About() {
             <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-6 text-white md:p-10">
               <h3 className="max-w-[28ch] text-2xl font-bold tracking-[-0.02em] text-balance md:text-4xl">Our Legacy: From Borewells to Modern Wastewater Treatment</h3>
-              <p className="mt-2 hidden max-w-[62ch] text-white/85 sm:block">What began decades ago as a family commitment to water infrastructure has evolved into a full-service water and wastewater treatment enterprise serving India's growing municipal and industrial needs.</p>
+              <p className="text-justify [hyphens:auto] mt-2 hidden max-w-[62ch] text-white/85 sm:block">What began decades ago as a family commitment to water infrastructure has evolved into a full-service water and wastewater treatment enterprise serving India's growing municipal and industrial needs.</p>
             </div>
           </div>
         </Reveal>
@@ -69,7 +69,7 @@ export default function About() {
                   <span aria-hidden className="pointer-events-none absolute right-5 top-2 font-heading text-7xl font-extrabold leading-none text-brand-100">{String(i + 1).padStart(2, "0")}</span>
                   <p className="relative text-sm font-bold tracking-wide uppercase text-brand-600">{g.label}</p>
                   <h4 className="relative mt-1 text-xl font-bold tracking-[-0.01em]">{g.title}</h4>
-                  <p className="relative mt-3 leading-relaxed text-slate-600">{g.text}</p>
+                  <p className="text-justify [hyphens:auto] relative mt-3 leading-relaxed text-slate-600">{g.text}</p>
                 </div>
               </Reveal>
             </li>
@@ -82,7 +82,7 @@ export default function About() {
         <Reveal className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-bold tracking-wide uppercase text-brand-600">What we build</p>
           <h2 id="products-heading" className="mt-2 text-3xl font-bold tracking-[-0.03em] md:text-4xl">Our Core Products &amp; Water Treatment Solutions</h2>
-          <p className="mt-3 text-lg text-ink/75">We specialise in the engineering, supply, installation, and commissioning of high-efficiency treatment and pumping systems, with a strong focus on Municipal Sewage Treatment Plants (STPs).</p>
+          <p className="text-justify [hyphens:auto] mt-3 text-lg text-ink/75">We specialise in the engineering, supply, installation, and commissioning of high-efficiency treatment and pumping systems, with a strong focus on Municipal Sewage Treatment Plants (STPs).</p>
         </Reveal>
         <ul className="mt-10 grid gap-4 lg:grid-cols-3 lg:gap-5">
           {products.map((p, i) => (
@@ -91,7 +91,7 @@ export default function About() {
                 <div className="flex h-full flex-col rounded-xl border border-slate-200 bg-white/80 p-7 backdrop-blur-sm">
                   <span aria-hidden className={`grid size-14 place-items-center rounded-lg text-white shadow-md ${i % 2 ? "bg-water-600" : "bg-brand-600"}`}><p.icon className="size-7" strokeWidth={1.75} /></span>
                   <h3 className="mt-5 text-xl font-bold tracking-[-0.01em] text-balance">{p.title}</h3>
-                  <p className="mt-3 leading-relaxed text-slate-600">{p.text}</p>
+                  <p className="text-justify [hyphens:auto] mt-3 leading-relaxed text-slate-600">{p.text}</p>
                 </div>
               </Reveal>
             </li>
@@ -103,14 +103,14 @@ export default function About() {
       <section aria-labelledby="lifecycle-heading" className="section">
         <div className="rounded-xl bg-lav p-8 md:p-12">
           <h2 id="lifecycle-heading" className="text-center text-3xl font-bold tracking-[-0.03em] md:text-4xl">Designing, Consultancy &amp; After-Sales O&amp;M Services</h2>
-          <p className="mx-auto mt-3 max-w-[60ch] text-center text-lg text-ink/75">Beyond turnkey project execution, Disha Water Treatments Private Limited supports clients throughout the complete asset lifecycle.</p>
+          <p className="text-justify [hyphens:auto] mx-auto mt-3 max-w-[60ch] text-center text-lg text-ink/75">Beyond turnkey project execution, Disha Water Treatments Private Limited supports clients throughout the complete asset lifecycle.</p>
           <ul className="mt-8 grid gap-4 md:grid-cols-2">
             {lifecycle.map((l, i) => (
               <li key={l.title}>
                 <Reveal delay={i * 0.06} className="h-full">
                   <div className="flex h-full gap-5 rounded-lg border border-slate-200 bg-white p-6">
                     <span aria-hidden className={`grid size-14 shrink-0 place-items-center rounded-lg ${i % 2 ? "bg-water-100 text-water-700" : "bg-brand-100 text-brand-700"}`}><l.icon className="size-7" strokeWidth={1.75} /></span>
-                    <div><h3 className="text-xl font-bold tracking-[-0.01em]">{l.title}</h3><p className="mt-1.5 leading-relaxed text-slate-600">{l.text}</p></div>
+                    <div><h3 className="text-xl font-bold tracking-[-0.01em]">{l.title}</h3><p className="text-justify [hyphens:auto] mt-1.5 leading-relaxed text-slate-600">{l.text}</p></div>
                   </div>
                 </Reveal>
               </li>
@@ -124,7 +124,7 @@ export default function About() {
         <Reveal className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-bold tracking-wide uppercase text-brand-600">Where we work</p>
           <h2 id="presence-heading" className="mt-2 text-3xl font-bold tracking-[-0.03em] md:text-4xl">Our Presence Across North India</h2>
-          <p className="mt-3 text-lg text-ink/75">Disha Water Treatments Private Limited actively bids for and executes government, municipal, and public health water infrastructure projects across four key states and departments.</p>
+          <p className="text-justify [hyphens:auto] mt-3 text-lg text-ink/75">Disha Water Treatments Private Limited actively bids for and executes government, municipal, and public health water infrastructure projects across four key states and departments.</p>
         </Reveal>
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
           {presence.map((p, i) => (
@@ -133,14 +133,14 @@ export default function About() {
                 <div className="h-full rounded-lg border border-slate-200 bg-white p-6">
                   <MapPin aria-hidden className="size-6 text-brand-600" strokeWidth={1.75} />
                   <h3 className="mt-3 text-xl font-bold tracking-[-0.01em]">{p.state}</h3>
-                  <p className="mt-1.5 leading-relaxed text-slate-600">{p.body}</p>
+                  <p className="text-justify [hyphens:auto] mt-1.5 leading-relaxed text-slate-600">{p.body}</p>
                 </div>
               </Reveal>
             </li>
           ))}
         </ul>
         <Reveal className="mx-auto mt-12 max-w-3xl text-center">
-          <p className="text-lg text-ink/75">At Disha Water Treatments Private Limited, we combine four generations of on-ground engineering wisdom with modern membrane and wastewater treatment technologies to build reliable, sustainable water solutions for communities and industries.</p>
+          <p className="text-justify [hyphens:auto] text-lg text-ink/75">At Disha Water Treatments Private Limited, we combine four generations of on-ground engineering wisdom with modern membrane and wastewater treatment technologies to build reliable, sustainable water solutions for communities and industries.</p>
           <Link href="/solutions" className="mt-6 inline-flex items-center gap-2 font-semibold text-brand-700 hover:underline">See our solutions<ArrowRight aria-hidden className="size-4" /></Link>
         </Reveal>
       </section>
