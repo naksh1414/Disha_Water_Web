@@ -64,14 +64,14 @@ export default function Header() {
     return (
       <button key={g.name} type="button" aria-expanded={isOpen} aria-controls="mega-panel"
         onMouseEnter={() => show(g.name)} onFocus={() => show(g.name)} onClick={() => (isOpen ? closeNow() : show(g.name))}
-        className={`flex items-center gap-1 py-3 text-base 2xl:text-lg font-medium whitespace-nowrap transition-colors hover:text-brand-600 ${isOpen ? "text-brand-600" : ""} ${g.items.some((x) => active(x.href)) ? "font-semibold text-brand-600" : ""}`}>
+        className={`flex items-center gap-1 py-3 text-lg 2xl:text-xl font-medium whitespace-nowrap transition-colors hover:text-brand-600 ${isOpen ? "text-brand-600" : ""} ${g.items.some((x) => active(x.href)) ? "font-semibold text-brand-600" : ""}`}>
         {g.name}
         <ChevronDown aria-hidden className={`size-4 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
       </button>
     );
   };
   const active = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
-  const link = "py-3 text-base 2xl:text-lg font-medium whitespace-nowrap transition-colors hover:text-brand-600 aria-[current=page]:font-semibold aria-[current=page]:text-brand-600";
+  const link = "py-3 text-lg 2xl:text-xl font-medium whitespace-nowrap transition-colors hover:text-brand-600 aria-[current=page]:font-semibold aria-[current=page]:text-brand-600";
 
   const group = (name: string) => NAV_GROUPS.filter((g) => g.name === name).map((g) => (
               <details key={g.name} className="border-b group border-slate-200" open={g.items.some((i) => active(i.href))}>
@@ -90,12 +90,12 @@ export default function Header() {
             ));
 
   return (
-    <header ref={root} onMouseEnter={() => clearTimeout(timer.current)} onMouseLeave={hide} className="sticky top-0 z-50 px-3 pt-3">
-      <div className="mx-auto max-w-6xl rounded-[2rem] border border-white/70 bg-white/70 px-7 shadow-lg shadow-ink/10 backdrop-blur-xl">
-        <div className="flex items-center justify-between h-16 gap-6 xl:gap-10">
+    <header ref={root} onMouseEnter={() => clearTimeout(timer.current)} onMouseLeave={hide} className="sticky top-0 z-50 border-b border-slate-200 bg-white/90 shadow-sm shadow-ink/5 backdrop-blur-xl">
+      <div className="mx-auto max-w-[88rem] px-5">
+        <div className="flex items-center justify-between h-20 gap-6 xl:gap-10">
           <Link href="/" className="flex items-center gap-2.5 group" onClick={() => setOpen(false)}>
-            <Image src="/logo-droplet-v5.png" alt="" width={95} height={95} priority className="h-11 w-auto transition-transform group-hover:-rotate-3" />
-            <span aria-label={SITE.name} className="flex flex-col font-heading text-base/[1.05] font-extrabold tracking-tight text-brand-700 xl:text-lg/[1.05]">
+            <Image src="/logo-droplet-v5.png" alt="" width={95} height={95} priority className="h-16 w-auto transition-transform group-hover:-rotate-3" />
+            <span aria-label={SITE.name} className="flex flex-col font-heading text-lg/[1.05] font-extrabold tracking-tight text-brand-700 xl:text-2xl/[1.05]">
               <span aria-hidden>Disha Water</span>
               <span aria-hidden>Treatments Pvt Ltd</span>
             </span>
@@ -108,7 +108,7 @@ export default function Header() {
             {NAV_LAST.map((l) => <Link key={l.href} href={l.href} aria-current={active(l.href) ? "page" : undefined} className={link}>{l.name}</Link>)}
           </nav>
 
-          <div className="hidden xl:block"><Button href="/quote">Request a Quote</Button></div>
+          <div className="hidden xl:block"><Button href="/quote" size="lg">Request a Quote</Button></div>
 
           <button className="p-2 -mr-2 rounded-md xl:hidden hover:bg-slate-100" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Close menu" : "Open menu"}>
             {open ? <X className="size-6" /> : <Menu className="size-6" />}
