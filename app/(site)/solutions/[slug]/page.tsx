@@ -44,7 +44,7 @@ export default async function SolutionPage({ params }: Props) {
         <div className="relative flex min-h-[26rem] items-end overflow-hidden rounded-xl bg-[linear-gradient(135deg,#15572c,#1a6e36_55%,#195e7b)] text-white md:min-h-[32rem]">
           {s.image && (
             // plain img: admin uploads can come from any https host
-            <div data-parallax="0.15" className="absolute inset-x-0 -inset-y-[20%]"><img src={s.image} alt="" className="size-full object-cover" /></div>
+            <div data-parallax="0.15" suppressHydrationWarning className="absolute inset-x-0 -inset-y-[20%]"><img src={s.image} alt="" className="size-full object-cover" /></div>
           )}
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/50 to-ink/10" />
           <div className="relative w-full p-7 md:p-12">

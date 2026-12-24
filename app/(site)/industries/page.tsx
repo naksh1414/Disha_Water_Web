@@ -33,7 +33,7 @@ export default async function Industries() {
               <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
                 <Reveal direction={i % 2 ? "right" : "left"} className={i % 2 ? "lg:order-2" : ""}>
                   <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-brand-100">
-                    {s.image && <div data-parallax="0.1" className="absolute inset-x-0 -inset-y-[12%]"><Image src={s.image} alt={`${s.title} industry water treatment`} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" /></div>}
+                    {s.image && <div data-parallax="0.1" suppressHydrationWarning className="absolute inset-x-0 -inset-y-[12%]"><Image src={s.image} alt={`${s.title} industry water treatment`} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" /></div>}
                   </div>
                 </Reveal>
                 <Reveal direction={i % 2 ? "left" : "right"} delay={0.08}>
