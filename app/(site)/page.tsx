@@ -50,7 +50,7 @@ export default async function Home() {
   return (
     <>
       <section className="relative -mt-[76px] overflow-hidden bg-[linear-gradient(135deg,#15572c_0%,#1a6e36_55%,#195e7b_100%)] text-white">
-        <div data-parallax="0.2" suppressHydrationWarning className="absolute inset-x-0 -inset-y-[30%]"><Image src="/images/stock/35627363.webp" alt="" fill priority sizes="100vw" className="object-cover opacity-15 mix-blend-luminosity" /></div>
+        <div data-parallax="0.2" suppressHydrationWarning className="absolute inset-x-0 -inset-y-[30%]"><Image src="/bg.webp" alt="" fill priority sizes="100vw" className="object-cover opacity-15 mix-blend-luminosity" /></div>
         <div aria-hidden className="absolute -right-24 -top-24 size-96 rounded-full bg-brand-400/25 blur-3xl" />
         <div aria-hidden className="absolute -bottom-32 -left-16 size-96 rounded-full bg-brand-200/20 blur-3xl" />
         <div className="relative mx-auto flex min-h-[min(100dvh,44rem)] max-w-5xl flex-col items-center justify-center px-5 pb-[70px] pt-[8.5rem] md:pt-[11.75rem] text-center md:pb-[88px]">
