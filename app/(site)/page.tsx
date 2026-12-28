@@ -91,8 +91,8 @@ export default async function Home() {
         <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-16">
           <Reveal direction="left">
             <p className="inline-flex items-center gap-2 text-sm font-bold tracking-wide uppercase text-brand-600"><span aria-hidden className="h-0.5 w-8 bg-brand-600" />About Disha</p>
-            <h2 id="about-heading" className="mt-3 text-3xl font-bold tracking-[-0.03em] text-balance md:text-5xl md:leading-[1.05]">Treatment plants, <span className="text-brand-600">engineered</span> for your site.</h2>
-            <p className="mt-5 max-w-[54ch] text-base leading-relaxed text-slate-600 md:text-lg">Disha Water Treatments Pvt Ltd was founded in 2005 and is based in Noida, Uttar Pradesh. We take up sewage, effluent and water treatment projects from engineering and procurement to construction, commissioning and O&amp;M. Our clients include the Irrigation &amp; Public Health Department and Jal Shakti Division Baijnath in Himachal Pradesh.</p>
+            <h2 id="about-heading" className="mt-3 text-3xl font-bold tracking-[-0.03em] text-balance md:text-5xl md:leading-[1.05]">About <span className="text-brand-600">Us</span></h2>
+            <p className="mt-5 max-w-[54ch] text-base leading-relaxed text-slate-600 md:text-lg">Backed by over two decades of experience in the water industry and a legacy that began in 2005 under the name Disha, Disha Water Treatment Pvt Ltd delivers reliable and modern water treatment solutions. With a strong focus on quality, technical expertise, and sustainability, we ensure clean and safe water for every need.</p>
             <ul className="mt-8 grid gap-3 sm:grid-cols-3">
               {[
                 { icon: Wrench, title: "Made for your site", text: "Designed from your water analysis" },
