@@ -50,7 +50,8 @@ export default async function Home() {
   return (
     <>
       <section className="relative -mt-[76px] overflow-hidden bg-[linear-gradient(135deg,#15572c_0%,#1a6e36_55%,#195e7b_100%)] text-white">
-        <div data-parallax="0.2" suppressHydrationWarning className="absolute inset-x-0 -inset-y-[30%]"><Image src="/bg.webp" alt="" fill priority sizes="100vw" className="object-cover opacity-15 mix-blend-luminosity" /></div>
+        <div data-parallax="0.2" suppressHydrationWarning className="absolute inset-x-0 -inset-y-[30%]"><Image src="/bg.webp" alt="" fill priority sizes="100vw" className="object-cover" /></div>
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[#0f3d22]/60 via-[#15572c]/35 to-[#0f3d22]/65" />
         <div aria-hidden className="absolute -right-24 -top-24 size-96 rounded-full bg-brand-400/25 blur-3xl" />
         <div aria-hidden className="absolute -bottom-32 -left-16 size-96 rounded-full bg-brand-200/20 blur-3xl" />
         <div className="relative mx-auto flex min-h-[min(100dvh,44rem)] max-w-5xl flex-col items-center justify-center px-5 pb-[70px] pt-[8.5rem] md:pt-[11.75rem] text-center md:pb-[88px]">
@@ -62,7 +63,7 @@ export default async function Home() {
             ))}
           </h1>
           <p style={{ "--d": "600ms" } as CSSProperties} className="anim-rise mt-6 max-w-[52ch] text-lg leading-relaxed text-white/85">
-            From clean drinking water to treated sewage and industrial effluent, we design, build and run treatment plants that help protect rivers, soil and the communities around them. Based in Noida, Delhi NCR.
+            From clean drinking water to treated sewage and industrial effluent, we design, build and run treatment plants that help protect rivers, soil and the communities around them. Based in Noida.
           </p>
           <div style={{ "--d": "720ms" } as CSSProperties} className="anim-rise mt-9 flex flex-wrap justify-center gap-3">
             <Button href="/quote" size="lg" variant="light">Request a Quote</Button>
