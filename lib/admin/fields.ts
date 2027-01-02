@@ -54,7 +54,7 @@ export const certificateDefaults = { title: "", client: "", detail: "", file: ""
 
 export const videoFields: FieldSpec[] = [
   { name: "title", label: "Title", type: "text", help: "For example the plant or site name." },
-  { name: "url", label: "YouTube link", type: "text", max: 200, help: "Paste the video link from YouTube. Upload the video on your YouTube channel first." },
+  { name: "url", label: "Video", type: "video", help: "Upload a video file (MP4, WebM or MOV, up to 500 MB) or paste a YouTube link." },
   { name: "detail", label: "Short note", type: "text" },
   order,
   published,
