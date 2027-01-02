@@ -22,3 +22,13 @@ describe("validateCover", () => {
     expect(validateCover({ type: "image/png", size: MAX_COVER_BYTES + 1, name: "x", bytes: png }).ok).toBe(false);
   });
 });
+
+import { validateVideoRequest, MAX_VIDEO_BYTES } from "./video";
+describe("validateVideoRequest", () => {
+  it("accepts mp4 and rejects other types, empty and oversize", () => {
+    expect(validateVideoRequest({ type: "video/mp4", size: 10 })).toEqual({ ok: true, ext: "mp4" });
+    expect(validateVideoRequest({ type: "image/png", size: 10 }).ok).toBe(false);
+    expect(validateVideoRequest({ type: "video/mp4", size: 0 }).ok).toBe(false);
+    expect(validateVideoRequest({ type: "video/mp4", size: MAX_VIDEO_BYTES + 1 }).ok).toBe(false);
+  });
+});

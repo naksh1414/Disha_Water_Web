@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import ImageUpload from "./ImageUpload";
 import PdfUpload from "./PdfUpload";
+import VideoUpload from "./VideoUpload";
 import RichTextEditor from "./RichTextEditor";
 import ListEditor from "./ListEditor";
 import { inputCls, Panel } from "./ui";
@@ -12,7 +13,7 @@ import Button from "@/components/Button";
 export type FieldSpec =
   | { name: string; label: string; type: "text" | "textarea" | "number"; help?: string; max?: number }
   | { name: string; label: string; type: "select"; options: { value: string; label: string }[]; help?: string }
-  | { name: string; label: string; type: "image" | "pdf" | "richtext" | "checkbox"; help?: string }
+  | { name: string; label: string; type: "image" | "pdf" | "video" | "richtext" | "checkbox"; help?: string }
   | { name: string; label: string; type: "list"; placeholder?: string; addLabel?: string; help?: string };
 
 // One form for products, projects and testimonials: fields are described in lib/admin/fields.ts.
@@ -58,6 +59,7 @@ export default function ResourceForm({ kind, id, initial, fields, backHref, noun
               {f.type === "image" && <ImageUpload value={String(values[f.name] ?? "")} onChange={(v) => set(f.name, v)} />}
               {f.type === "richtext" && <RichTextEditor value={String(values[f.name] ?? "")} onChange={(v) => set(f.name, v)} />}
               {f.type === "pdf" && <PdfUpload value={String(values[f.name] ?? "")} onChange={(v) => set(f.name, v)} />}
+              {f.type === "video" && <VideoUpload id={f.name} value={String(values[f.name] ?? "")} onChange={(v) => set(f.name, v)} />}
               {f.type === "checkbox" && (
                 <label className="inline-flex items-center gap-3">
                   <input id={f.name} type="checkbox" checked={values[f.name] === true} onChange={(e) => set(f.name, e.target.checked)} className="size-5 accent-brand-600" />
